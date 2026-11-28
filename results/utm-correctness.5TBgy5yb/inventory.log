@@ -1,0 +1,44 @@
+7.0.0-38-generic
+disabled
+0
+370b1cea95c6bb668d5b9261f069d433142b9986
+397:	 * inside ops.dispatch(). We don't need to check boundaries for any
+1371:	WARN_ON_ONCE(!(p->scx.flags & SCX_TASK_QUEUED));
+1400:	/* see %SCX_OPS_ENQ_MIGRATION_DISABLED */
+1401:	if (!(sch->ops.flags & SCX_OPS_ENQ_MIGRATION_DISABLED) &&
+1510:	if (p->scx.flags & SCX_TASK_QUEUED) {
+1516:	p->scx.flags |= SCX_TASK_QUEUED;
+1592:	if (!(p->scx.flags & SCX_TASK_QUEUED)) {
+1624:	p->scx.flags &= ~SCX_TASK_QUEUED;
+2074: * ops.dispatch() to avoid locking order inversion, we split dispatching into
+2075: * two parts. scx_bpf_dsq_insert() which is called by ops.dispatch() records the
+2076: * task and its qseq. Once ops.dispatch() returns, this function is called to
+2135:	BUG_ON(!(p->scx.flags & SCX_TASK_QUEUED));
+2179:	bool prev_on_rq = prev->scx.flags & SCX_TASK_QUEUED;
+2241:	 * ops.dispatch(). If the local DSQ is empty even after ops.dispatch()
+2263:		 * ops.dispatch() can trap us in this loop by repeatedly
+2329:	if (p->scx.flags & SCX_TASK_QUEUED) {
+2341:	if (SCX_HAS_OP(sch, running) && (p->scx.flags & SCX_TASK_QUEUED))
+2432:	if (SCX_HAS_OP(sch, stopping) && (p->scx.flags & SCX_TASK_QUEUED))
+2435:	if (p->scx.flags & SCX_TASK_QUEUED) {
+3741:static void free_exit_info(struct scx_exit_info *ei);
+4182: * - ops.dispatch() is ignored.
+4294:static void free_exit_info(struct scx_exit_info *ei)
+4302:static struct scx_exit_info *alloc_exit_info(size_t exit_dump_len)
+4304:	struct scx_exit_info *ei;
+4361:	struct scx_exit_info *ei = sch->exit_info;
+4702:static void scx_dump_state(struct scx_exit_info *ei, size_t dump_len)
+4853:	struct scx_exit_info *ei = sch->exit_info;
+4865:	struct scx_exit_info *ei = sch->exit_info;
+5163:		timeout = SCX_WATCHDOG_MAX_TIMEOUT;
+5441:		    SCX_WATCHDOG_MAX_TIMEOUT)
+5555:static void sched_ext_ops__exit(struct scx_exit_info *info) {}
+5633:	struct scx_exit_info ei = { .kind = SCX_EXIT_NONE, .reason = "SysRq-D" };
+5936: * ops.select_cpu(), and ops.dispatch().
+5948: * When called from ops.dispatch(), there are no restrictions on @p or @dsq_id
+5949: * and this function can be called upto ops.dispatch_max_batch times to insert
+6123:	 * Can be called from either ops.dispatch() locking this_rq() or any
+6193: * Can only be called from ops.dispatch().
+6215: * dispatches. Can only be called from ops.dispatch().
+6242: * local DSQ for execution. Can only be called from ops.dispatch().
+6343: * Can be called from ops.dispatch() or any BPF context which doesn't hold a rq

@@ -1,0 +1,18 @@
+sysbench 1.0.20 (using system LuaJIT 2.1.1761786044)
+
+Running the test with following options:
+Number of threads: 2
+Report intermediate results every 1 second(s)
+Initializing random number generator from seed (42).
+
+
+Initializing worker threads...
+
+Threads started!
+
+[ 1s ] thds: 2 tps: 711.53 qps: 14240.62 (r/w/o: 9969.44/2771.18/1500.01) lat (ms,95%): 4.03 err/s: 0.00 reconn/s: 0.00
+[ 2s ] thds: 2 tps: 742.56 qps: 14877.13 (r/w/o: 10415.79/2972.23/1489.11) lat (ms,95%): 3.96 err/s: 0.00 reconn/s: 0.00
+FATAL: mysql_stmt_execute() returned error 1053 (Server shutdown in progress) for query 'SELECT DISTINCT c FROM sbtest1 WHERE id BETWEEN ? AND ? ORDER BY c'
+FATAL: `thread_run' function failed: /usr/share/sysbench/oltp_common.lua:432: SQL error, errno = 1053, state = '08S01': Server shutdown in progress
+FATAL: mysql_stmt_execute() returned error 1053 (Server shutdown in progress) for query 'SELECT DISTINCT c FROM sbtest1 WHERE id BETWEEN ? AND ? ORDER BY c'
+FATAL: `thread_run' function failed: /usr/share/sysbench/oltp_common.lua:432: SQL error, errno = 1053, state = '08S01': Server shutdown in progress

@@ -1,0 +1,5 @@
+build/
+*.o
+*.skel.h
+*.tmp
+.DS_Store

@@ -1,0 +1,2 @@
+file,cpu_worker_chunks,min_worker_chunks,max_worker_chunks,requests,on_time,late,dropped,pending,p95_response_ns
+evidence/synthetic-repeat/r2-S6-over-budget30/workload.csv,7771,7771,7771,12000,2188,5339,4464,9,7222264

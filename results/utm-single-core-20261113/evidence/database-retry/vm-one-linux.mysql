@@ -1,0 +1,24 @@
+2026-11-13T15:21:04.855497Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-11-13T15:21:04.970666Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.4.13-0ubuntu0.26.04.2) starting as process 77575
+2026-11-13T15:21:04.970668Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.0-0ubuntu0.26.04.2'
+2026-11-13T15:21:04.974888Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-11-13T15:21:05.324380Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-11-13T15:21:05.494977Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-11-13T15:21:05.494994Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-11-13T15:21:05.496513Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/tmp' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-11-13T15:21:05.513710Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.4.13-0ubuntu0.26.04.2'  socket: '/var/tmp/bwb-mysql.mVeKJ3d3/mysql.sock'  port: 0  (Ubuntu).
+2026-11-13T15:21:05.689546Z 0 [System] [MY-013172] [Server] Received SHUTDOWN from user <via user signal>. Shutting down mysqld (Version: 8.4.13-0ubuntu0.26.04.2).
+2026-11-13T15:21:07.040412Z 0 [System] [MY-010910] [Server] /usr/sbin/mysqld: Shutdown complete (mysqld 8.4.13-0ubuntu0.26.04.2)  (Ubuntu).
+2026-11-13T15:21:07.040439Z 0 [System] [MY-015016] [Server] MySQL Server - end.
+2026-11-13T15:21:07.079812Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-11-13T15:21:07.200339Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.4.13-0ubuntu0.26.04.2) starting as process 77628
+2026-11-13T15:21:07.200341Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.0-0ubuntu0.26.04.2'
+2026-11-13T15:21:07.202871Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-11-13T15:21:07.517281Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-11-13T15:21:07.685777Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-11-13T15:21:07.685806Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-11-13T15:21:07.689228Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/tmp' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-11-13T15:21:07.712263Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.4.13-0ubuntu0.26.04.2'  socket: '/var/tmp/bwb-mysql.mVeKJ3d3/mysql.sock'  port: 0  (Ubuntu).
+2026-11-13T15:21:16.838567Z 0 [System] [MY-013172] [Server] Received SHUTDOWN from user <via user signal>. Shutting down mysqld (Version: 8.4.13-0ubuntu0.26.04.2).
+2026-11-13T15:21:18.211050Z 0 [System] [MY-010910] [Server] /usr/sbin/mysqld: Shutdown complete (mysqld 8.4.13-0ubuntu0.26.04.2)  (Ubuntu).
+2026-11-13T15:21:18.211079Z 0 [System] [MY-015016] [Server] MySQL Server - end.

@@ -1,0 +1,3 @@
+Running in process mode with 1 groups using 8 file descriptors each (== 8 tasks)
+Each sender will pass 2000 messages of 100 bytes
+Time: 0.021

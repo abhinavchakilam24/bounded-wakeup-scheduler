@@ -1,0 +1,22 @@
+bwb attached mode=fair-only cpu=0 slice_ns=4000000 period_ns=0 budget_ns=0 grant_floor_ns=0
+running=0 fair_service_ns=0 retained=0 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=9519 fair_service_ns=726563641 retained=58 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=33951 fair_service_ns=1662572933 retained=77 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=34220 fair_service_ns=2661132636 retained=173 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=34458 fair_service_ns=3660900091 retained=282 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=34902 fair_service_ns=4661303373 retained=376 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=35267 fair_service_ns=5662239494 retained=455 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=35503 fair_service_ns=6661150366 retained=564 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=35733 fair_service_ns=7662163611 retained=674 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=37078 fair_service_ns=8659487357 retained=771 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=65815 fair_service_ns=9652390674 retained=817 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=94147 fair_service_ns=10632072413 retained=819 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=122885 fair_service_ns=11579515243 retained=829 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=150267 fair_service_ns=12575345881 retained=833 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=178766 fair_service_ns=13564671499 retained=859 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=207044 fair_service_ns=14553076473 retained=869 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=208512 fair_service_ns=15548440723 retained=949 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=208755 fair_service_ns=16550343177 retained=1047 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=209148 fair_service_ns=17417105169 retained=1123 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=211585 fair_service_ns=17516072540 retained=1126 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+bwb exit kind=64 reason=unregistered from user space

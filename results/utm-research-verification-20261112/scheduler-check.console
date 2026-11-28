@@ -1,0 +1,5 @@
+mkdir -p build
+cc  -O2 -std=c11 -Wall -Wextra -Werror -Wconversion -Wshadow tests/exercise-scheduler.c -o build/exercise-scheduler
+sh scripts/check-scheduler.sh "/tmp/bwb-verified.1bSPZ1Wg/check-scheduler"
+Killed
+Scheduler validation passed

@@ -1,0 +1,4 @@
+bwb attached mode=fair-only cpu=0 slice_ns=4000000 period_ns=0 budget_ns=0 grant_floor_ns=0 controller_cpu=1
+running=0 fair_service_ns=0 retained=0 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0 interrupted_slices=0 changed_candidates=0
+bwb exit kind=1025 reason=scx_bpf_error
+bwb kernel message: src/bwb.bpf.c:164: task 4632 outside BWB scope (allowed CPUs=1 static priority=120)

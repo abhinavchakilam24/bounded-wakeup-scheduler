@@ -1,0 +1,36 @@
+Linux srpt-linux 7.0.0-38-generic #38-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 09:28:02 UTC 2026 aarch64 GNU/Linux
+               total        used        free      shared  buff/cache   available
+Mem:            2947         323        1935          25         794        2624
+Swap:              0           0           0
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           1.5G   21M  1.5G   2% /tmp
+disabled
+/usr/bin/apt-get
+sysbench:
+  Installed: (none)
+  Candidate: 1.0.20+ds-7build2
+  Version table:
+     1.0.20+ds-7build2 500
+        500 http://archive.ubuntu.com/ubuntu resolute/universe arm64 Packages
+mysql-server:
+  Installed: (none)
+  Candidate: 8.4.11-0ubuntu0.26.04.1
+  Version table:
+     8.4.11-0ubuntu0.26.04.1 500
+        500 http://security.ubuntu.com/ubuntu resolute-security/main arm64 Packages
+     8.4.8-0ubuntu1 500
+        500 http://archive.ubuntu.com/ubuntu resolute/main arm64 Packages
+mariadb-server:
+  Installed: (none)
+  Candidate: 1:11.8.6-5ubuntu0.1
+  Version table:
+     1:11.8.6-5ubuntu0.1 500
+        500 http://security.ubuntu.com/ubuntu resolute-security/main arm64 Packages
+     1:11.8.6-5 500
+        500 http://archive.ubuntu.com/ubuntu resolute/main arm64 Packages
+rt-tests:
+  Installed: (none)
+  Candidate: 2.9-1ubuntu1
+  Version table:
+     2.9-1ubuntu1 500
+        500 http://archive.ubuntu.com/ubuntu resolute/universe arm64 Packages

@@ -1,0 +1,10 @@
+CONFIG_HZ=1000
+CONFIG_SCHED_HRTICK=y
+fbgrab:
+  Installed: (none)
+  Candidate: (none)
+  Version table:
+virtio_gpudrmfb
+1280,800
+32
+5120

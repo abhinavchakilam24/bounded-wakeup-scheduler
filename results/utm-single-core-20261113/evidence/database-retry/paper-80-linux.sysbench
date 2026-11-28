@@ -1,0 +1,44 @@
+sysbench 1.0.20 (using system LuaJIT 2.1.1761786044)
+
+Running the test with following options:
+Number of threads: 80
+Report intermediate results every 1 second(s)
+Initializing random number generator from seed (42).
+
+
+Initializing worker threads...
+
+Threads started!
+
+[ 1s ] thds: 80 tps: 714.15 qps: 15556.16 (r/w/o: 11132.00/2778.56/1645.60) lat (ms,95%): 211.60 err/s: 8.89 reconn/s: 0.00
+[ 2s ] thds: 80 tps: 772.47 qps: 15695.44 (r/w/o: 11004.39/3115.99/1575.07) lat (ms,95%): 231.53 err/s: 15.07 reconn/s: 0.00
+[ 3s ] thds: 80 tps: 749.38 qps: 15481.86 (r/w/o: 10934.34/3025.65/1521.87) lat (ms,95%): 227.40 err/s: 23.10 reconn/s: 0.00
+[ 4s ] thds: 80 tps: 773.17 qps: 15440.60 (r/w/o: 10788.69/3089.71/1562.20) lat (ms,95%): 235.74 err/s: 16.85 reconn/s: 0.00
+[ 5s ] thds: 80 tps: 673.81 qps: 13840.79 (r/w/o: 9758.75/2727.39/1354.66) lat (ms,95%): 262.64 err/s: 6.03 reconn/s: 0.00
+[ 6s ] thds: 80 tps: 716.48 qps: 14573.06 (r/w/o: 10233.44/2890.76/1448.86) lat (ms,95%): 244.38 err/s: 22.86 reconn/s: 0.00
+SQL statistics:
+    queries performed:
+        read:                            64092
+        write:                           17918
+        other:                           9207
+        total:                           91217
+    transactions:                        4483   (734.24 per sec.)
+    queries:                             91217  (14939.81 per sec.)
+    ignored errors:                      95     (15.56 per sec.)
+    reconnects:                          0      (0.00 per sec.)
+
+General statistics:
+    total time:                          6.1053s
+    total number of events:              4483
+
+Latency (ms):
+         min:                                    4.45
+         avg:                                  107.99
+         max:                                  470.93
+         95th percentile:                      235.74
+         sum:                               484141.55
+
+Threads fairness:
+    events (avg/stddev):           56.0375/4.75
+    execution time (avg/stddev):   6.0518/0.02
+

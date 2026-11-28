@@ -1,0 +1,141 @@
+% Sources for the development specification, consulted 2026-10-30.
+% Research-paper facts and project hypotheses must remain distinguishable.
+
+@inproceedings{bouron2018battle,
+  author = {Justinien Bouron and Sebastien Chevalley and Baptiste Lepers and Willy Zwaenepoel and Redha Gouicem and Julia Lawall and Gilles Muller and Julien Sopena},
+  title = {The Battle of the Schedulers: {FreeBSD ULE} vs. {Linux CFS}},
+  booktitle = {2018 USENIX Annual Technical Conference (USENIX ATC 18)},
+  year = {2018},
+  pages = {85--96},
+  publisher = {USENIX Association},
+  url = {https://www.usenix.org/conference/atc18/presentation/bouron}
+}
+
+@inproceedings{roberson2003ule,
+  author = {Jeff Roberson},
+  title = {{ULE}: A Modern Scheduler for {FreeBSD}},
+  booktitle = {BSDCon 2003},
+  year = {2003},
+  publisher = {USENIX Association},
+  url = {https://www.usenix.org/conference/bsdcon-2003/ule-modern-scheduler-freebsd}
+}
+
+@misc{scxLavd,
+  author = {Changwoo Min and scx contributors},
+  title = {{scx_lavd}: Latency-criticality Aware Virtual Deadline Scheduler},
+  howpublished = {Primary implementation in the sched-ext/scx repository},
+  note = {Evolving source code; accessed October 30, 2026. Pin an implementation revision before experimental use},
+  url = {https://github.com/sched-ext/scx/tree/main/scheds/rust/scx_lavd}
+}
+
+@inproceedings{humphries2021ghost,
+  author = {Jack Tigar Humphries and Neel Natu and Ashwin Chaugule and Ofir Weisse and Barret Rhoden and Josh Don and Luigi Rizzo and Oleg Rombakh and Paul Jack Turner and Christos Kozyrakis},
+  title = {{ghOSt}: Fast and Flexible User-Space Delegation of {Linux} Scheduling},
+  booktitle = {Proceedings of the 28th ACM Symposium on Operating Systems Principles (SOSP 21)},
+  year = {2021},
+  pages = {588--604},
+  publisher = {Association for Computing Machinery},
+  url = {https://research.google/pubs/ghost-fast-and-flexible-user-space-delegation-of-linux-scheduling/}
+}
+
+@inproceedings{kaffes2019shinjuku,
+  author = {Kostis Kaffes and Timothy Chong and Jack Tigar Humphries and Adam Belay and David Mazi{\`e}res and Christos Kozyrakis},
+  title = {{Shinjuku}: Preemptive Scheduling for Microsecond-scale Tail Latency},
+  booktitle = {16th USENIX Symposium on Networked Systems Design and Implementation (NSDI 19)},
+  year = {2019},
+  pages = {345--360},
+  publisher = {USENIX Association},
+  url = {https://www.usenix.org/conference/nsdi19/presentation/kaffes}
+}
+
+@inproceedings{soares2010flexsc,
+  author = {Livio Soares and Michael Stumm},
+  title = {{FlexSC}: Flexible System Call Scheduling with Exception-Less System Calls},
+  booktitle = {9th USENIX Symposium on Operating Systems Design and Implementation (OSDI 10)},
+  year = {2010},
+  pages = {33--46},
+  publisher = {USENIX Association},
+  url = {https://www.usenix.org/conference/osdi10/flexsc-flexible-system-call-scheduling-exception-less-system-calls}
+}
+
+@misc{linuxSchedExt,
+  author = {{Linux kernel contributors}},
+  title = {Extensible Scheduler Class},
+  howpublished = {Linux kernel documentation},
+  note = {Accessed October 30, 2026; sched\_ext interfaces are version-dependent},
+  url = {https://docs.kernel.org/scheduler/sched-ext.html}
+}
+
+@misc{scxCExamples,
+  author = {{sched-ext contributors}},
+  title = {{scx-c-examples}: Simple Virtual-Time Scheduler},
+  note = {Pinned reference commit 370b1cea95c6bb668d5b9261f069d433142b9986},
+  url = {https://github.com/sched-ext/scx-c-examples/blob/370b1cea95c6bb668d5b9261f069d433142b9986/scheds/c/scx_simple.bpf.c}
+}
+
+@misc{linuxEevdf,
+  author = {{Linux kernel contributors}},
+  title = {{EEVDF} Scheduler},
+  howpublished = {Linux kernel documentation},
+  note = {Accessed October 30, 2026},
+  url = {https://docs.kernel.org/scheduler/sched-eevdf.html}
+}
+
+@misc{utmSystem,
+  author = {{UTM contributors}},
+  title = {System: {QEMU} Settings},
+  howpublished = {UTM documentation},
+  note = {Accessed October 30, 2026},
+  url = {https://docs.getutm.app/settings-qemu/system/}
+}
+
+@misc{sysbench,
+  author = {Alexey Kopytov and contributors},
+  title = {Sysbench: Scriptable Database and System Performance Benchmark},
+  note = {Official source and documentation, accessed October 30, 2026},
+  url = {https://github.com/akopytov/sysbench}
+}
+
+@misc{hackbench,
+  author = {{Linux Foundation realtime documentation contributors}},
+  title = {Hackbench},
+  note = {First-party documentation consulted through search content on October 30, 2026; verify installed help and source for the chosen build},
+  url = {https://wiki.linuxfoundation.org/realtime/documentation/howto/tools/hackbench}
+}
+
+@misc{perfSched,
+  author = {{Linux perf contributors}},
+  title = {perf-sched(1)},
+  howpublished = {Linux perf manual},
+  note = {Accessed October 30, 2026},
+  url = {https://man7.org/linux/man-pages/man1/perf-sched.1.html}
+}
+
+@misc{clockGettime,
+  author = {{Linux man-pages project}},
+  title = {clock\_getres and clock\_gettime(2)},
+  note = {Accessed October 30, 2026},
+  url = {https://man7.org/linux/man-pages/man2/clock_gettime.2.html}
+}
+
+@misc{linuxDeadline,
+  author = {{Linux kernel contributors}},
+  title = {Deadline Task Scheduling},
+  howpublished = {Linux kernel documentation},
+  note = {Consulted for the EDF/CBS reservation distinction, not as evidence of a complete original CBS-paper review},
+  url = {https://docs.kernel.org/scheduler/sched-deadline.html}
+}
+
+@misc{linuxV7Source,
+  author = {{Linux kernel contributors}},
+  title = {{sched\_ext} Implementation and Definitions, Upstream Tag v7.0},
+  note = {Reference source; installed Ubuntu vendor kernel and BTF must also be audited},
+  url = {https://github.com/torvalds/linux/blob/v7.0/kernel/sched/ext.c}
+}
+
+@misc{cse506project,
+  title = {{CSE 506}: Custom {Linux} Scheduler Using {eBPF}, Version 1.0},
+  howpublished = {Course assignment, Fall 2026, user-provided PDF},
+  year = {2026},
+  note = {Authoritative course requirements; retained unchanged as docs/course-project.pdf}
+}

@@ -1,0 +1,5 @@
+profile,policy,client_threads,transactions,tps,p95_ms,ignored_errors,client_cpu_pct,fibo_window_s,fibo_cpu_pct,fibo_chunks_per_s
+vm-small,linux,2,2050,511.85,6.32,0,9.95,2.000,41.56,7687.5
+vm-small,fair-only,2,362,89.17,48.34,0,3.68,3.000,88.24,22447.4
+vm-small,bounded,2,901,223.19,25.74,0,8.40,3.000,68.34,16729.5
+vm-small,uncapped,2,2043,509.83,10.84,0,17.62,3.000,28.01,3973.7

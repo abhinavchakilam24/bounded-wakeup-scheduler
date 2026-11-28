@@ -1,0 +1,3 @@
+scripts/run-database.sh: line 73: $2: unbound variable
+scripts/run-database.sh: line 18: wait: `': not a pid or valid job spec
+scripts/run-database.sh: line 18: wait: pid 11515 is not a child of this shell

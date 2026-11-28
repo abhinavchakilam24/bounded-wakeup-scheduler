@@ -1,0 +1,5 @@
+before_workload_seq=47
+enabled
+during_workload_seq=47
+after_workload_seq=47
+after_detach=disabled

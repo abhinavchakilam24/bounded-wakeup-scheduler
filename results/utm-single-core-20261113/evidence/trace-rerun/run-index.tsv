@@ -1,0 +1,3 @@
+id	scenario	policy	status	stage	enable_seq	exit_code
+S1-bounded	S1	bounded	valid	complete	245	0
+S3-cluster-early	S3-cluster	bounded	valid	complete	246	0

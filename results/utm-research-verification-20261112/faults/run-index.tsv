@@ -1,0 +1,4 @@
+id	scenario	policy	status	stage	enable_seq	exit_code
+bad-workload	S1-unknown	linux	failed	workload	155	1
+wrong-population	S1	bounded	invalid	verify	156	1
+continue	S1	linux	valid	complete	156	0

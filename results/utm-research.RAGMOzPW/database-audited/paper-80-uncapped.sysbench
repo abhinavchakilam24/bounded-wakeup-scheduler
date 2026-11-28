@@ -1,0 +1,44 @@
+sysbench 1.0.20 (using system LuaJIT 2.1.1761786044)
+
+Running the test with following options:
+Number of threads: 80
+Report intermediate results every 1 second(s)
+Initializing random number generator from seed (42).
+
+
+Initializing worker threads...
+
+Threads started!
+
+[ 1s ] thds: 80 tps: 894.31 qps: 19244.12 (r/w/o: 13708.77/3509.45/2025.91) lat (ms,95%): 211.60 err/s: 8.97 reconn/s: 0.00
+[ 2s ] thds: 80 tps: 979.08 qps: 20036.64 (r/w/o: 13964.14/4084.33/1988.16) lat (ms,95%): 186.54 err/s: 18.00 reconn/s: 0.00
+[ 3s ] thds: 80 tps: 893.05 qps: 17963.94 (r/w/o: 12733.67/3430.18/1800.09) lat (ms,95%): 193.38 err/s: 14.00 reconn/s: 0.00
+[ 4s ] thds: 80 tps: 982.97 qps: 19866.36 (r/w/o: 13943.55/3940.87/1981.94) lat (ms,95%): 179.94 err/s: 16.00 reconn/s: 0.00
+[ 5s ] thds: 80 tps: 933.99 qps: 18927.70 (r/w/o: 13229.79/3799.94/1897.97) lat (ms,95%): 196.89 err/s: 31.00 reconn/s: 0.00
+[ 6s ] thds: 80 tps: 964.00 qps: 19873.10 (r/w/o: 13996.07/3935.02/1942.01) lat (ms,95%): 207.82 err/s: 22.00 reconn/s: 0.00
+SQL statistics:
+    queries performed:
+        read:                            81676
+        write:                           22867
+        other:                           11716
+        total:                           116259
+    transactions:                        5721   (947.48 per sec.)
+    queries:                             116259 (19254.15 per sec.)
+    ignored errors:                      113    (18.71 per sec.)
+    reconnects:                          0      (0.00 per sec.)
+
+General statistics:
+    total time:                          6.0378s
+    total number of events:              5721
+
+Latency (ms):
+         min:                                    1.73
+         avg:                                   84.10
+         max:                                  583.90
+         95th percentile:                      193.38
+         sum:                               481113.41
+
+Threads fairness:
+    events (avg/stddev):           71.5125/4.18
+    execution time (avg/stddev):   6.0139/0.01
+

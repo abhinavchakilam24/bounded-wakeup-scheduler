@@ -1,0 +1,12 @@
+S1 linux 77
+S1 fair-only 78
+S1 bounded 79
+S1 uncapped 80
+S2-sixteen fair-only 81
+S2-sixteen uncapped 82
+S2-sixteen linux 82
+S2-sixteen bounded 83
+S6-over bounded 84
+S6-over linux 84
+S6-over uncapped 85
+S6-over fair-only 86

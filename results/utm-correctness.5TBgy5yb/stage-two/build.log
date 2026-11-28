@@ -1,0 +1,16 @@
+./build/check_policy
+BWB policy checks passed
+clang -g -O2 -target bpfel -D__BPF__ -D__TARGET_ARCH_arm64 \
+	-isystem build -Iinclude -I"/opt/srpt-support/reference/scx-c-examples/scheds/include" `pkg-config --cflags libbpf` -c src/bwb.bpf.c -o build/bwb.bpf.o
+bpftool gen skeleton "build/bwb.bpf.o" name bwb > "build/bwb.skel.h.tmp"
+mv "build/bwb.skel.h.tmp" "build/bwb.skel.h"
+cc  -O2 -std=c11 -Wall -Wextra -Werror -Wconversion -Wshadow -Iinclude -isystem build -isystem "/opt/srpt-support/reference/scx-c-examples/scheds/include" \
+	`pkg-config --cflags libbpf` src/bwb.c -o build/bwb `pkg-config --libs libbpf`
+mkdir -p build
+cc  -O2 -std=c11 -Wall -Wextra -Werror -Wconversion -Wshadow src/enroll.c -o build/enroll
+mkdir -p build
+cc  -O2 -std=c11 -Wall -Wextra -Werror -Wconversion -Wshadow -Iinclude analysis/check-trace.c -o build/check-trace
+PASS records=963 tasks=8 decisions=181 changed=0 retained=1 wake_opportunities=14 fair_ns=773005079 boost_ns=0 grants=0 refills=0 debt_refills=0 lowest_credit_ns=0 interrupted=8 unstaged_fair=2 continued=8 overrun_episodes=0 max_overrun_ns=0
+PASS records=1032 tasks=8 decisions=191 changed=2 retained=3 wake_opportunities=14 fair_ns=774942123 boost_ns=758334 grants=13 refills=23 debt_refills=0 lowest_credit_ns=0 interrupted=6 unstaged_fair=2 continued=8 overrun_episodes=0 max_overrun_ns=0
+PASS records=4507 tasks=8 decisions=891 changed=2 retained=4 wake_opportunities=14 fair_ns=799573826 boost_ns=722874 grants=13 refills=0 debt_refills=0 lowest_credit_ns=0 interrupted=703 unstaged_fair=2 continued=8 overrun_episodes=0 max_overrun_ns=0
+PASS records=3295 tasks=8 decisions=611 changed=1 retained=1 wake_opportunities=14 fair_ns=782600910 boost_ns=54083 grants=1 refills=182 debt_refills=126 lowest_credit_ns=-54082 interrupted=437 unstaged_fair=2 continued=8 overrun_episodes=1 max_overrun_ns=54082

@@ -1,0 +1,8 @@
+cc  -O2 -std=c11 -Wall -Wextra -Werror -Wconversion -Wshadow -isystem build -isystem "/opt/srpt-support/reference/scx-c-examples/scheds/include" \
+	`pkg-config --cflags libbpf` src/bwb.c -o build/bwb `pkg-config --libs libbpf`
+src/bwb.c: In function ‘main’:
+src/bwb.c:94:16: error: conversion to ‘long long unsigned int’ from ‘long int’ may change the sign of the result [-Werror=sign-conversion]
+   94 |         skel = SCX_OPS_OPEN(bwb_ops, bwb);
+      |                ^~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make: *** [Makefile:46: build/bwb] Error 1

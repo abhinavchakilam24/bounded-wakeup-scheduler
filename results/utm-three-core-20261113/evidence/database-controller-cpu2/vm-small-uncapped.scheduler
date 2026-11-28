@@ -1,0 +1,14 @@
+bwb attached mode=uncapped cpu=0 slice_ns=4000000 period_ns=0 budget_ns=0 grant_floor_ns=0 controller_cpu=2 epoch_ns=0
+running=0 fair_service_ns=0 retained=0 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0 interrupted_slices=0 changed_candidates=0 deadline_kicks=0
+running=9716 fair_service_ns=462603900 retained=216 failed_moves=0 boost_service_ns=276938967 boost_episodes=5451 preempt_requests=3207 credit_ns=0 interrupted_slices=207 changed_candidates=1532 deadline_kicks=4
+running=28409 fair_service_ns=892390001 retained=754 failed_moves=0 boost_service_ns=706476422 boost_episodes=16052 preempt_requests=10204 credit_ns=0 interrupted_slices=655 changed_candidates=5211 deadline_kicks=5
+running=33711 fair_service_ns=1731375765 retained=917 failed_moves=0 boost_service_ns=861470230 boost_episodes=19625 preempt_requests=11933 credit_ns=0 interrupted_slices=787 changed_candidates=7179 deadline_kicks=5
+running=55460 fair_service_ns=2041217729 retained=993 failed_moves=0 boost_service_ns=1543283222 boost_episodes=34452 preempt_requests=19032 credit_ns=0 interrupted_slices=1254 changed_candidates=15348 deadline_kicks=5
+running=80282 fair_service_ns=2352462987 retained=1079 failed_moves=0 boost_service_ns=2221622958 boost_episodes=51056 preempt_requests=27352 credit_ns=0 interrupted_slices=1817 changed_candidates=25013 deadline_kicks=5
+running=104788 fair_service_ns=2668470697 retained=1166 failed_moves=0 boost_service_ns=2898706291 boost_episodes=67563 preempt_requests=35506 credit_ns=0 interrupted_slices=2334 changed_candidates=34443 deadline_kicks=5
+running=124961 fair_service_ns=3126581122 retained=1249 failed_moves=0 boost_service_ns=3432538403 boost_episodes=80788 preempt_requests=42524 credit_ns=0 interrupted_slices=2791 changed_candidates=42121 deadline_kicks=5
+running=125457 fair_service_ns=4118170202 retained=1416 failed_moves=0 boost_service_ns=3440597279 boost_episodes=81059 preempt_requests=42724 credit_ns=0 interrupted_slices=2838 changed_candidates=42124 deadline_kicks=6
+running=126096 fair_service_ns=5111641034 retained=1557 failed_moves=0 boost_service_ns=3445847068 boost_episodes=81387 preempt_requests=42999 credit_ns=0 interrupted_slices=2879 changed_candidates=42124 deadline_kicks=6
+running=126443 fair_service_ns=5873545246 retained=1679 failed_moves=0 boost_service_ns=3452295770 boost_episodes=81543 preempt_requests=43146 credit_ns=0 interrupted_slices=2885 changed_candidates=42126 deadline_kicks=7
+running=129607 fair_service_ns=5920522802 retained=1740 failed_moves=0 boost_service_ns=3473824224 boost_episodes=81951 preempt_requests=43468 credit_ns=0 interrupted_slices=2895 changed_candidates=42149 deadline_kicks=8
+bwb exit kind=64 reason=unregistered from user space

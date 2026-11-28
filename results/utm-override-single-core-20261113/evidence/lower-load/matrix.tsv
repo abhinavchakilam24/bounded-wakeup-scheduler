@@ -1,0 +1,16 @@
+id	scenario	policy	workers	slice_ns	period_ns	budget_ns	grant_floor_ns	phase_ns	trace
+r1-S6-low-linux	S6-low	linux	5	0	0	0	0	-	0
+r1-S6-low-fair-only	S6-low	fair-only	5	4000000	0	0	0	-	0
+r1-S6-low-bounded	S6-low	bounded	5	4000000	100000000	20000000	1000000	-	0
+r1-S6-low-bounded-override	S6-low	bounded-override	5	4000000	100000000	20000000	1000000	-	0
+r1-S6-low-uncapped	S6-low	uncapped	5	4000000	0	0	0	-	0
+r2-S6-low-bounded	S6-low	bounded	5	4000000	100000000	20000000	1000000	-	0
+r2-S6-low-bounded-override	S6-low	bounded-override	5	4000000	100000000	20000000	1000000	-	0
+r2-S6-low-uncapped	S6-low	uncapped	5	4000000	0	0	0	-	0
+r2-S6-low-linux	S6-low	linux	5	0	0	0	0	-	0
+r2-S6-low-fair-only	S6-low	fair-only	5	4000000	0	0	0	-	0
+r3-S6-low-uncapped	S6-low	uncapped	5	4000000	0	0	0	-	0
+r3-S6-low-linux	S6-low	linux	5	0	0	0	0	-	0
+r3-S6-low-fair-only	S6-low	fair-only	5	4000000	0	0	0	-	0
+r3-S6-low-bounded	S6-low	bounded	5	4000000	100000000	20000000	1000000	-	0
+r3-S6-low-bounded-override	S6-low	bounded-override	5	4000000	100000000	20000000	1000000	-	0

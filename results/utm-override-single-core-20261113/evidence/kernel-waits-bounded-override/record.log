@@ -1,0 +1,2 @@
+[ perf record: Woken up 1 times to write data ]
+[ perf record: Captured and wrote 0.455 MB evidence/kernel-waits-bounded-override/perf.data (2229 samples) ]

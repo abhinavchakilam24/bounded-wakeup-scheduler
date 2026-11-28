@@ -1,0 +1,5 @@
+enrolled workload started
+start_ns=1588126396878 checksum=13499997042037248405
+wall_ns,cumulative_cpu_ns,cumulative_chunks
+1000032855,999820787,25992
+2000003214,1999631867,51144

@@ -1,0 +1,14 @@
+bwb attached mode=bounded cpu=0 slice_ns=4000000 period_ns=100000000 budget_ns=20000000 grant_floor_ns=1000000 controller_cpu=1
+running=0 fair_service_ns=0 retained=0 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=20000000 interrupted_slices=0 changed_candidates=0
+running=10775 fair_service_ns=582781824 retained=137 failed_moves=0 boost_service_ns=102432690 boost_episodes=3059 preempt_requests=1792 credit_ns=13616201 interrupted_slices=347 changed_candidates=758
+running=29080 fair_service_ns=1308561579 retained=377 failed_moves=0 boost_service_ns=229848949 boost_episodes=6945 preempt_requests=4594 credit_ns=19983209 interrupted_slices=983 changed_candidates=2069
+running=31841 fair_service_ns=2232471502 retained=518 failed_moves=0 boost_service_ns=302753145 boost_episodes=8575 preempt_requests=5154 credit_ns=10480210 interrupted_slices=1122 changed_candidates=2403
+running=40723 fair_service_ns=3035877762 retained=609 failed_moves=0 boost_service_ns=494160670 boost_episodes=13669 preempt_requests=6298 credit_ns=9313417 interrupted_slices=1384 changed_candidates=3721
+running=49421 fair_service_ns=3837097466 retained=720 failed_moves=0 boost_service_ns=684396293 boost_episodes=18257 preempt_requests=7433 credit_ns=10022002 interrupted_slices=1753 changed_candidates=5116
+running=57992 fair_service_ns=4643727089 retained=784 failed_moves=0 boost_service_ns=872939664 boost_episodes=22857 preempt_requests=8483 credit_ns=11996340 interrupted_slices=2018 changed_candidates=6496
+running=65265 fair_service_ns=5494377020 retained=873 failed_moves=0 boost_service_ns=1018615570 boost_episodes=26878 preempt_requests=9576 credit_ns=19969167 interrupted_slices=2245 changed_candidates=7467
+running=65589 fair_service_ns=6494076343 retained=1037 failed_moves=0 boost_service_ns=1020458118 boost_episodes=27053 preempt_requests=9748 credit_ns=19938791 interrupted_slices=2250 changed_candidates=7467
+running=65901 fair_service_ns=7494530423 retained=1202 failed_moves=0 boost_service_ns=1022194908 boost_episodes=27219 preempt_requests=9912 credit_ns=19973792 interrupted_slices=2252 changed_candidates=7467
+running=66638 fair_service_ns=8214566582 retained=1295 failed_moves=0 boost_service_ns=1033466284 boost_episodes=27592 preempt_requests=10177 credit_ns=19935750 interrupted_slices=2323 changed_candidates=7474
+running=70074 fair_service_ns=8262410762 retained=1361 failed_moves=0 boost_service_ns=1053041233 boost_episodes=28036 preempt_requests=10529 credit_ns=20000000 interrupted_slices=2343 changed_candidates=7500
+bwb exit kind=64 reason=unregistered from user space

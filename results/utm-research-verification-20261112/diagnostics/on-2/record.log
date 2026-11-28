@@ -1,0 +1,3 @@
+get_bpf_prog_info_linear: mismatch in element count 1 vs 2
+[ perf record: Woken up 1 times to write data ]
+[ perf record: Captured and wrote 0.419 MB diagnostics/on-2/perf.data (1866 samples) ]

@@ -1,0 +1,5 @@
+scenario=S0-two start_ns=3901491395487 horizon_ns=1500000000 epoch_ns=0 period_ns=0 phase_ns=0
+task,kind,steps,completed,cpu_ns,checksum,tid,policy,cpu,allowed_cpus,nice
+0,0,120000,19381,749126547,13499997042037248405,61861,7,0,1,0
+1,0,120000,19438,748867447,13499997042037248405,61862,7,0,1,0
+task,request,release_ns,first_ns,finish_ns,cpu_ns,outcome

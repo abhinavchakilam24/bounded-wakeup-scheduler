@@ -1,0 +1,5 @@
+before_workload_seq=6
+enabled
+during_workload_seq=6
+after_workload_seq=6
+after_detach=disabled

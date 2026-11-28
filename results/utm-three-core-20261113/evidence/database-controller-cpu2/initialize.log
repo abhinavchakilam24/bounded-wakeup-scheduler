@@ -1,0 +1,7 @@
+2026-11-13T16:18:16.297581Z 0 [System] [MY-015017] [Server] MySQL Server Initialization - start.
+2026-11-13T16:18:16.298676Z 0 [System] [MY-013169] [Server] /usr/sbin/mysqld (mysqld 8.4.13-0ubuntu0.26.04.2) initializing of server in progress as process 21320
+2026-11-13T16:18:16.298678Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.0-0ubuntu0.26.04.2'
+2026-11-13T16:18:16.305132Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-11-13T16:18:16.478019Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-11-13T16:18:17.255905Z 5 [Warning] [MY-010453] [Server] root@localhost is created with an empty password ! Please consider switching off the --initialize-insecure option.
+2026-11-13T16:18:19.217941Z 0 [System] [MY-015018] [Server] MySQL Server Initialization - end.

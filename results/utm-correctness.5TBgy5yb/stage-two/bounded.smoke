@@ -1,0 +1,11 @@
+23999965
+23999965
+23999965
+23999965
+Scheduler smoke passed. enable_seq before=6 attached=7 after=7
+bwb attached mode=bounded cpu=0 slice_ns=4000000 period_ns=100000000 budget_ns=20000000 grant_floor_ns=1000000
+running=0 fair_service_ns=0 retained=0 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=20000000 interrupted_slices=0 changed_candidates=0
+running=0 fair_service_ns=0 retained=0 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=20000000 interrupted_slices=0 changed_candidates=0
+running=184 fair_service_ns=756560831 retained=3 failed_moves=0 boost_service_ns=608167 boost_episodes=11 preempt_requests=10 credit_ns=20000000 interrupted_slices=4 changed_candidates=2
+running=198 fair_service_ns=774942123 retained=3 failed_moves=0 boost_service_ns=758334 boost_episodes=13 preempt_requests=12 credit_ns=20000000 interrupted_slices=6 changed_candidates=2
+bwb exit kind=64 reason=unregistered from user space

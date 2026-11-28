@@ -1,0 +1,8 @@
+fibo-alone linux
+fibo-alone fair-only
+fibo-alone bounded
+fibo-alone uncapped
+vm-small linux 2
+vm-small fair-only 2
+vm-small bounded 2
+vm-small uncapped 2

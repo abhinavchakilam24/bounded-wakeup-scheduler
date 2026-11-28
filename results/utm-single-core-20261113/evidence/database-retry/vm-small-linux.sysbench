@@ -1,0 +1,42 @@
+sysbench 1.0.20 (using system LuaJIT 2.1.1761786044)
+
+Running the test with following options:
+Number of threads: 2
+Report intermediate results every 1 second(s)
+Initializing random number generator from seed (42).
+
+
+Initializing worker threads...
+
+Threads started!
+
+[ 1s ] thds: 2 tps: 731.51 qps: 14668.13 (r/w/o: 10269.09/2859.08/1539.96) lat (ms,95%): 5.28 err/s: 0.00 reconn/s: 0.00
+[ 2s ] thds: 2 tps: 727.70 qps: 14546.04 (r/w/o: 10187.83/2875.82/1482.39) lat (ms,95%): 5.37 err/s: 0.00 reconn/s: 0.00
+[ 3s ] thds: 2 tps: 655.90 qps: 13121.98 (r/w/o: 9182.58/2627.60/1311.80) lat (ms,95%): 5.77 err/s: 0.00 reconn/s: 0.00
+[ 4s ] thds: 2 tps: 743.32 qps: 14870.43 (r/w/o: 10406.50/2977.29/1486.64) lat (ms,95%): 4.82 err/s: 0.00 reconn/s: 0.00
+SQL statistics:
+    queries performed:
+        read:                            40054
+        write:                           11342
+        other:                           5824
+        total:                           57220
+    transactions:                        2861   (714.49 per sec.)
+    queries:                             57220  (14289.78 per sec.)
+    ignored errors:                      0      (0.00 per sec.)
+    reconnects:                          0      (0.00 per sec.)
+
+General statistics:
+    total time:                          4.0039s
+    total number of events:              2861
+
+Latency (ms):
+         min:                                    0.84
+         avg:                                    2.80
+         max:                                   24.69
+         95th percentile:                        5.28
+         sum:                                 8001.68
+
+Threads fairness:
+    events (avg/stddev):           1430.5000/18.50
+    execution time (avg/stddev):   4.0008/0.00
+

@@ -1,0 +1,2 @@
+file,cpu_worker_chunks,min_worker_chunks,max_worker_chunks,requests,on_time,late,dropped,pending,p95_response_ns
+evidence/synthetic/S2-sixteen-bounded-override/workload.csv,641,641,641,7656,7656,0,0,0,6725543

@@ -1,0 +1,1585 @@
+            perf   30085 [000]   785.039578471:     sched:sched_wakeup: migration/0:18 [0] CPU:000
+            perf   30085 [000]   785.039580471:     sched:sched_switch: perf:30085 [120] R ==> migration/0:18 [0]
+     migration/0      18 [000]   785.039590137:     sched:sched_switch: migration/0:18 [0] S ==> swapper/0:0 [120]
+            perf   30085 [001]   785.039645345:     sched:sched_wakeup: migration/1:23 [0] CPU:001
+            perf   30085 [001]   785.039646428:     sched:sched_switch: perf:30085 [120] R ==> migration/1:23 [0]
+     migration/1      23 [001]   785.039654470:     sched:sched_switch: migration/1:23 [0] S ==> swapper/1:0 [120]
+         swapper       0 [001]   785.039777135:     sched:sched_wakeup: perf-exec:30086 [120] CPU:001
+         swapper       0 [001]   785.039779718:     sched:sched_switch: swapper/1:0 [120] R ==> perf-exec:30086 [120]
+            perf   30085 [002]   785.039790676:     sched:sched_switch: perf:30085 [120] S ==> swapper/2:0 [120]
+              sh   30086 [001]   785.040399917: sched:sched_wakeup_new: sh:30088 [120] CPU:000
+         swapper       0 [000]   785.040405834:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30088 [120]
+              sh   30086 [001]   785.040413459:     sched:sched_switch: sh:30086 [120] S ==> swapper/1:0 [120]
+         swapper       0 [001]   785.040449417:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   785.040451167:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.040453125:     sched:sched_switch: sh:30086 [120] S ==> swapper/1:0 [120]
+         swapper       0 [001]   785.040472333:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   785.040473791:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+          :30088   30088 [000]   785.040479000:     sched:sched_switch: sh:30088 [120] Z ==> swapper/0:0 [120]
+              sh   30086 [001]   785.040517041: sched:sched_wakeup_new: sh:30089 [120] CPU:000
+         swapper       0 [000]   785.040520874:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30089 [120]
+              sh   30086 [001]   785.040528040:     sched:sched_switch: sh:30086 [120] S ==> swapper/1:0 [120]
+         swapper       0 [001]   785.040557790:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   785.040559415:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.040561207:     sched:sched_switch: sh:30086 [120] S ==> swapper/1:0 [120]
+         swapper       0 [001]   785.040573915:     sched:sched_wakeup: sh:30086 [120] CPU:001
+          :30089   30089 [000]   785.040574831:     sched:sched_switch: sh:30089 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [001]   785.040575456:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.040626539: sched:sched_wakeup_new: sh:30090 [120] CPU:000
+         swapper       0 [000]   785.040631247:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30090 [120]
+              sh   30086 [001]   785.040631706:     sched:sched_switch: sh:30086 [120] D ==> swapper/1:0 [120]
+         swapper       0 [001]   785.040687371:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   785.040689038:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.040691913:     sched:sched_switch: sh:30086 [120] S ==> swapper/1:0 [120]
+         swapper       0 [002]   785.041051825:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.041056408:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.041059366:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+          :30090   30090 [000]   785.041695565:     sched:sched_switch: awk:30090 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [001]   785.041706898:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   785.041709232:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.041749606: sched:sched_wakeup_new: sh:30091 [120] CPU:000
+         swapper       0 [000]   785.041755231:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30091 [120]
+              sh   30086 [001]   785.041755856:     sched:sched_switch: sh:30086 [120] D ==> swapper/1:0 [120]
+         swapper       0 [001]   785.041821938:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   785.041824480:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.041828022:     sched:sched_switch: sh:30086 [120] S ==> swapper/1:0 [120]
+           mkdir   30091 [000]   785.042043268:     sched:sched_wakeup: ksoftirqd/0:14 [120] CPU:000
+           mkdir   30091 [000]   785.042044518:     sched:sched_switch: mkdir:30091 [120] R ==> ksoftirqd/0:14 [120]
+     ksoftirqd/0      14 [000]   785.042069476:     sched:sched_switch: ksoftirqd/0:14 [120] S ==> mkdir:30091 [120]
+          :30091   30091 [000]   785.043087962:     sched:sched_switch: mkdir:30091 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [001]   785.043092087:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   785.043094462:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.043142919: sched:sched_wakeup_new: sh:30092 [120] CPU:000
+         swapper       0 [000]   785.043146836:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30092 [120]
+              sh   30086 [001]   785.043147252:     sched:sched_switch: sh:30086 [120] D ==> swapper/1:0 [120]
+         swapper       0 [001]   785.043222626:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   785.043224918:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.043228001:     sched:sched_switch: sh:30086 [120] S ==> swapper/1:0 [120]
+          :30092   30092 [000]   785.043754577:     sched:sched_switch: cp:30092 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [001]   785.043757785:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   785.043760410:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.043849159: sched:sched_wakeup_new: sh:30093 [120] CPU:000
+         swapper       0 [000]   785.043854034:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30093 [120]
+              sh   30086 [001]   785.043862325:     sched:sched_switch: sh:30086 [120] S ==> swapper/1:0 [120]
+         swapper       0 [002]   785.044050031:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.044054573:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.044057531:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+         swapper       0 [001]   785.044926310:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   785.044928602:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.044932185:     sched:sched_switch: sh:30086 [120] S ==> swapper/1:0 [120]
+          :30093   30093 [000]   785.045024808:     sched:sched_wakeup: ksoftirqd/0:14 [120] CPU:000
+         swapper       0 [001]   785.045079141:     sched:sched_wakeup: sh:30086 [120] CPU:001
+          :30093   30093 [000]   785.045079308:     sched:sched_switch: cat:30093 [120] R ==> ksoftirqd/0:14 [120]
+         swapper       0 [001]   785.045080766:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.045085349:     sched:sched_switch: sh:30086 [120] S ==> swapper/1:0 [120]
+     ksoftirqd/0      14 [000]   785.045130474:     sched:sched_switch: ksoftirqd/0:14 [120] S ==> cat:30093 [120]
+          :30093   30093 [000]   785.045137765:     sched:sched_switch: cat:30093 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [001]   785.045141598:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   785.045143223:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.045188014: sched:sched_wakeup_new: sh:30094 [120] CPU:000
+              sh   30086 [001]   785.045192348:     sched:sched_switch: sh:30086 [120] D ==> swapper/1:0 [120]
+         swapper       0 [000]   785.045192473:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30094 [120]
+         swapper       0 [001]   785.045251763:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   785.045253555:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.045255513:     sched:sched_switch: sh:30086 [120] S ==> swapper/1:0 [120]
+         swapper       0 [002]   785.046056585:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.046059543:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.046062002:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+            make   30094 [000]   785.046121418: sched:sched_wakeup_new: make:30095 [120] CPU:001
+         swapper       0 [001]   785.046127792:     sched:sched_switch: swapper/1:0 [120] R ==> make:30095 [120]
+            make   30094 [000]   785.046128001:     sched:sched_switch: make:30094 [120] D ==> swapper/0:0 [120]
+         swapper       0 [000]   785.046234999:     sched:sched_wakeup: make:30094 [120] CPU:000
+         swapper       0 [000]   785.046237374:     sched:sched_switch: swapper/0:0 [120] R ==> make:30094 [120]
+            make   30094 [000]   785.046246124:     sched:sched_switch: make:30094 [120] S ==> swapper/0:0 [120]
+              sh   30095 [001]   785.046389122: sched:sched_wakeup_new: sh:30096 [120] CPU:000
+         swapper       0 [000]   785.046398705:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30096 [120]
+              sh   30095 [001]   785.046398830:     sched:sched_switch: sh:30095 [120] D ==> swapper/1:0 [120]
+         swapper       0 [001]   785.046501620:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.046503912:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.046507370:     sched:sched_switch: sh:30095 [120] S ==> swapper/1:0 [120]
+           uname   30096 [000]   785.047019321:     sched:sched_wakeup: ksoftirqd/0:14 [120] CPU:000
+           uname   30096 [000]   785.047021529:     sched:sched_switch: uname:30096 [120] R ==> ksoftirqd/0:14 [120]
+     ksoftirqd/0      14 [000]   785.047035529:     sched:sched_switch: ksoftirqd/0:14 [120] S ==> uname:30096 [120]
+          :30096   30096 [000]   785.047352025:     sched:sched_switch: uname:30096 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [001]   785.047383274:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.047385649:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.047450315: sched:sched_wakeup_new: sh:30097 [120] CPU:000
+         swapper       0 [000]   785.047455648:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30097 [120]
+              sh   30095 [001]   785.047466398:     sched:sched_switch: sh:30095 [120] S ==> swapper/1:0 [120]
+         swapper       0 [002]   785.048044473:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.048048681:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.048051723:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+         swapper       0 [001]   785.048215595:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.048217387:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.048219637:     sched:sched_switch: sh:30095 [120] S ==> swapper/1:0 [120]
+          :30097   30097 [000]   785.048312427:     sched:sched_switch: uname:30097 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [001]   785.048363760:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.048366177:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.048415759: sched:sched_wakeup_new: sh:30098 [120] CPU:000
+         swapper       0 [000]   785.048422759:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30098 [120]
+              sh   30095 [001]   785.048431134:     sched:sched_switch: sh:30095 [120] S ==> swapper/1:0 [120]
+           uname   30098 [000]   785.049016792:     sched:sched_wakeup: kworker/0:3:459 [120] CPU:000
+           uname   30098 [000]   785.049028584:     sched:sched_switch: uname:30098 [120] R ==> kworker/0:3:459 [120]
+ kworker/0:3-eve     459 [000]   785.049035167:     sched:sched_switch: kworker/0:3:459 [120] I ==> uname:30098 [120]
+         swapper       0 [001]   785.049250289:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.049252622:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.049255830:     sched:sched_switch: sh:30095 [120] S ==> swapper/1:0 [120]
+         swapper       0 [001]   785.049310454:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.049311954:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+          :30098   30098 [000]   785.049315538:     sched:sched_switch: uname:30098 [120] Z ==> swapper/0:0 [120]
+              sh   30095 [001]   785.049345371: sched:sched_wakeup_new: sh:30099 [120] CPU:000
+         swapper       0 [000]   785.049349454:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30099 [120]
+              sh   30095 [001]   785.049349579:     sched:sched_switch: sh:30095 [120] D ==> swapper/1:0 [120]
+         swapper       0 [001]   785.049429994:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.049431619:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.049433786:     sched:sched_switch: sh:30095 [120] S ==> swapper/1:0 [120]
+         swapper       0 [002]   785.050023694:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.050026652:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.050029486:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+          :30099   30099 [000]   785.050197150:     sched:sched_switch: cat:30099 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [001]   785.050202525:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.050204650:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.050233149: sched:sched_wakeup_new: sh:30100 [120] CPU:000
+         swapper       0 [000]   785.050238608:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30100 [120]
+              sh   30095 [001]   785.050239274:     sched:sched_switch: sh:30095 [120] D ==> swapper/1:0 [120]
+         swapper       0 [001]   785.050328856:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.050332398:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.050336398:     sched:sched_switch: sh:30095 [120] S ==> swapper/1:0 [120]
+             cat   30100 [000]   785.051015471:     sched:sched_wakeup: kworker/0:3:459 [120] CPU:000
+         swapper       0 [001]   785.051019346:     sched:sched_wakeup: kworker/1:1:49 [120] CPU:001
+             cat   30100 [000]   785.051020221:     sched:sched_switch: cat:30100 [120] R ==> kworker/0:3:459 [120]
+         swapper       0 [001]   785.051021388:     sched:sched_wakeup: ksoftirqd/1:24 [120] CPU:001
+         swapper       0 [001]   785.051022263:     sched:sched_switch: swapper/1:0 [120] R ==> kworker/1:1:49 [120]
+ kworker/0:3-eve     459 [000]   785.051027471:     sched:sched_switch: kworker/0:3:459 [120] I ==> cat:30100 [120]
+ kworker/1:1-mm_      49 [001]   785.051028055:     sched:sched_switch: kworker/1:1:49 [120] I ==> ksoftirqd/1:24 [120]
+     ksoftirqd/1      24 [001]   785.051031679:     sched:sched_switch: ksoftirqd/1:24 [120] S ==> swapper/1:0 [120]
+          :30100   30100 [000]   785.051129761:     sched:sched_switch: cat:30100 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [001]   785.051161594:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.051166886:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.051188219: sched:sched_wakeup_new: sh:30101 [120] CPU:000
+         swapper       0 [000]   785.051192219:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30101 [120]
+              sh   30095 [001]   785.051192427:     sched:sched_switch: sh:30095 [120] D ==> swapper/1:0 [120]
+         swapper       0 [001]   785.051247926:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.051249676:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.051251551:     sched:sched_switch: sh:30095 [120] S ==> swapper/1:0 [120]
+          :30101   30101 [000]   785.052019123:     sched:sched_switch: cat:30101 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [002]   785.052031540:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.052034540:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+         swapper       0 [001]   785.052037040:     sched:sched_wakeup: sh:30095 [120] CPU:001
+     rcu_preempt      15 [002]   785.052037082:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+         swapper       0 [001]   785.052039290:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.052063373: sched:sched_wakeup_new: sh:30102 [120] CPU:000
+              sh   30095 [001]   785.052069664:     sched:sched_switch: sh:30095 [120] D ==> swapper/1:0 [120]
+         swapper       0 [000]   785.052070081:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30102 [120]
+         swapper       0 [001]   785.052173580:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.052175996:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.052179746:     sched:sched_switch: sh:30095 [120] S ==> swapper/1:0 [120]
+          :30102   30102 [000]   785.052933444:     sched:sched_switch: cat:30102 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [001]   785.052938568:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.052948110:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.052974401: sched:sched_wakeup_new: sh:30103 [120] CPU:000
+         swapper       0 [000]   785.052979401:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30103 [120]
+              sh   30095 [001]   785.052980026:     sched:sched_switch: sh:30095 [120] D ==> swapper/1:0 [120]
+              sh   30103 [000]   785.053025151:     sched:sched_wakeup: kworker/0:3:459 [120] CPU:000
+             awk   30103 [000]   785.053092816:     sched:sched_switch: awk:30103 [120] R ==> kworker/0:3:459 [120]
+ kworker/0:3-eve     459 [000]   785.053097274:     sched:sched_switch: kworker/0:3:459 [120] I ==> awk:30103 [120]
+         swapper       0 [001]   785.053098149:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.053100483:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.053103816:     sched:sched_switch: sh:30095 [120] S ==> swapper/1:0 [120]
+          :30103   30103 [000]   785.053656600:     sched:sched_switch: awk:30103 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [001]   785.053657058:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.053658558:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.053678641: sched:sched_wakeup_new: sh:30104 [120] CPU:000
+              sh   30095 [001]   785.053682516:     sched:sched_switch: sh:30095 [120] D ==> swapper/1:0 [120]
+         swapper       0 [000]   785.053682641:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30104 [120]
+         swapper       0 [001]   785.053725140:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.053726807:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.053728474:     sched:sched_switch: sh:30095 [120] S ==> swapper/1:0 [120]
+         swapper       0 [002]   785.054063510:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.054067885:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.054070802:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+          :30104   30104 [000]   785.054514587:     sched:sched_switch: cat:30104 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [001]   785.054532504:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.054534837:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.054575961: sched:sched_wakeup_new: sh:30105 [120] CPU:000
+              sh   30095 [001]   785.054581336:     sched:sched_switch: sh:30095 [120] D ==> swapper/1:0 [120]
+         swapper       0 [000]   785.054581628:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30105 [120]
+         swapper       0 [001]   785.054687960:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.054691668:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.054697001:     sched:sched_switch: sh:30095 [120] S ==> swapper/1:0 [120]
+           clang   30105 [000]   785.055015705:     sched:sched_wakeup: kworker/0:3:459 [120] CPU:000
+           clang   30105 [000]   785.055025996:     sched:sched_switch: clang:30105 [120] R ==> kworker/0:3:459 [120]
+ kworker/0:3-eve     459 [000]   785.055029580:     sched:sched_switch: kworker/0:3:459 [120] I ==> clang:30105 [120]
+         swapper       0 [002]   785.058039286:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.058044411:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.058050577:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+           clang   30105 [000]   785.059016647:     sched:sched_wakeup: kworker/0:3:459 [120] CPU:000
+         swapper       0 [001]   785.059027438:     sched:sched_wakeup: kworker/1:1:49 [120] CPU:001
+         swapper       0 [001]   785.059029438:     sched:sched_wakeup: ksoftirqd/1:24 [120] CPU:001
+         swapper       0 [001]   785.059030938:     sched:sched_switch: swapper/1:0 [120] R ==> ksoftirqd/1:24 [120]
+     ksoftirqd/1      24 [001]   785.059034313:     sched:sched_switch: ksoftirqd/1:24 [120] S ==> kworker/1:1:49 [120]
+           clang   30105 [000]   785.059040355:     sched:sched_switch: clang:30105 [120] R ==> kworker/0:3:459 [120]
+ kworker/1:1-mm_      49 [001]   785.059042730:     sched:sched_switch: kworker/1:1:49 [120] I ==> swapper/1:0 [120]
+ kworker/0:3-eve     459 [000]   785.059046230:     sched:sched_switch: kworker/0:3:459 [120] I ==> clang:30105 [120]
+         swapper       0 [002]   785.060042924:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.060047882:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.060056257:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+           clang   30105 [000]   785.061019451:     sched:sched_wakeup: kworker/0:3:459 [120] CPU:000
+           clang   30105 [000]   785.061025909:     sched:sched_switch: clang:30105 [120] R ==> kworker/0:3:459 [120]
+ kworker/0:3-eve     459 [000]   785.061028909:     sched:sched_switch: kworker/0:3:459 [120] I ==> clang:30105 [120]
+         swapper       0 [002]   785.064037699:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.064045990:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.064051490:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+         swapper       0 [001]   785.065020893:     sched:sched_wakeup: kworker/1:1:49 [120] CPU:001
+         swapper       0 [001]   785.065031601:     sched:sched_switch: swapper/1:0 [120] R ==> kworker/1:1:49 [120]
+ kworker/1:1-mm_      49 [001]   785.065044976:     sched:sched_switch: kworker/1:1:49 [120] I ==> swapper/1:0 [120]
+         swapper       0 [002]   785.066100835:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.066105960:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.066108710:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+         swapper       0 [001]   785.067021780:     sched:sched_wakeup: kworker/1:1:49 [120] CPU:001
+         swapper       0 [001]   785.067023947:     sched:sched_switch: swapper/1:0 [120] R ==> kworker/1:1:49 [120]
+ kworker/1:1-mm_      49 [001]   785.067027905:     sched:sched_switch: kworker/1:1:49 [120] I ==> swapper/1:0 [120]
+         swapper       0 [002]   785.068084015:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.068087015:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.068092890:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+         swapper       0 [001]   785.069014918:     sched:sched_wakeup: kworker/1:1:49 [120] CPU:001
+         swapper       0 [001]   785.069020835:     sched:sched_switch: swapper/1:0 [120] R ==> kworker/1:1:49 [120]
+ kworker/1:1-mm_      49 [001]   785.069024793:     sched:sched_switch: kworker/1:1:49 [120] I ==> swapper/1:0 [120]
+         swapper       0 [002]   785.070027320:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.070030237:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.070033278:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+         swapper       0 [002]   785.074025804:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.074029137:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.074032179:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+         swapper       0 [002]   785.076056066:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.076059149:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.076061649:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+          :30105   30105 [000]   785.076094482:     sched:sched_switch: clang:30105 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [001]   785.076097732:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.076111607:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.076211814: sched:sched_wakeup_new: sh:30106 [120] CPU:002
+         swapper       0 [002]   785.076218688:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30106 [120]
+              sh   30095 [001]   785.076277521: sched:sched_wakeup_new: sh:30107 [120] CPU:000
+         swapper       0 [000]   785.076283021:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30107 [120]
+              sh   30095 [001]   785.076296562:     sched:sched_switch: sh:30095 [120] S ==> swapper/1:0 [120]
+             awk   30107 [000]   785.077025177:     sched:sched_switch: awk:30107 [120] S ==> swapper/0:0 [120]
+         swapper       0 [000]   785.080036175:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:000
+         swapper       0 [000]   785.080040091:     sched:sched_switch: swapper/0:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [000]   785.080047299:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/0:0 [120]
+         swapper       0 [000]   785.084013283:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:000
+         swapper       0 [000]   785.084017200:     sched:sched_switch: swapper/0:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [000]   785.084022908:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/0:0 [120]
+         swapper       0 [000]   785.085049143:     sched:sched_wakeup: awk:30107 [120] CPU:000
+         swapper       0 [000]   785.085063727:     sched:sched_wakeup: kworker/0:3:459 [120] CPU:000
+         swapper       0 [000]   785.085072018:     sched:sched_switch: swapper/0:0 [120] R ==> kworker/0:3:459 [120]
+ kworker/0:3-eve     459 [000]   785.085084351:     sched:sched_switch: kworker/0:3:459 [120] I ==> awk:30107 [120]
+             awk   30107 [000]   785.085147934:     sched:sched_switch: awk:30107 [120] S ==> swapper/0:0 [120]
+         swapper       0 [000]   785.085802007:     sched:sched_wakeup: awk:30107 [120] CPU:000
+         swapper       0 [000]   785.085803924:     sched:sched_switch: swapper/0:0 [120] R ==> awk:30107 [120]
+          :30106   30106 [002]   785.085813674:     sched:sched_switch: clang:30106 [120] Z ==> swapper/2:0 [120]
+         swapper       0 [001]   785.085851757:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.085855840:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.085880423:     sched:sched_switch: sh:30095 [120] S ==> swapper/1:0 [120]
+          :30107   30107 [000]   785.085941839:     sched:sched_switch: awk:30107 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [001]   785.085989171:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.085991505:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.086058795: sched:sched_wakeup_new: sh:30108 [120] CPU:002
+         swapper       0 [002]   785.086065754:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30108 [120]
+              sh   30095 [001]   785.086066379:     sched:sched_switch: sh:30095 [120] D ==> swapper/1:0 [120]
+         swapper       0 [000]   785.086074504:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:000
+         swapper       0 [000]   785.086077170:     sched:sched_switch: swapper/0:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [000]   785.086079920:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/0:0 [120]
+         swapper       0 [001]   785.086216418:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.086227376:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.086231793:     sched:sched_switch: sh:30095 [120] S ==> swapper/1:0 [120]
+          :30108   30108 [002]   785.086855159:     sched:sched_switch: gcc:30108 [120] Z ==> swapper/2:0 [120]
+         swapper       0 [001]   785.086947824:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.086954616:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.086983699: sched:sched_wakeup_new: sh:30109 [120] CPU:000
+              sh   30095 [001]   785.086990115:     sched:sched_switch: sh:30095 [120] D ==> swapper/1:0 [120]
+         swapper       0 [000]   785.086990449:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30109 [120]
+         swapper       0 [001]   785.087063281:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.087065531:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.087069281:     sched:sched_switch: sh:30095 [120] S ==> swapper/1:0 [120]
+          :30109   30109 [000]   785.087731438:     sched:sched_switch: bpftool:30109 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [001]   785.087782145:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.087784479:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.087814812: sched:sched_wakeup_new: sh:30110 [120] CPU:000
+         swapper       0 [000]   785.087819145:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30110 [120]
+              sh   30095 [001]   785.087819186:     sched:sched_switch: sh:30095 [120] D ==> swapper/1:0 [120]
+         swapper       0 [001]   785.087880061:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.087882394:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+              sh   30095 [001]   785.087885977:     sched:sched_switch: sh:30095 [120] S ==> swapper/1:0 [120]
+          :30110   30110 [000]   785.088256430:     sched:sched_switch: pkg-config:30110 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [001]   785.088278971:     sched:sched_wakeup: sh:30095 [120] CPU:001
+         swapper       0 [001]   785.088281680:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30095 [120]
+          :30095   30095 [001]   785.088335929:     sched:sched_switch: sh:30095 [120] Z ==> swapper/1:0 [120]
+         swapper       0 [000]   785.088342846:     sched:sched_wakeup: make:30094 [120] CPU:000
+         swapper       0 [000]   785.088345012:     sched:sched_switch: swapper/0:0 [120] R ==> make:30094 [120]
+            make   30094 [000]   785.088471052: sched:sched_wakeup_new: make:30111 [120] CPU:001
+            make   30094 [000]   785.088477427:     sched:sched_switch: make:30094 [120] D ==> swapper/0:0 [120]
+         swapper       0 [001]   785.088477927:     sched:sched_switch: swapper/1:0 [120] R ==> make:30111 [120]
+         swapper       0 [000]   785.088533009:     sched:sched_wakeup: make:30094 [120] CPU:000
+         swapper       0 [000]   785.088538468:     sched:sched_switch: swapper/0:0 [120] R ==> make:30094 [120]
+            make   30094 [000]   785.088548051:     sched:sched_switch: make:30094 [120] S ==> swapper/0:0 [120]
+          :30111   30111 [001]   785.088693174:     sched:sched_switch: check_policy:30111 [120] Z ==> swapper/1:0 [120]
+         swapper       0 [000]   785.088700340:     sched:sched_wakeup: make:30094 [120] CPU:000
+         swapper       0 [000]   785.088702632:     sched:sched_switch: swapper/0:0 [120] R ==> make:30094 [120]
+            make   30094 [000]   785.088752756: sched:sched_wakeup_new: make:30112 [120] CPU:001
+            make   30094 [000]   785.088762381:     sched:sched_switch: make:30094 [120] D ==> swapper/0:0 [120]
+         swapper       0 [001]   785.088762506:     sched:sched_switch: swapper/1:0 [120] R ==> make:30112 [120]
+         swapper       0 [000]   785.088877671:     sched:sched_wakeup: make:30094 [120] CPU:000
+         swapper       0 [000]   785.088880213:     sched:sched_switch: swapper/0:0 [120] R ==> make:30094 [120]
+            make   30094 [000]   785.088889879:     sched:sched_switch: make:30094 [120] S ==> swapper/0:0 [120]
+              sh   30112 [001]   785.089091960: sched:sched_wakeup_new: sh:30113 [120] CPU:000
+         swapper       0 [000]   785.089098293:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30113 [120]
+              sh   30112 [001]   785.089108001:     sched:sched_switch: sh:30112 [120] S ==> swapper/1:0 [120]
+         swapper       0 [001]   785.090019946:     sched:sched_wakeup: sh:30112 [120] CPU:001
+         swapper       0 [001]   785.090028321:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30112 [120]
+              sh   30112 [001]   785.090031946:     sched:sched_switch: sh:30112 [120] S ==> swapper/1:0 [120]
+         swapper       0 [002]   785.090056071:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.090059696:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.090062071:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+          :30113   30113 [000]   785.090115195:     sched:sched_switch: uname:30113 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [001]   785.090118361:     sched:sched_wakeup: sh:30112 [120] CPU:001
+         swapper       0 [001]   785.090120445:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30112 [120]
+              sh   30112 [001]   785.090174861: sched:sched_wakeup_new: sh:30114 [120] CPU:002
+         swapper       0 [002]   785.090184444:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30114 [120]
+              sh   30112 [001]   785.090193027:     sched:sched_switch: sh:30112 [120] S ==> swapper/1:0 [120]
+         swapper       0 [001]   785.091003557:     sched:sched_wakeup: sh:30112 [120] CPU:001
+         swapper       0 [001]   785.091013307:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30112 [120]
+              sh   30112 [001]   785.091016515:     sched:sched_switch: sh:30112 [120] S ==> swapper/1:0 [120]
+         swapper       0 [000]   785.091026307:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:000
+         swapper       0 [000]   785.091035515:     sched:sched_switch: swapper/0:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [000]   785.091037848:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/0:0 [120]
+         swapper       0 [001]   785.091118139:     sched:sched_wakeup: sh:30112 [120] CPU:001
+          :30114   30114 [002]   785.091118639:     sched:sched_switch: uname:30114 [120] Z ==> swapper/2:0 [120]
+         swapper       0 [001]   785.091120472:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30112 [120]
+          :30112   30112 [001]   785.091170471:     sched:sched_switch: sh:30112 [120] Z ==> swapper/1:0 [120]
+         swapper       0 [000]   785.091221845:     sched:sched_wakeup: make:30094 [120] CPU:000
+         swapper       0 [000]   785.091224304:     sched:sched_switch: swapper/0:0 [120] R ==> make:30094 [120]
+            make   30094 [000]   785.091262886: sched:sched_wakeup_new: make:30115 [120] CPU:001
+         swapper       0 [001]   785.091268428:     sched:sched_switch: swapper/1:0 [120] R ==> make:30115 [120]
+            make   30094 [000]   785.091269011:     sched:sched_switch: make:30094 [120] D ==> swapper/0:0 [120]
+         swapper       0 [000]   785.091327594:     sched:sched_wakeup: make:30094 [120] CPU:000
+         swapper       0 [000]   785.091329802:     sched:sched_switch: swapper/0:0 [120] R ==> make:30094 [120]
+            make   30094 [000]   785.091337469:     sched:sched_switch: make:30094 [120] S ==> swapper/0:0 [120]
+          :30115   30115 [001]   785.091508883:     sched:sched_switch: sh:30115 [120] Z ==> swapper/1:0 [120]
+         swapper       0 [000]   785.091515424:     sched:sched_wakeup: make:30094 [120] CPU:000
+         swapper       0 [000]   785.091517466:     sched:sched_switch: swapper/0:0 [120] R ==> make:30094 [120]
+            make   30094 [000]   785.091548341: sched:sched_wakeup_new: make:30116 [120] CPU:001
+         swapper       0 [001]   785.091552216:     sched:sched_switch: swapper/1:0 [120] R ==> make:30116 [120]
+            make   30094 [000]   785.091552382:     sched:sched_switch: make:30094 [120] D ==> swapper/0:0 [120]
+         swapper       0 [000]   785.091619465:     sched:sched_wakeup: make:30094 [120] CPU:000
+         swapper       0 [000]   785.091621840:     sched:sched_switch: swapper/0:0 [120] R ==> make:30094 [120]
+            make   30094 [000]   785.091629714:     sched:sched_switch: make:30094 [120] S ==> swapper/0:0 [120]
+          :30116   30116 [001]   785.091775587:     sched:sched_switch: sh:30116 [120] Z ==> swapper/1:0 [120]
+         swapper       0 [000]   785.091821420:     sched:sched_wakeup: make:30094 [120] CPU:000
+         swapper       0 [000]   785.091823878:     sched:sched_switch: swapper/0:0 [120] R ==> make:30094 [120]
+         swapper       0 [002]   785.092023084:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   785.092024375:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   785.092030167:     sched:sched_switch: kworker/2:1:28810 [120] I ==> swapper/2:0 [120]
+          :30094   30094 [000]   785.092368037:     sched:sched_switch: make:30094 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [001]   785.092372995:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   785.092382454:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.092433661: sched:sched_wakeup_new: sh:30117 [120] CPU:000
+         swapper       0 [000]   785.092442203:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30117 [120]
+              sh   30086 [001]   785.092442786:     sched:sched_switch: sh:30086 [120] D ==> swapper/1:0 [120]
+         swapper       0 [001]   785.092498868:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   785.092500660:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.092502660:     sched:sched_switch: sh:30086 [120] S ==> swapper/1:0 [120]
+         swapper       0 [001]   785.093013403:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:001
+         swapper       0 [001]   785.093014528:     sched:sched_switch: swapper/1:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [001]   785.093016319:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/1:0 [120]
+          :30117   30117 [000]   785.093497354:     sched:sched_switch: date:30117 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [001]   785.093533145:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   785.093535187:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.093571020: sched:sched_wakeup_new: sh:30118 [120] CPU:000
+              sh   30086 [001]   785.093576686:     sched:sched_switch: sh:30086 [120] D ==> swapper/1:0 [120]
+         swapper       0 [000]   785.093576978:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30118 [120]
+         swapper       0 [001]   785.093636602:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   785.093639019:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.093642602:     sched:sched_switch: sh:30086 [120] S ==> swapper/1:0 [120]
+         swapper       0 [002]   785.094014555:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   785.094019513:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+             cat   30118 [000]   785.094020388:     sched:sched_wakeup: kworker/0:3:459 [120] CPU:000
+ kworker/2:1-eve   28810 [002]   785.094023846:     sched:sched_switch: kworker/2:1:28810 [120] I ==> swapper/2:0 [120]
+             cat   30118 [000]   785.094030846:     sched:sched_switch: cat:30118 [120] R ==> kworker/0:3:459 [120]
+ kworker/0:3-eve     459 [000]   785.094034888:     sched:sched_switch: kworker/0:3:459 [120] I ==> cat:30118 [120]
+          :30118   30118 [000]   785.094456798:     sched:sched_switch: cat:30118 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [001]   785.094468215:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   785.094470923:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.094534256: sched:sched_wakeup_new: sh:30119 [120] CPU:002
+              sh   30086 [001]   785.094541047:     sched:sched_switch: sh:30086 [120] D ==> swapper/1:0 [120]
+         swapper       0 [002]   785.094541089:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30119 [120]
+         swapper       0 [001]   785.094653587:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   785.094657129:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.094660545:     sched:sched_switch: sh:30086 [120] S ==> swapper/1:0 [120]
+         swapper       0 [000]   785.095012707:     sched:sched_wakeup: kworker/u12:1:41 [120] CPU:000
+         swapper       0 [000]   785.095018582:     sched:sched_switch: swapper/0:0 [120] R ==> kworker/u12:1:41 [120]
+         swapper       0 [001]   785.095020249:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:001
+         swapper       0 [001]   785.095021873:     sched:sched_switch: swapper/1:0 [120] R ==> rcu_preempt:15 [120]
+ kworker/u12:1-e      41 [000]   785.095023832:     sched:sched_wakeup: kworker/0:3:459 [120] CPU:000
+     rcu_preempt      15 [001]   785.095023832:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/1:0 [120]
+ kworker/u12:1-e      41 [000]   785.095026873:     sched:sched_switch: kworker/u12:1:41 [120] I ==> kworker/0:3:459 [120]
+ kworker/0:3-eve     459 [000]   785.095031332:     sched:sched_switch: kworker/0:3:459 [120] D ==> swapper/0:0 [120]
+         swapper       0 [000]   785.095557574:     sched:sched_wakeup: kworker/0:3:459 [120] CPU:000
+         swapper       0 [000]   785.095559907:     sched:sched_switch: swapper/0:0 [120] R ==> kworker/0:3:459 [120]
+ kworker/0:3-eve     459 [000]   785.095592032:     sched:sched_switch: kworker/0:3:459 [120] D ==> swapper/0:0 [120]
+       sha256sum   30119 [002]   785.096003234:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+       sha256sum   30119 [002]   785.096018526:     sched:sched_switch: sha256sum:30119 [120] R ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   785.096026442:     sched:sched_switch: kworker/2:1:28810 [120] I ==> sha256sum:30119 [120]
+         swapper       0 [001]   785.100014093:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:001
+         swapper       0 [001]   785.100016301:     sched:sched_switch: swapper/1:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [001]   785.100019926:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/1:0 [120]
+         swapper       0 [001]   785.101012536:     sched:sched_wakeup: kworker/1:1:49 [120] CPU:001
+         swapper       0 [001]   785.101014203:     sched:sched_wakeup: ksoftirqd/1:24 [120] CPU:001
+         swapper       0 [001]   785.101014870:     sched:sched_switch: swapper/1:0 [120] R ==> kworker/1:1:49 [120]
+ kworker/1:1-mm_      49 [001]   785.101019870:     sched:sched_switch: kworker/1:1:49 [120] I ==> ksoftirqd/1:24 [120]
+         swapper       0 [000]   785.101020328:     sched:sched_wakeup: kworker/0:0:27562 [120] CPU:000
+         swapper       0 [000]   785.101021620:     sched:sched_wakeup: ksoftirqd/0:14 [120] CPU:000
+     ksoftirqd/1      24 [001]   785.101022578:     sched:sched_wakeup: kworker/1:1:49 [120] CPU:001
+         swapper       0 [000]   785.101022953:     sched:sched_switch: swapper/0:0 [120] R ==> ksoftirqd/0:14 [120]
+     ksoftirqd/1      24 [001]   785.101025870:     sched:sched_switch: ksoftirqd/1:24 [120] S ==> kworker/1:1:49 [120]
+ kworker/1:1-mm_      49 [001]   785.101027578:     sched:sched_switch: kworker/1:1:49 [120] I ==> swapper/1:0 [120]
+     ksoftirqd/0      14 [000]   785.101034911:     sched:sched_switch: ksoftirqd/0:14 [120] S ==> kworker/0:0:27562 [120]
+ kworker/0:0-eve   27562 [000]   785.101039536:     sched:sched_switch: kworker/0:0:27562 [120] I ==> swapper/0:0 [120]
+         swapper       0 [001]   785.102115604:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:001
+         swapper       0 [001]   785.102117895:     sched:sched_switch: swapper/1:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [001]   785.102120520:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/1:0 [120]
+         swapper       0 [001]   785.103013716:     sched:sched_wakeup: kworker/1:1:49 [120] CPU:001
+         swapper       0 [001]   785.103019091:     sched:sched_switch: swapper/1:0 [120] R ==> kworker/1:1:49 [120]
+ kworker/1:1-mm_      49 [001]   785.103024674:     sched:sched_switch: kworker/1:1:49 [120] I ==> swapper/1:0 [120]
+          :30119   30119 [002]   785.104947438:     sched:sched_switch: sha256sum:30119 [120] Z ==> swapper/2:0 [120]
+         swapper       0 [001]   785.104991479:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   785.104993895:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.105196017: sched:sched_wakeup_new: sh:30120 [120] CPU:000
+         swapper       0 [000]   785.105203101:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30120 [120]
+              sh   30086 [001]   785.105203642:     sched:sched_switch: sh:30086 [120] D ==> swapper/1:0 [120]
+         swapper       0 [001]   785.105403889:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   785.105409139:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.105412847:     sched:sched_switch: sh:30086 [120] S ==> swapper/1:0 [120]
+         swapper       0 [001]   785.106024714:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:001
+         swapper       0 [001]   785.106029339:     sched:sched_switch: swapper/1:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [001]   785.106031838:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/1:0 [120]
+          :30120   30120 [000]   785.106661621:     sched:sched_switch: mkdir:30120 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [001]   785.106714954:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   785.106718578:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   785.106870826: sched:sched_wakeup_new: sh:30121 [120] CPU:000
+         swapper       0 [000]   785.106879576:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30121 [120]
+              sh   30086 [001]   785.106896034:     sched:sched_switch: sh:30086 [120] S ==> swapper/1:0 [120]
+              sh   30121 [000]   785.106992741: sched:sched_wakeup_new: sh:30122 [120] CPU:001
+         swapper       0 [001]   785.106998783:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30122 [120]
+              sh   30121 [000]   785.107024324:     sched:sched_wakeup: kworker/0:0:27562 [120] CPU:000
+              sh   30121 [000]   785.107036741:     sched:sched_switch: sh:30121 [120] S ==> kworker/0:0:27562 [120]
+ kworker/0:0-eve   27562 [000]   785.107052449:     sched:sched_switch: kworker/0:0:27562 [120] I ==> swapper/0:0 [120]
+         swapper       0 [000]   785.108309097:     sched:sched_wakeup: sh:30121 [120] CPU:000
+         swapper       0 [000]   785.108314597:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30121 [120]
+              sh   30121 [000]   785.108319722:     sched:sched_switch: sh:30121 [120] S ==> swapper/0:0 [120]
+         swapper       0 [000]   785.108386138:     sched:sched_wakeup: sh:30121 [120] CPU:000
+          :30122   30122 [001]   785.108386429:     sched:sched_switch: cat:30122 [120] Z ==> swapper/1:0 [120]
+         swapper       0 [000]   785.108388554:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30121 [120]
+              sh   30121 [000]   785.108441928: sched:sched_wakeup_new: sh:30123 [120] CPU:001
+         swapper       0 [001]   785.108448762:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30123 [120]
+              sh   30121 [000]   785.108456928:     sched:sched_switch: sh:30121 [120] S ==> swapper/0:0 [120]
+         swapper       0 [000]   785.108867214:     sched:sched_wakeup: kworker/0:3:459 [120] CPU:000
+         swapper       0 [000]   785.108871047:     sched:sched_switch: swapper/0:0 [120] R ==> kworker/0:3:459 [120]
+ kworker/0:3-eve     459 [000]   785.108880214:     sched:sched_switch: kworker/0:3:459 [120] I ==> swapper/0:0 [120]
+         swapper       0 [000]   785.109304208:     sched:sched_wakeup: sh:30121 [120] CPU:000
+         swapper       0 [000]   785.109306249:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30121 [120]
+              sh   30121 [000]   785.109311041:     sched:sched_switch: sh:30121 [120] S ==> swapper/0:0 [120]
+         swapper       0 [000]   785.109435247:     sched:sched_wakeup: sh:30121 [120] CPU:000
+          :30123   30123 [001]   785.109436247:     sched:sched_switch: cat:30123 [120] Z ==> swapper/1:0 [120]
+         swapper       0 [000]   785.109436997:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30121 [120]
+              sh   30121 [000]   785.109489205: sched:sched_wakeup_new: sh:30124 [120] CPU:001
+         swapper       0 [001]   785.109494496:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30124 [120]
+              sh   30121 [000]   785.109501621:     sched:sched_switch: sh:30121 [120] S ==> swapper/0:0 [120]
+         swapper       0 [002]   785.110026989:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.110029655:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.110033572:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+         swapper       0 [000]   785.110373484:     sched:sched_wakeup: sh:30121 [120] CPU:000
+         swapper       0 [000]   785.110379150:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30121 [120]
+              sh   30121 [000]   785.110384484:     sched:sched_switch: sh:30121 [120] S ==> swapper/0:0 [120]
+          :30124   30124 [001]   785.110435066:     sched:sched_switch: cat:30124 [120] Z ==> swapper/1:0 [120]
+         swapper       0 [000]   785.110488274:     sched:sched_wakeup: sh:30121 [120] CPU:000
+         swapper       0 [000]   785.110490524:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30121 [120]
+              sh   30121 [000]   785.110546398: sched:sched_wakeup_new: sh:30125 [120] CPU:002
+         swapper       0 [002]   785.110552106:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30125 [120]
+              sh   30121 [000]   785.110559189:     sched:sched_switch: sh:30121 [120] S ==> swapper/0:0 [120]
+         swapper       0 [001]   785.111025058:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:001
+         swapper       0 [001]   785.111032891:     sched:sched_switch: swapper/1:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [001]   785.111036307:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/1:0 [120]
+         swapper       0 [000]   785.111582133:     sched:sched_wakeup: sh:30121 [120] CPU:000
+         swapper       0 [000]   785.111584258:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30121 [120]
+              sh   30121 [000]   785.111589466:     sched:sched_switch: sh:30121 [120] S ==> swapper/0:0 [120]
+         swapper       0 [000]   785.111705173:     sched:sched_wakeup: sh:30121 [120] CPU:000
+         swapper       0 [000]   785.111706798:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30121 [120]
+          :30125   30125 [002]   785.111706923:     sched:sched_switch: cat:30125 [120] Z ==> swapper/2:0 [120]
+              sh   30121 [000]   785.111772797: sched:sched_wakeup_new: sh:30126 [120] CPU:001
+              sh   30121 [000]   785.111779297:     sched:sched_switch: sh:30121 [120] D ==> swapper/0:0 [120]
+         swapper       0 [001]   785.111779630:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30126 [120]
+         swapper       0 [000]   785.111840004:     sched:sched_wakeup: sh:30121 [120] CPU:000
+         swapper       0 [000]   785.111842171:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30121 [120]
+              sh   30121 [000]   785.111845879:     sched:sched_switch: sh:30121 [120] S ==> swapper/0:0 [120]
+          :30126   30126 [001]   785.112771907:     sched:sched_switch: cat:30126 [120] Z ==> swapper/1:0 [120]
+         swapper       0 [000]   785.112774115:     sched:sched_wakeup: sh:30121 [120] CPU:000
+         swapper       0 [000]   785.112776490:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30121 [120]
+              sh   30121 [000]   785.112832823: sched:sched_wakeup_new: sh:30127 [120] CPU:001
+         swapper       0 [001]   785.112839448:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30127 [120]
+              sh   30121 [000]   785.112874281: sched:sched_wakeup_new: sh:30128 [120] CPU:002
+              sh   30121 [000]   785.112878947:     sched:sched_switch: sh:30121 [120] D ==> swapper/0:0 [120]
+         swapper       0 [002]   785.112879572:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30128 [120]
+         swapper       0 [000]   785.112948571:     sched:sched_wakeup: sh:30121 [120] CPU:000
+         swapper       0 [000]   785.112950530:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30121 [120]
+              sh   30121 [000]   785.112952988:     sched:sched_switch: sh:30121 [120] S ==> swapper/0:0 [120]
+         swapper       0 [000]   785.113014404:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:000
+         swapper       0 [000]   785.113015320:     sched:sched_switch: swapper/0:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [000]   785.113017279:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/0:0 [120]
+         taskset   30127 [001]   785.113230067:     sched:sched_wakeup: migration/1:23 [0] CPU:001
+         taskset   30127 [001]   785.113231609:     sched:sched_switch: taskset:30127 [120] R ==> migration/1:23 [0]
+         swapper       0 [000]   785.113239484:     sched:sched_switch: swapper/0:0 [120] R ==> taskset:30127 [120]
+     migration/1      23 [001]   785.113240150:     sched:sched_switch: migration/1:23 [0] S ==> swapper/1:0 [120]
+           sleep   30128 [002]   785.113684936:     sched:sched_switch: sleep:30128 [120] S ==> swapper/2:0 [120]
+         swapper       0 [002]   785.114021264:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   785.114026972:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   785.114032681:     sched:sched_switch: kworker/2:1:28810 [120] I ==> swapper/2:0 [120]
+         swapper       0 [001]   785.114037555:     sched:sched_wakeup: kworker/1:1:49 [120] CPU:001
+         swapper       0 [001]   785.114038847:     sched:sched_switch: swapper/1:0 [120] R ==> kworker/1:1:49 [120]
+ kworker/1:1-mm_      49 [001]   785.114043389:     sched:sched_switch: kworker/1:1:49 [120] I ==> swapper/1:0 [120]
+         timeout   30127 [000]   785.114163304: sched:sched_wakeup_new: timeout:30129 [120] CPU:000
+         timeout   30127 [000]   785.114172720:     sched:sched_switch: timeout:30127 [120] S ==> timeout:30129 [120]
+       synthetic   30129 [000]   785.114283344:     sched:sched_wakeup: timeout:30127 [120] CPU:000
+       synthetic   30129 [000]   785.114287218:     sched:sched_switch: synthetic:30129 [120] R ==> timeout:30127 [120]
+         timeout   30127 [000]   785.114311093:     sched:sched_switch: timeout:30127 [120] S ==> synthetic:30129 [120]
+       synthetic   30129 [000]   785.114434550: sched:sched_wakeup_new: synthetic:30130 [120] CPU:000
+       synthetic   30129 [000]   785.114454258: sched:sched_wakeup_new: synthetic:30131 [120] CPU:000
+       synthetic   30129 [000]   785.114460049:     sched:sched_switch: synthetic:30129 [120] S ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.114468341:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.114471466:     sched:sched_wakeup: synthetic:30129 [120] CPU:000
+       synthetic   30131 [000]   785.114472174:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.114473841:     sched:sched_switch: synthetic:30131 [120] S ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.114475007:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30129 [120]
+       synthetic   30129 [000]   785.114477799:     sched:sched_switch: synthetic:30129 [120] S ==> swapper/0:0 [120]
+         swapper       0 [000]   785.115056332:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:000
+         swapper       0 [000]   785.115058582:     sched:sched_switch: swapper/0:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [000]   785.115061457:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/0:0 [120]
+         swapper       0 [002]   785.116016027:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   785.116017735:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   785.116021068:     sched:sched_switch: kworker/2:1:28810 [120] I ==> swapper/2:0 [120]
+         swapper       0 [000]   785.119016150:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:000
+         swapper       0 [000]   785.119017483:     sched:sched_switch: swapper/0:0 [120] R ==> rcu_preempt:15 [120]
+         swapper       0 [002]   785.119017733:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   785.119019233:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+     rcu_preempt      15 [000]   785.119019525:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/0:0 [120]
+ kworker/2:1-eve   28810 [002]   785.119022900:     sched:sched_switch: kworker/2:1:28810 [120] I ==> swapper/2:0 [120]
+         swapper       0 [000]   785.123024550:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:000
+         swapper       0 [000]   785.123026050:     sched:sched_switch: swapper/0:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [000]   785.123028216:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/0:0 [120]
+         swapper       0 [001]   785.124023369:     sched:sched_wakeup: kworker/1:1:49 [120] CPU:001
+         swapper       0 [001]   785.124033452:     sched:sched_wakeup: ksoftirqd/1:24 [120] CPU:001
+         swapper       0 [001]   785.124035077:     sched:sched_switch: swapper/1:0 [120] R ==> kworker/1:1:49 [120]
+ kworker/1:1-mm_      49 [001]   785.124040035:     sched:sched_switch: kworker/1:1:49 [120] I ==> ksoftirqd/1:24 [120]
+     ksoftirqd/1      24 [001]   785.124044452:     sched:sched_wakeup: kworker/1:1:49 [120] CPU:001
+     ksoftirqd/1      24 [001]   785.124045952:     sched:sched_switch: ksoftirqd/1:24 [120] S ==> kworker/1:1:49 [120]
+ kworker/1:1-mm_      49 [001]   785.124048910:     sched:sched_switch: kworker/1:1:49 [120] I ==> swapper/1:0 [120]
+         swapper       0 [000]   785.127012450:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:000
+         swapper       0 [000]   785.127013534:     sched:sched_switch: swapper/0:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [000]   785.127015492:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/0:0 [120]
+         swapper       0 [000]   785.128011644:     sched:sched_wakeup: kworker/0:3:459 [120] CPU:000
+         swapper       0 [000]   785.128014311:     sched:sched_switch: swapper/0:0 [120] R ==> kworker/0:3:459 [120]
+ kworker/0:3-eve     459 [000]   785.128018477:     sched:sched_switch: kworker/0:3:459 [120] I ==> swapper/0:0 [120]
+         swapper       0 [000]   785.131011809:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:000
+         swapper       0 [000]   785.131012392:     sched:sched_switch: swapper/0:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [000]   785.131014017:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/0:0 [120]
+         swapper       0 [000]   785.135006459:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:000
+         swapper       0 [000]   785.135007001:     sched:sched_switch: swapper/0:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [000]   785.135008042:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/0:0 [120]
+         swapper       0 [000]   785.217635633:     sched:sched_wakeup: synthetic:30131 [120] CPU:000
+         swapper       0 [000]   785.217638633:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+         swapper       0 [000]   785.217647175:     sched:sched_switch: swapper/0:0 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.217726924:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.224513283:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.225008401:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.225072942:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.234512263:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.234514930:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.234567262:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.244511576:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.244513909:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.244562033:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.254511222:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.254513306:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.254555097:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.264510785:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.264512660:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.264551660:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.274510973:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.274512807:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.274551681:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.284510828:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.284512745:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.284553786:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.294510766:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.294512599:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.294551432:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   785.303048975:     sched:sched_wakeup: kworker/u12:1:41 [120] CPU:002
+         swapper       0 [002]   785.303054142:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/u12:1:41 [120]
+ kworker/u12:1-e      41 [002]   785.303077891:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+ kworker/u12:1-e      41 [002]   785.303086266:     sched:sched_switch: kworker/u12:1:41 [120] I ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   785.303098558:     sched:sched_switch: kworker/2:1:28810 [120] D ==> swapper/2:0 [120]
+       synthetic   30131 [000]   785.304511246:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.304513496:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.304553120:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   785.311164857:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   785.311168357:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   785.311233481:     sched:sched_switch: kworker/2:1:28810 [120] D ==> swapper/2:0 [120]
+         swapper       0 [002]   785.311795473:     sched:sched_wakeup: kworker/2:2:15348 [120] CPU:002
+         swapper       0 [002]   785.311799640:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:2:15348 [120]
+ kworker/2:2-eve   15348 [002]   785.311810806:     sched:sched_switch: kworker/2:2:15348 [120] I ==> swapper/2:0 [120]
+         swapper       0 [002]   785.313734320:     sched:sched_wakeup: sleep:30128 [120] CPU:002
+         swapper       0 [002]   785.313737320:     sched:sched_switch: swapper/2:0 [120] R ==> sleep:30128 [120]
+          :30128   30128 [002]   785.314021774:     sched:sched_wakeup: sh:30121 [120] CPU:000
+          :30128   30128 [002]   785.314025607:     sched:sched_switch: sleep:30128 [120] Z ==> swapper/2:0 [120]
+         swapper       0 [001]   785.314091690:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:001
+         swapper       0 [001]   785.314097065:     sched:sched_switch: swapper/1:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [001]   785.314101481:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/1:0 [120]
+       synthetic   30131 [000]   785.314515767:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.314518808:     sched:sched_switch: synthetic:30131 [120] R ==> sh:30121 [120]
+              sh   30121 [000]   785.314683806: sched:sched_wakeup_new: sh:30132 [120] CPU:001
+         swapper       0 [001]   785.314690514:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30132 [120]
+              sh   30121 [000]   785.314706847:     sched:sched_switch: sh:30121 [120] S ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.314753013:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   785.316056536:     sched:sched_wakeup: sh:30121 [120] CPU:002
+         swapper       0 [002]   785.316058953:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30121 [120]
+              sh   30121 [002]   785.316072494:     sched:sched_switch: sh:30121 [120] S ==> swapper/2:0 [120]
+         swapper       0 [002]   785.316192284:     sched:sched_wakeup: sh:30121 [120] CPU:002
+         swapper       0 [002]   785.316193992:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30121 [120]
+          :30132   30132 [001]   785.316195826:     sched:sched_switch: cat:30132 [120] Z ==> swapper/1:0 [120]
+              sh   30121 [002]   785.316257825: sched:sched_wakeup_new: sh:30133 [120] CPU:001
+         swapper       0 [001]   785.316263075:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30133 [120]
+              sh   30121 [002]   785.316272616:     sched:sched_switch: sh:30121 [120] S ==> swapper/2:0 [120]
+         swapper       0 [002]   785.317016314:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.317017355:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.317020064:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+         swapper       0 [002]   785.317116021:     sched:sched_wakeup: sh:30121 [120] CPU:002
+         swapper       0 [002]   785.317117646:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30121 [120]
+              sh   30121 [002]   785.317122562:     sched:sched_switch: sh:30121 [120] S ==> swapper/2:0 [120]
+         swapper       0 [002]   785.317233144:     sched:sched_wakeup: sh:30121 [120] CPU:002
+         swapper       0 [002]   785.317234644:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30121 [120]
+          :30133   30133 [001]   785.317236394:     sched:sched_switch: cat:30133 [120] Z ==> swapper/1:0 [120]
+              sh   30121 [002]   785.317279060:     sched:sched_switch: sh:30121 [120] S ==> swapper/2:0 [120]
+         swapper       0 [002]   785.321014256:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.321015464:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.321017964:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+         swapper       0 [002]   785.322192364:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   785.322197239:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   785.322203155:     sched:sched_switch: kworker/2:1:28810 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   785.324524955:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.324545704:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.324590662:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   785.326010141:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.326011183:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.326013141:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+         swapper       0 [001]   785.327017127:     sched:sched_wakeup: kcompactd0:43 [120] CPU:001
+         swapper       0 [001]   785.327024835:     sched:sched_wakeup: kworker/1:1:49 [120] CPU:001
+         swapper       0 [001]   785.327027418:     sched:sched_wakeup: ksoftirqd/1:24 [120] CPU:001
+         swapper       0 [001]   785.327028668:     sched:sched_switch: swapper/1:0 [120] R ==> ksoftirqd/1:24 [120]
+     ksoftirqd/1      24 [001]   785.327033668:     sched:sched_switch: ksoftirqd/1:24 [120] S ==> kcompactd0:43 [120]
+      kcompactd0      43 [001]   785.327035835:     sched:sched_switch: kcompactd0:43 [120] S ==> kworker/1:1:49 [120]
+ kworker/1:1-mm_      49 [001]   785.327044626:     sched:sched_switch: kworker/1:1:49 [120] I ==> swapper/1:0 [120]
+         swapper       0 [002]   785.328020946:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.328023196:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.328025862:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+         swapper       0 [002]   785.332006888:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.332007971:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.332009929:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+         swapper       0 [002]   785.333007165:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   785.333008248:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   785.333016540:     sched:sched_switch: kworker/2:1:28810 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   785.334513060:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.334515768:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.334558059:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   785.336010829:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.336011413:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.336012704:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+         swapper       0 [002]   785.340005896:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   785.340006396:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   785.340007480:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   785.344511206:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.344513289:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.344552580:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.354510936:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.354512894:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.354552560:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.364510915:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.364512999:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.364552206:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.374510770:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.374512645:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.374551603:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.384510833:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.384512708:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.384551999:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.394510729:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.394512563:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.394551604:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.404512001:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.404514917:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.404555792:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.414510772:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.415008973:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.415049847:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.424510752:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.424512627:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.424551543:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.434510731:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.434512648:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.434551897:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.444510711:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.444512586:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.444551419:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.454510691:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.454512607:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.454551607:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.464510754:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.464512670:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.464551670:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.474511983:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.474515608:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.474557441:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.484510796:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.484512796:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.484551879:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.494511026:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.494513026:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.494552192:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.503009944:     sched:sched_wakeup: kworker/0:3:459 [120] CPU:000
+       synthetic   30131 [000]   785.504007971:     sched:sched_switch: synthetic:30131 [120] R ==> kworker/0:3:459 [120]
+ kworker/0:3-eve     459 [000]   785.504016721:     sched:sched_switch: kworker/0:3:459 [120] I ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.504510839:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.504512839:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.504551963:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   785.511044661:     sched:sched_wakeup: kworker/u12:1:41 [120] CPU:002
+         swapper       0 [002]   785.511053452:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/u12:1:41 [120]
+ kworker/u12:1-e      41 [002]   785.511062660:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+ kworker/u12:1-e      41 [002]   785.511066910:     sched:sched_switch: kworker/u12:1:41 [120] I ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   785.511073702:     sched:sched_switch: kworker/2:1:28810 [120] D ==> swapper/2:0 [120]
+         swapper       0 [002]   785.512012730:     sched:sched_wakeup: kworker/u12:1:41 [120] CPU:002
+         swapper       0 [002]   785.512013355:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/u12:1:41 [120]
+ kworker/u12:1-e      41 [002]   785.512014688:     sched:sched_switch: kworker/u12:1:41 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   785.514511069:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.514513235:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.514552485:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.524510673:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.524512632:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.524551964:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   785.526589893:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   785.526593268:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   785.526644809:     sched:sched_switch: kworker/2:1:28810 [120] D ==> swapper/2:0 [120]
+         swapper       0 [002]   785.527116552:     sched:sched_wakeup: kworker/2:2:15348 [120] CPU:002
+         swapper       0 [002]   785.527120302:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:2:15348 [120]
+ kworker/2:2-eve   15348 [002]   785.527127594:     sched:sched_switch: kworker/2:2:15348 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   785.534511736:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.534514194:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.534554236:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   785.539129627:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   785.539133669:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   785.539139044:     sched:sched_switch: kworker/2:1:28810 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   785.544511424:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.544514132:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.544554965:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.554510904:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.555004813:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.555043729:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.564510925:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.564512758:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.564551633:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.574511905:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.574515030:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.574556988:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.584516134:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.584520634:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.584573634:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.594511823:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.594514406:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.594556822:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.604516594:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.604521177:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.604571176:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.614513157:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.614516323:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.614560323:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.624511720:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.624514053:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.624554136:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.634510908:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.634512741:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.634551574:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.644510763:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.644512679:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.644551470:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.654510576:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.654512409:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.654551408:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.664511680:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.664513888:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.664553096:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.674510618:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.674512535:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.674551493:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.684510890:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.685004674:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.685043715:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.694510661:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.694512494:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.694551285:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.704510849:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.704512724:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.704552598:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.714511537:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.714513412:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.714554161:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   785.719070596:     sched:sched_wakeup: kworker/u12:1:41 [120] CPU:002
+         swapper       0 [002]   785.719082554:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/u12:1:41 [120]
+ kworker/u12:1-e      41 [002]   785.719093387:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+ kworker/u12:1-e      41 [002]   785.719099262:     sched:sched_switch: kworker/u12:1:41 [120] I ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   785.719108137:     sched:sched_switch: kworker/2:1:28810 [120] D ==> swapper/2:0 [120]
+         swapper       0 [002]   785.723305451:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   785.723315784:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   785.723374075:     sched:sched_switch: kworker/2:1:28810 [120] D ==> swapper/2:0 [120]
+         swapper       0 [002]   785.723849776:     sched:sched_wakeup: kworker/2:2:15348 [120] CPU:002
+         swapper       0 [002]   785.723855443:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:2:15348 [120]
+ kworker/2:2-eve   15348 [002]   785.723865818:     sched:sched_switch: kworker/2:2:15348 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   785.724515183:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.724520600:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.724573224:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.734528579:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.734539496:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.734602412:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   785.741073734:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   785.741086192:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   785.741100650:     sched:sched_switch: kworker/2:1:28810 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   785.744513226:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.744517184:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.744562975:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.754516414:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.754521622:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.754569955:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.759010390:     sched:sched_wakeup: kworker/0:3:459 [120] CPU:000
+       synthetic   30131 [000]   785.759012098:     sched:sched_switch: synthetic:30131 [120] R ==> kworker/0:3:459 [120]
+ kworker/0:3-eve     459 [000]   785.759019098:     sched:sched_switch: kworker/0:3:459 [120] I ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.764511060:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.764513018:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.764552310:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.774511082:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.774513123:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.774553456:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.784511561:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.784513811:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.784554852:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.794513374:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.794516791:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.794559665:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.804510979:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.804513062:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.804553937:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.814511750:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.815005076:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.815046617:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.824511396:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.824513813:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.824554813:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [001]   785.831025260:     sched:sched_wakeup: kcompactd0:43 [120] CPU:001
+         swapper       0 [001]   785.831034052:     sched:sched_switch: swapper/1:0 [120] R ==> kcompactd0:43 [120]
+      kcompactd0      43 [001]   785.831040302:     sched:sched_switch: kcompactd0:43 [120] S ==> swapper/1:0 [120]
+         swapper       0 [001]   785.832017371:     sched:sched_wakeup: kworker/1:1:49 [120] CPU:001
+         swapper       0 [001]   785.832019787:     sched:sched_switch: swapper/1:0 [120] R ==> kworker/1:1:49 [120]
+ kworker/1:1-mm_      49 [001]   785.832024871:     sched:sched_switch: kworker/1:1:49 [120] I ==> swapper/1:0 [120]
+       synthetic   30131 [000]   785.834512793:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.834515751:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.834560209:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.844516647:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.844520647:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.844567188:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.854513085:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.854516252:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.854564918:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.864512648:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.864515940:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.864560439:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.874511128:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.874513253:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.874555211:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.884524941:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.884533066:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.884587523:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.887013780:     sched:sched_wakeup: kworker/0:3:459 [120] CPU:000
+       synthetic   30131 [000]   785.887016780:     sched:sched_switch: synthetic:30131 [120] R ==> kworker/0:3:459 [120]
+ kworker/0:3-eve     459 [000]   785.887024488:     sched:sched_switch: kworker/0:3:459 [120] I ==> synthetic:30131 [120]
+         swapper       0 [001]   785.887522022:     sched:sched_wakeup: multipathd:653 [89] CPU:001
+         swapper       0 [001]   785.887532314:     sched:sched_switch: swapper/1:0 [120] R ==> multipathd:653 [89]
+      multipathd     653 [001]   785.887564938:     sched:sched_wakeup: multipathd:642 [89] CPU:000
+       synthetic   30131 [000]   785.887570480:     sched:sched_switch: synthetic:30131 [120] R ==> multipathd:642 [89]
+      multipathd     642 [000]   785.887577647:     sched:sched_switch: multipathd:642 [89] S ==> synthetic:30131 [120]
+      multipathd     653 [001]   785.887578813:     sched:sched_switch: multipathd:653 [89] S ==> swapper/1:0 [120]
+       synthetic   30131 [000]   785.894511754:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.894514046:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.894558795:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.904513359:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.904517234:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.904562150:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.914513380:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.914517088:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.914561504:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.924516693:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.924521568:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.924569359:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   785.927028948:     sched:sched_wakeup: kworker/u12:1:41 [120] CPU:002
+         swapper       0 [002]   785.927034656:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/u12:1:41 [120]
+ kworker/u12:1-e      41 [002]   785.927048281:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+ kworker/u12:1-e      41 [002]   785.927056239:     sched:sched_switch: kworker/u12:1:41 [120] I ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   785.927064781:     sched:sched_switch: kworker/2:1:28810 [120] D ==> swapper/2:0 [120]
+         swapper       0 [002]   785.928024434:     sched:sched_wakeup: kworker/2:2:15348 [120] CPU:002
+         swapper       0 [002]   785.928029184:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:2:15348 [120]
+ kworker/2:2-eve   15348 [002]   785.928039600:     sched:sched_switch: kworker/2:2:15348 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   785.934516964:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.934521714:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.934570672:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   785.938692820:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   785.938698820:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   785.938739945:     sched:sched_switch: kworker/2:1:28810 [120] D ==> swapper/2:0 [120]
+         swapper       0 [002]   785.939612015:     sched:sched_wakeup: kworker/2:2:15348 [120] CPU:002
+         swapper       0 [002]   785.939619099:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:2:15348 [120]
+ kworker/2:2-eve   15348 [002]   785.939629265:     sched:sched_switch: kworker/2:2:15348 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   785.944514194:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.945011229:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.945069519:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   785.950385525:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   785.950391275:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   785.950402734:     sched:sched_switch: kworker/2:1:28810 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   785.951020891:     sched:sched_wakeup: kworker/0:3:459 [120] CPU:000
+       synthetic   30131 [000]   785.951023308:     sched:sched_switch: synthetic:30131 [120] R ==> kworker/0:3:459 [120]
+ kworker/0:3-eve     459 [000]   785.951028349:     sched:sched_switch: kworker/0:3:459 [120] I ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.954511924:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.954514882:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.954558215:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.964512195:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.964514945:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.964558111:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   785.966382626:     sched:sched_wakeup: perf:30087 [120] CPU:002
+         swapper       0 [002]   785.966386043:     sched:sched_switch: swapper/2:0 [120] R ==> perf:30087 [120]
+            perf   30087 [002]   785.966433042:     sched:sched_switch: perf:30087 [120] S ==> swapper/2:0 [120]
+       synthetic   30131 [000]   785.974513716:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.974516925:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.974560257:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.984512154:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.984514863:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.984557987:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   785.994512134:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   785.994515051:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   785.994558675:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.004512280:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.004515114:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.004558155:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.014512260:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.014515010:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.014560176:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.024513740:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.024518281:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.024564697:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.034519303:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.034525511:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.034574927:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.044511116:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.044513241:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.044552657:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.054511095:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.054513137:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.054555053:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.064512242:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.064515158:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.064558574:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.074513888:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.075011923:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.075058880:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.084512326:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.084515451:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.084559617:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.094512264:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.094515056:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.094558222:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.104511035:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.104513077:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.104554951:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.114512390:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.114515140:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.114558306:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.124512036:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.124514786:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.124557994:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.134512224:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.134515183:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.134558265:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   786.135048175:     sched:sched_wakeup: kworker/u12:1:41 [120] CPU:002
+         swapper       0 [002]   786.135054508:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/u12:1:41 [120]
+ kworker/u12:1-e      41 [002]   786.135065383:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+ kworker/u12:1-e      41 [002]   786.135068925:     sched:sched_switch: kworker/u12:1:41 [120] I ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   786.135078133:     sched:sched_switch: kworker/2:1:28810 [120] D ==> swapper/2:0 [120]
+         swapper       0 [002]   786.135592500:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   786.135595125:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   786.135636208:     sched:sched_switch: kworker/2:1:28810 [120] D ==> swapper/2:0 [120]
+         swapper       0 [002]   786.136217408:     sched:sched_wakeup: kworker/2:2:15348 [120] CPU:002
+         swapper       0 [002]   786.136224658:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:2:15348 [120]
+ kworker/2:2-eve   15348 [002]   786.136231158:     sched:sched_switch: kworker/2:2:15348 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   786.144512162:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.144514829:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.144557870:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   786.151657350:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   786.151668517:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   786.151686142:     sched:sched_switch: kworker/2:1:28810 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   786.154520434:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.154529892:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.154584516:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.164520247:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.164526788:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.164579829:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.174511351:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.174513476:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.174555142:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.184513831:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.184517498:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.184561455:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.194511061:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.194513144:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.194554560:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.204511290:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.205005908:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.205047574:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   786.207049670:     sched:sched_wakeup: kworker/u12:1:41 [120] CPU:002
+         swapper       0 [002]   786.207059628:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/u12:1:41 [120]
+ kworker/u12:1-e      41 [002]   786.207092836:     sched:sched_switch: kworker/u12:1:41 [120] D ==> swapper/2:0 [120]
+         swapper       0 [001]   786.207111794:     sched:sched_wakeup: usb-storage:463 [120] CPU:001
+         swapper       0 [001]   786.207119544:     sched:sched_switch: swapper/1:0 [120] R ==> usb-storage:463 [120]
+     usb-storage     463 [001]   786.207183877:     sched:sched_switch: usb-storage:463 [120] S ==> swapper/1:0 [120]
+         swapper       0 [001]   786.207347041:     sched:sched_wakeup: usb-storage:463 [120] CPU:001
+         swapper       0 [001]   786.207349749:     sched:sched_switch: swapper/1:0 [120] R ==> usb-storage:463 [120]
+     usb-storage     463 [001]   786.207489539:     sched:sched_switch: usb-storage:463 [120] D ==> swapper/1:0 [120]
+         swapper       0 [001]   786.207507664:     sched:sched_wakeup: usb-storage:463 [120] CPU:001
+         swapper       0 [001]   786.207509622:     sched:sched_switch: swapper/1:0 [120] R ==> usb-storage:463 [120]
+     usb-storage     463 [001]   786.207635537:     sched:sched_switch: usb-storage:463 [120] S ==> swapper/1:0 [120]
+         swapper       0 [001]   786.207659245:     sched:sched_wakeup: usb-storage:463 [120] CPU:001
+         swapper       0 [001]   786.207661036:     sched:sched_switch: swapper/1:0 [120] R ==> usb-storage:463 [120]
+     usb-storage     463 [001]   786.207673744:     sched:sched_switch: usb-storage:463 [120] S ==> swapper/1:0 [120]
+         swapper       0 [002]   786.207696452:     sched:sched_wakeup: kworker/u12:1:41 [120] CPU:002
+         swapper       0 [002]   786.207700036:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/u12:1:41 [120]
+ kworker/u12:1-e      41 [002]   786.207704952:     sched:sched_switch: kworker/u12:1:41 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   786.214511937:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.214514645:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.214557019:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.224511250:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.224513250:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.224553957:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.234510854:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.234512813:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.234572479:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.244511167:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.244513209:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.244553542:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.254510814:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.254512730:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.254552897:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.264512293:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.264515293:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.264559793:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.274514565:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.274518690:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.274566897:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.284515586:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.284520336:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.284567502:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.294515982:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.294521066:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.294568898:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.304511754:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.304514379:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.304582753:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.314513192:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.314516025:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.314560774:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.324518713:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.325008539:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.325063080:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.334512818:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.334516026:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.334561359:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   786.335052977:     sched:sched_wakeup: kworker/u12:1:41 [120] CPU:002
+         swapper       0 [001]   786.335053060:     sched:sched_wakeup: kcompactd0:43 [120] CPU:001
+         swapper       0 [001]   786.335060601:     sched:sched_switch: swapper/1:0 [120] R ==> kcompactd0:43 [120]
+         swapper       0 [002]   786.335060601:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/u12:1:41 [120]
+      kcompactd0      43 [001]   786.335068935:     sched:sched_switch: kcompactd0:43 [120] S ==> swapper/1:0 [120]
+ kworker/u12:1-e      41 [002]   786.335141142:     sched:sched_switch: kworker/u12:1:41 [120] I ==> swapper/2:0 [120]
+         swapper       0 [002]   786.343034986:     sched:sched_wakeup: kworker/u12:1:41 [120] CPU:002
+         swapper       0 [002]   786.343040902:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/u12:1:41 [120]
+ kworker/u12:1-e      41 [002]   786.343059694:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+ kworker/u12:1-e      41 [002]   786.343063443:     sched:sched_switch: kworker/u12:1:41 [120] I ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   786.343069693:     sched:sched_switch: kworker/2:1:28810 [120] D ==> swapper/2:0 [120]
+       synthetic   30131 [000]   786.344513714:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.344517589:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.344566005:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   786.351293741:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   786.351299740:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   786.351351615:     sched:sched_switch: kworker/2:1:28810 [120] D ==> swapper/2:0 [120]
+         swapper       0 [002]   786.351928148:     sched:sched_wakeup: kworker/2:2:15348 [120] CPU:002
+         swapper       0 [002]   786.351932023:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:2:15348 [120]
+ kworker/2:2-eve   15348 [002]   786.351938523:     sched:sched_switch: kworker/2:2:15348 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   786.354512319:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.354515527:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.354559610:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.364510923:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.364512923:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.364552215:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   786.366690433:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   786.366695558:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   786.366701517:     sched:sched_switch: kworker/2:1:28810 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   786.374512903:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.374515403:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.374556111:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.384513424:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.384516799:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.384561340:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.394518821:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.394526112:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.394580695:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.399049630:     sched:sched_wakeup: kworker/0:1H:493 [100] CPU:000
+         swapper       0 [002]   786.399087879:     sched:sched_wakeup: kworker/u12:1:41 [120] CPU:002
+         swapper       0 [002]   786.399099379:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/u12:1:41 [120]
+ kworker/u12:1-e      41 [002]   786.399302293:     sched:sched_switch: kworker/u12:1:41 [120] I ==> swapper/2:0 [120]
+         swapper       0 [002]   786.400071948:     sched:sched_wakeup: kworker/u12:1:41 [120] CPU:002
+         swapper       0 [002]   786.400092615:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/u12:1:41 [120]
+       synthetic   30131 [000]   786.400103656:     sched:sched_switch: synthetic:30131 [120] R ==> kworker/0:1H:493 [100]
+ kworker/u12:1-e      41 [002]   786.400104281:     sched:sched_switch: kworker/u12:1:41 [120] I ==> swapper/2:0 [120]
+ kworker/0:1H-kb     493 [000]   786.400133156:     sched:sched_switch: kworker/0:1H:493 [100] I ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.404514800:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.404518925:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.404569383:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.414511155:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.414513363:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.414552696:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.424512926:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.424516760:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.424558717:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.434512823:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.434515156:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.434554864:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.444512927:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.444515386:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.444557927:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.454512449:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.455009400:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.455055483:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   786.459781580:     sched:sched_wakeup: chronyd:1072 [120] CPU:002
+         swapper       0 [002]   786.459791414:     sched:sched_switch: swapper/2:0 [120] R ==> chronyd:1072 [120]
+         chronyd    1072 [002]   786.460496320:     sched:sched_switch: chronyd:1072 [120] S ==> swapper/2:0 [120]
+       synthetic   30131 [000]   786.463009075:     sched:sched_wakeup: kworker/0:3:459 [120] CPU:000
+       synthetic   30131 [000]   786.463011200:     sched:sched_switch: synthetic:30131 [120] R ==> kworker/0:3:459 [120]
+ kworker/0:3-eve     459 [000]   786.463016533:     sched:sched_switch: kworker/0:3:459 [120] I ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.464511262:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.464513262:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.464554553:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.474510741:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.474512658:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.474551949:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.484515179:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.484518179:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.484561887:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   786.486564150:     sched:sched_wakeup: chronyd:1072 [120] CPU:002
+         swapper       0 [002]   786.486574024:     sched:sched_switch: swapper/2:0 [120] R ==> chronyd:1072 [120]
+         chronyd    1072 [002]   786.486659065:     sched:sched_switch: chronyd:1072 [120] S ==> swapper/2:0 [120]
+         swapper       0 [002]   786.487016101:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   786.487017143:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   786.487020393:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+         swapper       0 [002]   786.491013002:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   786.491014460:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   786.491017668:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   786.494511326:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.494513659:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.494553908:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.504510930:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.504512847:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.504551888:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.514511243:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.514513285:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.514554201:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.524510806:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.524512681:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.524551722:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.534511786:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.534514411:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.534554702:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [001]   786.535428231:     sched:sched_wakeup: systemd-udevd:662 [120] CPU:001
+         swapper       0 [001]   786.535436439:     sched:sched_switch: swapper/1:0 [120] R ==> systemd-udevd:662 [120]
+         swapper       0 [002]   786.535615478:     sched:sched_wakeup: (udev-worker):30059 [120] CPU:002
+         swapper       0 [002]   786.535628395:     sched:sched_switch: swapper/2:0 [120] R ==> (udev-worker):30059 [120]
+   systemd-udevd     662 [001]   786.535651811:     sched:sched_switch: systemd-udevd:662 [120] S ==> swapper/1:0 [120]
+         swapper       0 [001]   786.536031931:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:001
+         swapper       0 [001]   786.536043805:     sched:sched_switch: swapper/1:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [001]   786.536045805:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/1:0 [120]
+         swapper       0 [001]   786.536151429:     sched:sched_wakeup: systemd-udevd:662 [120] CPU:001
+          :30059   30059 [002]   786.536151679:     sched:sched_switch: (udev-worker):30059 [120] Z ==> swapper/2:0 [120]
+         swapper       0 [001]   786.536153637:     sched:sched_switch: swapper/1:0 [120] R ==> systemd-udevd:662 [120]
+   systemd-udevd     662 [001]   786.536448508:     sched:sched_switch: systemd-udevd:662 [120] S ==> swapper/1:0 [120]
+         swapper       0 [001]   786.540013873:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:001
+         swapper       0 [001]   786.540015248:     sched:sched_switch: swapper/1:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [001]   786.540018164:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/1:0 [120]
+         swapper       0 [001]   786.544015856:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:001
+         swapper       0 [001]   786.544021523:     sched:sched_switch: swapper/1:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [001]   786.544023648:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/1:0 [120]
+       synthetic   30131 [000]   786.544516099:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.544519766:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.544563057:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   786.545013842:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   786.545015300:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   786.545036175:     sched:sched_switch: kworker/2:1:28810 [120] I ==> swapper/2:0 [120]
+         swapper       0 [001]   786.546021952:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:001
+         swapper       0 [001]   786.546024202:     sched:sched_switch: swapper/1:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [001]   786.546026202:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/1:0 [120]
+         swapper       0 [001]   786.551010921:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:001
+         swapper       0 [001]   786.551012296:     sched:sched_switch: swapper/1:0 [120] R ==> rcu_preempt:15 [120]
+         swapper       0 [002]   786.551012296:     sched:sched_wakeup: kworker/u12:1:41 [120] CPU:002
+         swapper       0 [002]   786.551014088:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/u12:1:41 [120]
+     rcu_preempt      15 [001]   786.551014296:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/1:0 [120]
+ kworker/u12:1-e      41 [002]   786.551019588:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+ kworker/u12:1-e      41 [002]   786.551022588:     sched:sched_switch: kworker/u12:1:41 [120] I ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   786.551026838:     sched:sched_switch: kworker/2:1:28810 [120] D ==> swapper/2:0 [120]
+       synthetic   30131 [000]   786.554518037:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.554521995:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.554564328:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [001]   786.556008015:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:001
+         swapper       0 [001]   786.556008682:     sched:sched_switch: swapper/1:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [001]   786.556010182:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/1:0 [120]
+         swapper       0 [001]   786.557016876:     sched:sched_wakeup: kworker/1:1:49 [120] CPU:001
+         swapper       0 [001]   786.557019626:     sched:sched_switch: swapper/1:0 [120] R ==> kworker/1:1:49 [120]
+ kworker/1:1-mm_      49 [001]   786.557052083:     sched:sched_switch: kworker/1:1:49 [120] I ==> swapper/1:0 [120]
+         swapper       0 [001]   786.558009028:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:001
+         swapper       0 [001]   786.558009611:     sched:sched_switch: swapper/1:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [001]   786.558010820:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/1:0 [120]
+         swapper       0 [001]   786.562011345:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:001
+         swapper       0 [001]   786.562011845:     sched:sched_switch: swapper/1:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [001]   786.562012886:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/1:0 [120]
+       synthetic   30131 [000]   786.564511392:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.564513767:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.564553516:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   786.566051036:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   786.566054703:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   786.566081244:     sched:sched_switch: kworker/2:1:28810 [120] D ==> swapper/2:0 [120]
+         swapper       0 [002]   786.566414114:     sched:sched_wakeup: kworker/2:2:15348 [120] CPU:002
+         swapper       0 [002]   786.566417281:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:2:15348 [120]
+ kworker/2:2-eve   15348 [002]   786.566421656:     sched:sched_switch: kworker/2:2:15348 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   786.574510871:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.574512788:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.574551871:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   786.579730462:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   786.579734546:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   786.579739504:     sched:sched_switch: kworker/2:1:28810 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   786.584510768:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.585004844:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.585043885:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.594510747:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.594512622:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.594551538:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.604510602:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.604512477:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.604551351:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   786.607037982:     sched:sched_wakeup: kworker/u12:1:41 [120] CPU:002
+         swapper       0 [002]   786.607042440:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/u12:1:41 [120]
+ kworker/u12:1-e      41 [002]   786.607048149:     sched:sched_switch: kworker/u12:1:41 [120] I ==> swapper/2:0 [120]
+         swapper       0 [001]   786.607256854:     sched:sched_wakeup: sleep:30056 [120] CPU:001
+         swapper       0 [001]   786.607262520:     sched:sched_switch: swapper/1:0 [120] R ==> sleep:30056 [120]
+          :30056   30056 [001]   786.607770388:     sched:sched_switch: sleep:30056 [120] Z ==> swapper/1:0 [120]
+         swapper       0 [002]   786.607773721:     sched:sched_wakeup: bash:13346 [120] CPU:002
+         swapper       0 [002]   786.607784805:     sched:sched_switch: swapper/2:0 [120] R ==> bash:13346 [120]
+         swapper       0 [001]   786.608012260:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:001
+         swapper       0 [001]   786.608013426:     sched:sched_switch: swapper/1:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [001]   786.608017301:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/1:0 [120]
+            bash   13346 [002]   786.608127883: sched:sched_wakeup_new: bash:30134 [120] CPU:001
+         swapper       0 [001]   786.608133633:     sched:sched_switch: swapper/1:0 [120] R ==> bash:30134 [120]
+            bash   13346 [002]   786.608195674:     sched:sched_switch: bash:13346 [120] S ==> swapper/2:0 [120]
+         swapper       0 [002]   786.610029939:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   786.610032064:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   786.610035480:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+           sleep   30134 [001]   786.610139770:     sched:sched_wakeup: kworker/1:1:49 [120] CPU:001
+           sleep   30134 [001]   786.610145062:     sched:sched_switch: sleep:30134 [120] R ==> kworker/1:1:49 [120]
+ kworker/1:1-mm_      49 [001]   786.610160437:     sched:sched_switch: kworker/1:1:49 [120] I ==> sleep:30134 [120]
+           sleep   30134 [001]   786.611853537:     sched:sched_switch: sleep:30134 [120] S ==> swapper/1:0 [120]
+         swapper       0 [002]   786.612014951:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   786.612016826:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   786.612018951:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   786.614577164:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.614611747:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.614664830:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   786.617012254:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   786.617015254:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   786.617020504:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+         swapper       0 [002]   786.621012446:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   786.621016112:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   786.621019404:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+         swapper       0 [002]   786.623013042:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   786.623013875:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   786.623015916:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   786.624542978:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.624546853:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.624589144:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   786.628006219:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   786.628006844:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   786.628008052:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+       synthetic   30131 [000]   786.634511624:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.634514083:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.634553957:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.644511021:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.644512937:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.644552103:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.654510917:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.654512792:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.654552416:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.664510938:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.664512855:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.664552021:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.674510751:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.674512585:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.674551626:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.684511439:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.684513898:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.684553605:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.694510669:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.694512544:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+       synthetic   30130 [000]   786.694551502:     sched:sched_switch: synthetic:30130 [120] S ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.704510815:     sched:sched_wakeup: synthetic:30130 [120] CPU:000
+       synthetic   30131 [000]   786.704512774:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+          :30130   30130 [000]   786.704615647:     sched:sched_wakeup: synthetic:30129 [120] CPU:000
+          :30130   30130 [000]   786.704623230:     sched:sched_switch: synthetic:30130 [120] R ==> synthetic:30131 [120]
+       synthetic   30131 [000]   786.706005127:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30130 [120]
+             :-1      -1 [000]   786.706014752:     sched:sched_switch: synthetic:30130 [120] X ==> synthetic:30129 [120]
+       synthetic   30129 [000]   786.706025835:     sched:sched_switch: synthetic:30129 [120] S ==> synthetic:30131 [120]
+         swapper       0 [002]   786.707042487:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   786.707045779:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   786.707048029:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+         swapper       0 [002]   786.711040096:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   786.711042970:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   786.711045179:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+         swapper       0 [002]   786.713041900:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:002
+         swapper       0 [002]   786.713044650:     sched:sched_switch: swapper/2:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [002]   786.713046650:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/2:0 [120]
+          :30131   30131 [000]   786.714501504:     sched:sched_wakeup: synthetic:30129 [120] CPU:000
+          :30131   30131 [000]   786.714503629:     sched:sched_switch: synthetic:30131 [120] R ==> synthetic:30129 [120]
+          :30129   30129 [000]   786.714709584:     sched:sched_switch: synthetic:30129 [120] Z ==> synthetic:30131 [120]
+             :-1      -1 [000]   786.714716959:     sched:sched_wakeup: timeout:30127 [120] CPU:000
+             :-1      -1 [000]   786.714725292:     sched:sched_switch: synthetic:30131 [120] X ==> timeout:30127 [120]
+          :30127   30127 [000]   786.715103745:     sched:sched_switch: timeout:30127 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [002]   786.715129369:     sched:sched_wakeup: sh:30121 [120] CPU:002
+         swapper       0 [002]   786.715132244:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30121 [120]
+              sh   30121 [002]   786.715261242: sched:sched_wakeup_new: sh:30135 [120] CPU:000
+         swapper       0 [000]   786.715267201:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30135 [120]
+              sh   30121 [002]   786.715268034:     sched:sched_switch: sh:30121 [120] D ==> swapper/2:0 [120]
+         swapper       0 [002]   786.715398990:     sched:sched_wakeup: sh:30121 [120] CPU:002
+         swapper       0 [002]   786.715401032:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30121 [120]
+              sh   30121 [002]   786.715405157:     sched:sched_switch: sh:30121 [120] S ==> swapper/2:0 [120]
+          :30135   30135 [000]   786.716086772:     sched:sched_switch: grep:30135 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [002]   786.716089939:     sched:sched_wakeup: sh:30121 [120] CPU:002
+         swapper       0 [002]   786.716092022:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30121 [120]
+              sh   30121 [002]   786.716197979: sched:sched_wakeup_new: sh:30136 [120] CPU:001
+         swapper       0 [001]   786.716214062:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30136 [120]
+              sh   30121 [002]   786.716230895:     sched:sched_switch: sh:30121 [120] S ==> swapper/2:0 [120]
+         swapper       0 [002]   786.717996953:     sched:sched_wakeup: sh:30121 [120] CPU:002
+         swapper       0 [002]   786.717999619:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30121 [120]
+              sh   30121 [002]   786.718016869:     sched:sched_switch: sh:30121 [120] S ==> swapper/2:0 [120]
+         swapper       0 [000]   786.718018161:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:000
+         swapper       0 [000]   786.718022786:     sched:sched_switch: swapper/0:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [000]   786.718026077:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/0:0 [120]
+          :30136   30136 [001]   786.718174034:     sched:sched_switch: cat:30136 [120] Z ==> swapper/1:0 [120]
+         swapper       0 [002]   786.718202408:     sched:sched_wakeup: sh:30121 [120] CPU:002
+         swapper       0 [002]   786.718205075:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30121 [120]
+              sh   30121 [002]   786.718294365: sched:sched_wakeup_new: sh:30137 [120] CPU:000
+         swapper       0 [000]   786.718301157:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30137 [120]
+              sh   30121 [002]   786.718327698:     sched:sched_switch: sh:30121 [120] S ==> swapper/2:0 [120]
+         swapper       0 [001]   786.719011896:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:001
+         swapper       0 [001]   786.719013480:     sched:sched_switch: swapper/1:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [001]   786.719016438:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/1:0 [120]
+             cat   30137 [000]   786.719017646:     sched:sched_wakeup: kworker/0:3:459 [120] CPU:000
+             cat   30137 [000]   786.719020730:     sched:sched_switch: cat:30137 [120] R ==> kworker/0:3:459 [120]
+         swapper       0 [002]   786.719060604:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   786.719063937:     sched:sched_switch: swapper/2:0 [120] R ==> kworker/2:1:28810 [120]
+ kworker/2:1-eve   28810 [002]   786.719068312:     sched:sched_switch: kworker/2:1:28810 [120] I ==> swapper/2:0 [120]
+ kworker/0:3-eve     459 [000]   786.719074687:     sched:sched_switch: kworker/0:3:459 [120] I ==> cat:30137 [120]
+         swapper       0 [002]   786.719673095:     sched:sched_wakeup: sh:30121 [120] CPU:002
+         swapper       0 [002]   786.719678678:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30121 [120]
+              sh   30121 [002]   786.719684428:     sched:sched_switch: sh:30121 [120] S ==> swapper/2:0 [120]
+         swapper       0 [002]   786.719768427:     sched:sched_wakeup: sh:30121 [120] CPU:002
+          :30137   30137 [000]   786.719769469:     sched:sched_switch: cat:30137 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [002]   786.719770552:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30121 [120]
+              sh   30121 [002]   786.719861926: sched:sched_wakeup_new: sh:30138 [120] CPU:001
+         swapper       0 [001]   786.719869092:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30138 [120]
+              sh   30121 [002]   786.719869426:     sched:sched_switch: sh:30121 [120] D ==> swapper/2:0 [120]
+         swapper       0 [002]   786.719943883:     sched:sched_wakeup: sh:30121 [120] CPU:002
+         swapper       0 [002]   786.719949383:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30121 [120]
+              sh   30121 [002]   786.719954591:     sched:sched_switch: sh:30121 [120] S ==> swapper/2:0 [120]
+             awk   30138 [001]   786.720012090:     sched:sched_wakeup: kworker/1:1:49 [120] CPU:001
+             awk   30138 [001]   786.720013965:     sched:sched_switch: awk:30138 [120] R ==> kworker/1:1:49 [120]
+ kworker/1:1-mm_      49 [001]   786.720016757:     sched:sched_switch: kworker/1:1:49 [120] I ==> awk:30138 [120]
+         swapper       0 [000]   786.720023632:     sched:sched_wakeup: kworker/0:3:459 [120] CPU:000
+         swapper       0 [000]   786.720029382:     sched:sched_switch: swapper/0:0 [120] R ==> kworker/0:3:459 [120]
+ kworker/0:3-eve     459 [000]   786.720041631:     sched:sched_switch: kworker/0:3:459 [120] I ==> swapper/0:0 [120]
+          :30138   30138 [001]   786.720759371:     sched:sched_switch: awk:30138 [120] Z ==> swapper/1:0 [120]
+         swapper       0 [002]   786.720765038:     sched:sched_wakeup: sh:30121 [120] CPU:002
+         swapper       0 [002]   786.720767246:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30121 [120]
+              sh   30121 [002]   786.720824412: sched:sched_wakeup_new: sh:30139 [120] CPU:000
+         swapper       0 [000]   786.720831870:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30139 [120]
+              sh   30121 [002]   786.720845578:     sched:sched_switch: sh:30121 [120] S ==> swapper/2:0 [120]
+         swapper       0 [001]   786.721024034:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:001
+         swapper       0 [001]   786.721026159:     sched:sched_switch: swapper/1:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [001]   786.721028950:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/1:0 [120]
+         swapper       0 [002]   786.721765190:     sched:sched_wakeup: sh:30121 [120] CPU:002
+         swapper       0 [002]   786.721767440:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30121 [120]
+              sh   30121 [002]   786.721772773:     sched:sched_switch: sh:30121 [120] S ==> swapper/2:0 [120]
+          :30139   30139 [000]   786.721892646:     sched:sched_switch: cat:30139 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [002]   786.721902188:     sched:sched_wakeup: sh:30121 [120] CPU:002
+         swapper       0 [002]   786.721903813:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30121 [120]
+              sh   30121 [002]   786.721972353: sched:sched_wakeup_new: sh:30140 [120] CPU:001
+         swapper       0 [001]   786.721987395:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30140 [120]
+              sh   30121 [002]   786.722002270:     sched:sched_switch: sh:30121 [120] S ==> swapper/2:0 [120]
+              sh   30140 [001]   786.722017603:     sched:sched_wakeup: kworker/1:1:49 [120] CPU:001
+              sh   30140 [001]   786.722019436:     sched:sched_switch: sh:30140 [120] R ==> kworker/1:1:49 [120]
+         swapper       0 [000]   786.722030102:     sched:sched_wakeup: kworker/0:3:459 [120] CPU:000
+ kworker/1:1-mm_      49 [001]   786.722035061:     sched:sched_switch: kworker/1:1:49 [120] I ==> sh:30140 [120]
+         swapper       0 [000]   786.722036811:     sched:sched_switch: swapper/0:0 [120] R ==> kworker/0:3:459 [120]
+ kworker/0:3-eve     459 [000]   786.722040852:     sched:sched_switch: kworker/0:3:459 [120] I ==> swapper/0:0 [120]
+              sh   30140 [001]   786.722078268:     sched:sched_wakeup: migration/1:23 [0] CPU:001
+              sh   30140 [001]   786.722079227:     sched:sched_switch: sh:30140 [120] R ==> migration/1:23 [0]
+         swapper       0 [000]   786.722091227:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30140 [120]
+     migration/1      23 [001]   786.722092477:     sched:sched_switch: migration/1:23 [0] S ==> swapper/1:0 [120]
+         swapper       0 [002]   786.722924506:     sched:sched_wakeup: sh:30121 [120] CPU:002
+         swapper       0 [002]   786.722950464:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30121 [120]
+              sh   30121 [002]   786.722955881:     sched:sched_switch: sh:30121 [120] S ==> swapper/2:0 [120]
+          :30140   30140 [000]   786.722993380:     sched:sched_switch: cat:30140 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [002]   786.723038296:     sched:sched_wakeup: sh:30121 [120] CPU:002
+         swapper       0 [002]   786.723061337:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30121 [120]
+         swapper       0 [001]   786.723063796:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:001
+         swapper       0 [001]   786.723066254:     sched:sched_switch: swapper/1:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [001]   786.723069171:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/1:0 [120]
+              sh   30121 [002]   786.723182752: sched:sched_wakeup_new: sh:30141 [120] CPU:001
+         swapper       0 [001]   786.723189044:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30141 [120]
+              sh   30121 [002]   786.723189961:     sched:sched_switch: sh:30121 [120] D ==> swapper/2:0 [120]
+         swapper       0 [002]   786.723268293:     sched:sched_wakeup: sh:30121 [120] CPU:002
+         swapper       0 [002]   786.723270626:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30121 [120]
+              sh   30121 [002]   786.723274376:     sched:sched_switch: sh:30121 [120] S ==> swapper/2:0 [120]
+          :30141   30141 [001]   786.723525747:     sched:sched_switch: summarize-synth:30141 [120] Z ==> swapper/1:0 [120]
+         swapper       0 [002]   786.723630288:     sched:sched_wakeup: sh:30121 [120] CPU:002
+         swapper       0 [002]   786.723633912:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30121 [120]
+          :30121   30121 [002]   786.723710578:     sched:sched_switch: sh:30121 [120] Z ==> swapper/2:0 [120]
+         swapper       0 [001]   786.723714245:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   786.723717911:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   786.723817618: sched:sched_wakeup_new: sh:30142 [120] CPU:002
+         swapper       0 [002]   786.723825326:     sched:sched_switch: swapper/2:0 [120] R ==> sh:30142 [120]
+              sh   30086 [001]   786.723899575: sched:sched_wakeup_new: sh:30143 [120] CPU:000
+         swapper       0 [000]   786.723904617:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30143 [120]
+              sh   30086 [001]   786.723970074: sched:sched_wakeup_new: sh:30144 [120] CPU:001
+              sh   30086 [001]   786.723981949:     sched:sched_switch: sh:30086 [120] S ==> sh:30144 [120]
+              sh   30143 [000]   786.724062406:     sched:sched_wakeup: kworker/0:3:459 [120] CPU:000
+           xargs   30144 [001]   786.724506483:     sched:sched_switch: xargs:30144 [120] S ==> swapper/1:0 [120]
+          :30142   30142 [002]   786.724726563:     sched:sched_switch: find:30142 [120] Z ==> swapper/2:0 [120]
+         swapper       0 [001]   786.724729897:     sched:sched_wakeup: sh:30086 [120] CPU:001
+         swapper       0 [001]   786.724732230:     sched:sched_switch: swapper/1:0 [120] R ==> sh:30086 [120]
+              sh   30086 [001]   786.724741313:     sched:sched_switch: sh:30086 [120] S ==> swapper/1:0 [120]
+         swapper       0 [001]   786.725069558:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:001
+         swapper       0 [001]   786.725073850:     sched:sched_switch: swapper/1:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [001]   786.725079391:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/1:0 [120]
+            sort   30143 [000]   786.725444053: sched:sched_wakeup_new: sort:30145 [120] CPU:002
+         swapper       0 [002]   786.725452094:     sched:sched_switch: swapper/2:0 [120] R ==> sort:30145 [120]
+            sort   30143 [000]   786.725473594: sched:sched_wakeup_new: sort:30146 [120] CPU:001
+         swapper       0 [001]   786.725478427:     sched:sched_switch: swapper/1:0 [120] R ==> sort:30146 [120]
+            sort   30145 [002]   786.725483802:     sched:sched_switch: sort:30145 [120] D ==> swapper/2:0 [120]
+         swapper       0 [002]   786.725489469:     sched:sched_wakeup: sort:30145 [120] CPU:002
+         swapper       0 [002]   786.725491260:     sched:sched_switch: swapper/2:0 [120] R ==> sort:30145 [120]
+            sort   30143 [000]   786.725498969: sched:sched_wakeup_new: sort:30147 [120] CPU:000
+            sort   30143 [000]   786.725501469:     sched:sched_switch: sort:30143 [120] R ==> kworker/0:3:459 [120]
+            sort   30146 [001]   786.725501552:     sched:sched_switch: sort:30146 [120] D ==> swapper/1:0 [120]
+ kworker/0:3-eve     459 [000]   786.725530177:     sched:sched_switch: kworker/0:3:459 [120] I ==> sort:30147 [120]
+            sort   30147 [000]   786.725537051:     sched:sched_switch: sort:30147 [120] D ==> sort:30143 [120]
+            sort   30143 [000]   786.725542301:     sched:sched_switch: sort:30143 [120] S ==> swapper/0:0 [120]
+         swapper       0 [001]   786.726043961:     sched:sched_wakeup: sort:30146 [120] CPU:001
+         swapper       0 [001]   786.726046252:     sched:sched_switch: swapper/1:0 [120] R ==> sort:30146 [120]
+         swapper       0 [000]   786.726060211:     sched:sched_wakeup: sort:30147 [120] CPU:000
+         swapper       0 [000]   786.726061086:     sched:sched_wakeup: sort:30143 [120] CPU:000
+         swapper       0 [000]   786.726063252:     sched:sched_switch: swapper/0:0 [120] R ==> sort:30143 [120]
+            sort   30143 [000]   786.726065877:     sched:sched_switch: sort:30143 [120] S ==> sort:30147 [120]
+            sort   30147 [000]   786.726067335:     sched:sched_switch: sort:30147 [120] D ==> swapper/0:0 [120]
+            sort   30145 [002]   786.726073794:     sched:sched_switch: sort:30145 [120] S ==> swapper/2:0 [120]
+         swapper       0 [000]   786.726113501:     sched:sched_wakeup: sort:30147 [120] CPU:000
+         swapper       0 [000]   786.726118335:     sched:sched_switch: swapper/0:0 [120] R ==> sort:30147 [120]
+            sort   30147 [000]   786.726119501:     sched:sched_switch: sort:30147 [120] D ==> swapper/0:0 [120]
+         swapper       0 [000]   786.726137001:     sched:sched_wakeup: sort:30147 [120] CPU:000
+         swapper       0 [000]   786.726139251:     sched:sched_switch: swapper/0:0 [120] R ==> sort:30147 [120]
+            sort   30146 [001]   786.726144334:     sched:sched_switch: sort:30146 [120] S ==> swapper/1:0 [120]
+         swapper       0 [002]   786.726180500:     sched:sched_wakeup: sort:30143 [120] CPU:002
+         swapper       0 [002]   786.726183125:     sched:sched_switch: swapper/2:0 [120] R ==> sort:30143 [120]
+            sort   30143 [002]   786.726187167:     sched:sched_switch: sort:30143 [120] S ==> swapper/2:0 [120]
+         swapper       0 [002]   786.726641452:     sched:sched_wakeup: sort:30143 [120] CPU:002
+         swapper       0 [002]   786.726643827:     sched:sched_switch: swapper/2:0 [120] R ==> sort:30143 [120]
+            sort   30147 [000]   786.726648994:     sched:sched_switch: sort:30147 [120] S ==> swapper/0:0 [120]
+            sort   30143 [002]   786.726787033: sched:sched_wakeup_new: sort:30148 [120] CPU:000
+         swapper       0 [000]   786.726799325:     sched:sched_switch: swapper/0:0 [120] R ==> sort:30148 [120]
+            sort   30143 [002]   786.726814450:     sched:sched_switch: sort:30143 [120] S ==> swapper/2:0 [120]
+         swapper       0 [001]   786.727034196:     sched:sched_wakeup: rcu_preempt:15 [120] CPU:001
+         swapper       0 [001]   786.727036571:     sched:sched_switch: swapper/1:0 [120] R ==> rcu_preempt:15 [120]
+     rcu_preempt      15 [001]   786.727039488:     sched:sched_switch: rcu_preempt:15 [120] I ==> swapper/1:0 [120]
+             :-1      -1 [000]   786.727391400:     sched:sched_switch: sort:30148 [120] X ==> swapper/0:0 [120]
+         swapper       0 [002]   786.727417857:     sched:sched_wakeup: sort:30143 [120] CPU:002
+         swapper       0 [002]   786.727420191:     sched:sched_switch: swapper/2:0 [120] R ==> sort:30143 [120]
+         swapper       0 [001]   786.727461107:     sched:sched_wakeup: xargs:30144 [120] CPU:001
+         swapper       0 [001]   786.727463648:     sched:sched_switch: swapper/1:0 [120] R ==> xargs:30144 [120]
+           xargs   30144 [001]   786.727469398:     sched:sched_switch: xargs:30144 [120] S ==> swapper/1:0 [120]
+         swapper       0 [000]   786.727481357:     sched:sched_wakeup: sort:30145 [120] CPU:000
+         swapper       0 [000]   786.727482357:     sched:sched_wakeup: sort:30147 [120] CPU:000
+         swapper       0 [000]   786.727484940:     sched:sched_switch: swapper/0:0 [120] R ==> sort:30145 [120]
+          :30143   30143 [002]   786.727487273:     sched:sched_switch: sort:30143 [120] Z ==> swapper/2:0 [120]
+          :30145   30145 [000]   786.727491190:     sched:sched_switch: sort:30145 [120] R ==> sort:30147 [120]
+             :-1      -1 [000]   786.727496606:     sched:sched_switch: sort:30147 [120] X ==> sort:30145 [120]
+             :-1      -1 [000]   786.727498815:     sched:sched_switch: sort:30145 [120] X ==> swapper/0:0 [120]
+         swapper       0 [001]   786.727520814:     sched:sched_wakeup: sort:30146 [120] CPU:001
+         swapper       0 [001]   786.727532814:     sched:sched_switch: swapper/1:0 [120] R ==> sort:30146 [120]
+         swapper       0 [002]   786.727695562:     sched:sched_wakeup: xargs:30144 [120] CPU:002
+         swapper       0 [002]   786.727700770:     sched:sched_switch: swapper/2:0 [120] R ==> xargs:30144 [120]
+             :-1      -1 [001]   786.727705603:     sched:sched_switch: sort:30146 [120] X ==> swapper/1:0 [120]
+         swapper       0 [000]   786.727708728:     sched:sched_wakeup: sh:30086 [120] CPU:000
+         swapper       0 [000]   786.727710770:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30086 [120]
+              sh   30086 [000]   786.727722311:     sched:sched_switch: sh:30086 [120] S ==> swapper/0:0 [120]
+           xargs   30144 [002]   786.727755561: sched:sched_wakeup_new: xargs:30149 [120] CPU:000
+         swapper       0 [000]   786.727761227:     sched:sched_switch: swapper/0:0 [120] R ==> xargs:30149 [120]
+           xargs   30144 [002]   786.727767644:     sched:sched_switch: xargs:30144 [120] S ==> swapper/2:0 [120]
+         swapper       0 [002]   786.727968849:     sched:sched_wakeup: xargs:30144 [120] CPU:002
+         swapper       0 [002]   786.727971099:     sched:sched_switch: swapper/2:0 [120] R ==> xargs:30144 [120]
+           xargs   30144 [002]   786.727982766:     sched:sched_switch: xargs:30144 [120] S ==> swapper/2:0 [120]
+         swapper       0 [002]   786.728023807:     sched:sched_wakeup: kworker/2:1:28810 [120] CPU:002
+         swapper       0 [002]   786.728026057:     sched:sched_wakeup: ksoftirqd/2:30 [120] CPU:002
+         swapper       0 [001]   786.728026140:     sched:sched_wakeup: kworker/1:1:49 [120] CPU:001
+         swapper       0 [002]   786.728027432:     sched:sched_switch: swapper/2:0 [120] R ==> ksoftirqd/2:30 [120]
+         swapper       0 [001]   786.728034849:     sched:sched_wakeup: ksoftirqd/1:24 [120] CPU:001
+         swapper       0 [001]   786.728036432:     sched:sched_switch: swapper/1:0 [120] R ==> kworker/1:1:49 [120]
+ kworker/1:1-mm_      49 [001]   786.728044473:     sched:sched_switch: kworker/1:1:49 [120] I ==> ksoftirqd/1:24 [120]
+     ksoftirqd/2      30 [002]   786.728048390:     sched:sched_switch: ksoftirqd/2:30 [120] S ==> kworker/2:1:28810 [120]
+     ksoftirqd/1      24 [001]   786.728050723:     sched:sched_switch: ksoftirqd/1:24 [120] S ==> swapper/1:0 [120]
+ kworker/2:1-eve   28810 [002]   786.728063223:     sched:sched_switch: kworker/2:1:28810 [120] I ==> swapper/2:0 [120]
+          :30149   30149 [000]   786.729088000:     sched:sched_switch: sha256sum:30149 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [002]   786.729093375:     sched:sched_wakeup: xargs:30144 [120] CPU:002
+         swapper       0 [002]   786.729103166:     sched:sched_switch: swapper/2:0 [120] R ==> xargs:30144 [120]
+          :30144   30144 [002]   786.729173790:     sched:sched_switch: xargs:30144 [120] Z ==> swapper/2:0 [120]
+         swapper       0 [000]   786.729238039:     sched:sched_wakeup: sh:30086 [120] CPU:000
+         swapper       0 [000]   786.729240706:     sched:sched_switch: swapper/0:0 [120] R ==> sh:30086 [120]
+          :30086   30086 [000]   786.729319163:     sched:sched_switch: sh:30086 [120] Z ==> swapper/0:0 [120]
+         swapper       0 [002]   786.729363829:     sched:sched_wakeup: perf:30085 [120] CPU:002
+         swapper       0 [002]   786.729366413:     sched:sched_switch: swapper/2:0 [120] R ==> perf:30085 [120]
+            perf   30085 [002]   786.729436203:     sched:sched_wakeup: migration/2:29 [0] CPU:002
+            perf   30085 [002]   786.729437786:     sched:sched_switch: perf:30085 [120] R ==> migration/2:29 [0]
+         swapper       0 [000]   786.729446870:     sched:sched_switch: swapper/0:0 [120] R ==> perf:30085 [120]
+     migration/2      29 [002]   786.729447620:     sched:sched_switch: migration/2:29 [0] S ==> swapper/2:0 [120]
+         swapper       0 [001]   786.729487619:     sched:sched_switch: swapper/1:0 [120] R ==> perf:30085 [120]
+         swapper       0 [002]   786.729511452:     sched:sched_switch: swapper/2:0 [120] R ==> perf:30085 [120]

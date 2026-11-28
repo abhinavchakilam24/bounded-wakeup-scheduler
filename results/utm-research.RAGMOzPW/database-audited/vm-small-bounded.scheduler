@@ -1,0 +1,14 @@
+bwb attached mode=bounded cpu=0 slice_ns=4000000 period_ns=100000000 budget_ns=20000000 grant_floor_ns=1000000
+running=0 fair_service_ns=0 retained=0 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=20000000
+running=10652 fair_service_ns=560856994 retained=163 failed_moves=0 boost_service_ns=95933178 boost_episodes=3016 preempt_requests=1760 credit_ns=13018533
+running=29032 fair_service_ns=1288548573 retained=439 failed_moves=0 boost_service_ns=222907282 boost_episodes=7186 preempt_requests=4888 credit_ns=19989292
+running=32162 fair_service_ns=2207677653 retained=561 failed_moves=0 boost_service_ns=299912621 boost_episodes=9236 preempt_requests=5314 credit_ns=8982710
+running=40873 fair_service_ns=3011927593 retained=598 failed_moves=0 boost_service_ns=492269585 boost_episodes=14108 preempt_requests=6160 credit_ns=6958207
+running=49948 fair_service_ns=3817496670 retained=652 failed_moves=0 boost_service_ns=682419879 boost_episodes=19372 preempt_requests=7060 credit_ns=7336204
+running=58943 fair_service_ns=4624571271 retained=694 failed_moves=0 boost_service_ns=871871600 boost_episodes=24585 preempt_requests=7914 credit_ns=8163875
+running=66190 fair_service_ns=5481506011 retained=743 failed_moves=0 boost_service_ns=1013782439 boost_episodes=28556 preempt_requests=8731 credit_ns=19987125
+running=66522 fair_service_ns=6481483884 retained=914 failed_moves=0 boost_service_ns=1014973270 boost_episodes=28735 preempt_requests=8908 credit_ns=19965916
+running=66836 fair_service_ns=7480729421 retained=1083 failed_moves=0 boost_service_ns=1016501730 boost_episodes=28901 preempt_requests=9072 credit_ns=19965999
+running=67517 fair_service_ns=8204011717 retained=1187 failed_moves=0 boost_service_ns=1027616061 boost_episodes=29194 preempt_requests=9314 credit_ns=19879208
+running=71078 fair_service_ns=8261928388 retained=1252 failed_moves=0 boost_service_ns=1043589058 boost_episodes=29622 preempt_requests=9644 credit_ns=20000000
+bwb exit kind=64 reason=unregistered from user space

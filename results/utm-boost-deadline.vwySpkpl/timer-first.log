@@ -1,0 +1,22 @@
+mkdir -p build
+bpftool btf dump file "/sys/kernel/btf/vmlinux" format c > "build/vmlinux.h.tmp"
+mv "build/vmlinux.h.tmp" "build/vmlinux.h"
+clang -g -O2 -target bpfel -D__BPF__ -D__TARGET_ARCH_arm64 \
+	-isystem build -Iinclude -I"/opt/srpt-support/reference/scx-c-examples/scheds/include" `pkg-config --cflags libbpf` -c src/bwb.bpf.c -o build/bwb.bpf.o
+bpftool gen skeleton "build/bwb.bpf.o" name bwb > "build/bwb.skel.h.tmp"
+mv "build/bwb.skel.h.tmp" "build/bwb.skel.h"
+cc  -O2 -std=c11 -Wall -Wextra -Werror -Wconversion -Wshadow -Iinclude -isystem build -isystem "/opt/srpt-support/reference/scx-c-examples/scheds/include" \
+	`pkg-config --cflags libbpf` src/bwb.c -o build/bwb `pkg-config --libs libbpf`
+mkdir -p build
+cc  -O2 -std=c11 -Wall -Wextra -Werror -Wconversion -Wshadow src/enroll.c -o build/enroll
+mkdir -p build
+cc  -O2 -std=c11 -Wall -Wextra -Werror -Wconversion -Wshadow workloads/fibo.c -o build/fibo
+mkdir -p build
+cc  -O2 -std=c11 -Wall -Wextra -Werror -Wconversion -Wshadow -pthread workloads/synthetic.c -o build/synthetic
+mkdir -p build
+cc  -O2 -std=c11 -Wall -Wextra -Werror -Wconversion -Wshadow -Iinclude analysis/check-trace.c -o build/check-trace
+mkdir -p build
+cc  -O2 -std=c11 -Wall -Wextra -Werror -Wconversion -Wshadow tests/exercise-scheduler.c -o build/exercise-scheduler
+sh scripts/check-scheduler.sh "timer-first"
+Killed
+Scheduler validation passed

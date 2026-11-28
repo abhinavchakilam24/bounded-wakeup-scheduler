@@ -1,0 +1,2 @@
+id	scenario	policy	status	stage	enable_seq	exit_code
+injected	S1	linux	failed	workload	176	124

@@ -1,0 +1,2 @@
+[ perf record: Woken up 1 times to write data ]
+[ perf record: Captured and wrote 0.361 MB evidence/kernel-waits-linux/perf.data (1585 samples) ]

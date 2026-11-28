@@ -1,0 +1,11 @@
+23999965
+23999965
+23999965
+23999965
+Fair smoke passed. enable_seq before=1 attached=2 after=2
+bwb attached mode=fair-only cpu=0 slice_ns=4000000 period_ns=0 budget_ns=0 grant_floor_ns=0
+running=0 fair_service_ns=0 retained=0 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=18 fair_service_ns=56984207 retained=1 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=189 fair_service_ns=777339121 retained=5 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+bwb exit kind=64 reason=unregistered from user space
+status=0

@@ -1,0 +1,111 @@
+948:static void update_curr_scx(struct rq *rq)
+1612:		update_curr_scx(rq);
+2201:		update_curr_scx(rq);
+2429:	update_curr_scx(rq);
+2869:static void task_tick_scx(struct rq *rq, struct task_struct *curr, int queued)
+2873:	update_curr_scx(rq);
+3535:	.task_tick		= task_tick_scx,
+3543:	.update_curr		= update_curr_scx,
+6636:__bpf_kfunc void scx_bpf_kick_cpu(s32 cpu, u64 flags)
+static void update_curr_scx(struct rq *rq)
+{
+	struct task_struct *curr = rq->curr;
+	s64 delta_exec;
+
+	delta_exec = update_curr_common(rq);
+	if (unlikely(delta_exec <= 0))
+		return;
+
+	if (curr->scx.slice != SCX_SLICE_INF) {
+		curr->scx.slice -= min_t(u64, curr->scx.slice, delta_exec);
+		if (!curr->scx.slice)
+			touch_core_sched(rq, curr);
+	}
+
+	dl_server_update(&rq->ext_server, delta_exec);
+}
+
+static bool scx_dsq_priq_less(struct rb_node *node_a,
+			      const struct rb_node *node_b)
+{
+	const struct task_struct *a =
+		container_of(node_a, struct task_struct, scx.dsq_priq);
+	const struct task_struct *b =
+		container_of(node_b, struct task_struct, scx.dsq_priq);
+
+	return time_before64(a->scx.dsq_vtime, b->scx.dsq_vtime);
+}
+static void task_tick_scx(struct rq *rq, struct task_struct *curr, int queued)
+{
+	struct scx_sched *sch = scx_root;
+
+	update_curr_scx(rq);
+
+	/*
+	 * While disabling, always resched and refresh core-sched timestamp as
+	 * we can't trust the slice management or ops.core_sched_before().
+	 */
+	if (scx_rq_bypassing(rq)) {
+		curr->scx.slice = 0;
+		touch_core_sched(rq, curr);
+	} else if (SCX_HAS_OP(sch, tick)) {
+		SCX_CALL_OP_TASK(sch, SCX_KF_REST, tick, rq, curr);
+	}
+
+	if (!curr->scx.slice)
+		resched_curr(rq);
+}
+
+#ifdef CONFIG_EXT_GROUP_SCHED
+static struct cgroup *tg_cgrp(struct task_group *tg)
+{
+	/*
+	 * If CGROUP_SCHED is disabled, @tg is NULL. If @tg is an autogroup,
+	 * @tg->css.cgroup is NULL. In both cases, @tg can be treated as the
+	 * root cgroup.
+__bpf_kfunc void scx_bpf_kick_cpu(s32 cpu, u64 flags)
+{
+	struct scx_sched *sch;
+
+	guard(rcu)();
+	sch = rcu_dereference(scx_root);
+	if (likely(sch))
+		scx_kick_cpu(sch, cpu, flags);
+}
+
+/**
+ * scx_bpf_dsq_nr_queued - Return the number of queued tasks
+ * @dsq_id: id of the DSQ
+ *
+ * Return the number of tasks in the DSQ matching @dsq_id. If not found,
+ * -%ENOENT is returned.
+ */
+__bpf_kfunc s32 scx_bpf_dsq_nr_queued(u64 dsq_id)
+{
+	struct scx_sched *sch;
+	struct scx_dispatch_q *dsq;
+	s32 ret;
+
+	preempt_disable();
+
+	sch = rcu_dereference_sched(scx_root);
+	if (unlikely(!sch)) {
+		ret = -ENODEV;
+		goto out;
+	}
+
+80:	struct bpf_timer timer;
+130:		scx_bpf_kick_cpu(central_cpu, SCX_KICK_PREEMPT);
+173:			scx_bpf_kick_cpu(cpu, SCX_KICK_IDLE);
+212:			scx_bpf_kick_cpu(central_cpu, SCX_KICK_PREEMPT);
+234:		scx_bpf_kick_cpu(central_cpu, SCX_KICK_PREEMPT);
+254:static int central_timerfn(void *map, int *key, struct bpf_timer *timer)
+289:		scx_bpf_kick_cpu(cpu, SCX_KICK_PREEMPT);
+292:	bpf_timer_start(timer, TIMER_INTERVAL_NS, BPF_F_TIMER_CPU_PIN);
+300:	struct bpf_timer *timer;
+316:	bpf_timer_init(timer, &central_timer, CLOCK_MONOTONIC);
+317:	bpf_timer_set_callback(timer, central_timerfn);
+319:	ret = bpf_timer_start(timer, TIMER_INTERVAL_NS, BPF_F_TIMER_CPU_PIN);
+322:	 * kernel which doesn't have it, bpf_timer_start() will return -EINVAL.
+329:		ret = bpf_timer_start(timer, TIMER_INTERVAL_NS, 0);
+332:		scx_bpf_error("bpf_timer_start failed (%d)", ret);

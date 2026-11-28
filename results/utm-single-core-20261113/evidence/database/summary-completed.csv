@@ -1,0 +1,9 @@
+profile,policy,client_threads,transactions,tps,p95_ms,ignored_errors,client_cpu_pct,fibo_window_s,fibo_cpu_pct,fibo_chunks_per_s
+vm-small,linux,2,2793,697.73,5.57,0,8.46,3.000,34.30,5941.2
+vm-small,fair-only,2,1910,477.08,10.84,0,13.18,2.990,36.06,8616.0
+vm-small,bounded,2,2029,506.24,11.24,0,15.42,3.000,30.87,7149.0
+vm-small,uncapped,2,2187,546.43,13.22,0,17.91,1.998,23.28,3341.3
+vm-one,linux,1,1794,448.27,3.96,0,5.22,3.000,60.54,11354.8
+vm-one,fair-only,1,471,117.41,15.00,0,3.23,3.000,83.30,20610.4
+vm-one,bounded,1,979,244.52,11.04,0,7.21,3.000,66.52,15050.5
+vm-one,uncapped,1,2007,501.55,4.74,0,14.68,2.000,36.09,5695.4

@@ -1,0 +1,29 @@
+running=7392234 fair_service_ns=24044531241 retained=0 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=20000000 interrupted_slices=7392229 changed_candidates=0 deadline_kicks=0
+running=7502050 fair_service_ns=24397354460 retained=0 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=20000000 interrupted_slices=7502045 changed_candidates=0 deadline_kicks=0
+running=7611620 fair_service_ns=24750706120 retained=0 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=20000000 interrupted_slices=7611615 changed_candidates=0 deadline_kicks=0
+running=7721082 fair_service_ns=25104420280 retained=0 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=20000000 interrupted_slices=7721077 changed_candidates=0 deadline_kicks=0
+running=7830774 fair_service_ns=25456929267 retained=0 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=20000000 interrupted_slices=7830769 changed_candidates=0 deadline_kicks=0
+running=7941056 fair_service_ns=25810363755 retained=0 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=20000000 interrupted_slices=7941051 changed_candidates=0 deadline_kicks=0
+running=8051365 fair_service_ns=26164046653 retained=0 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=20000000 interrupted_slices=8051360 changed_candidates=0 deadline_kicks=0
+running=8160908 fair_service_ns=26517075812 retained=0 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=20000000 interrupted_slices=8160903 changed_candidates=0 deadline_kicks=0
+running=8270055 fair_service_ns=26870450682 retained=0 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=20000000 interrupted_slices=8270050 changed_candidates=0 deadline_kicks=0
+Name:	bwb
+State:	S (sleeping)
+Cpus_allowed_list:	0-1
+bwb (74101, #threads: 1)
+-------------------------------------------------------------------
+se.exec_start                                :      33134564.067807
+se.vruntime                                  :        186906.084441
+se.sum_exec_runtime                          :         49438.551378
+se.nr_migrations                             :                    0
+49438551378 316840161 8346130
+Name:	enroll
+State:	R (running)
+Cpus_allowed_list:	0
+enroll (74115, #threads: 1)
+-------------------------------------------------------------------
+se.exec_start                                :      33134522.736515
+se.vruntime                                  :        137344.730538
+se.sum_exec_runtime                          :         27115.869463
+se.nr_migrations                             :                    0
+27115869463 49680717494 8345264

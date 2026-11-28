@@ -1,0 +1,6 @@
+7.0.0-38-generic
+CONFIG_HIGH_RES_TIMERS=y
+CONFIG_HZ=1000
+disabled
+/bin/bash: line 1: rg: command not found
+/bin/bash: line 1: rg: command not found

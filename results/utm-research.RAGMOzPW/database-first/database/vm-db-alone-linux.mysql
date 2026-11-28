@@ -1,0 +1,6 @@
+mysqld: Error on realpath() on '/var/lib/mysql-files' (Error 2 - No such file or directory)
+2026-11-03T23:32:24.442088Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-11-03T23:32:24.558979Z 0 [ERROR] [MY-010095] [Server] Failed to access directory for --secure-file-priv. Please make sure that directory exists and is accessible by MySQL Server. Supplied value : /var/lib/mysql-files
+2026-11-03T23:32:24.558995Z 0 [ERROR] [MY-010119] [Server] Aborting
+2026-11-03T23:32:24.559369Z 0 [System] [MY-010910] [Server] /usr/sbin/mysqld: Shutdown complete (mysqld 8.4.11)  (Ubuntu).
+2026-11-03T23:32:24.559370Z 0 [System] [MY-015016] [Server] MySQL Server - end.

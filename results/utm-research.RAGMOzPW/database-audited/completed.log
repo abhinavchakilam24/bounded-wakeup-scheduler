@@ -1,0 +1,20 @@
+fibo-alone linux
+fibo-alone fair-only
+fibo-alone bounded
+fibo-alone uncapped
+paper-80 linux 80
+paper-80 fair-only 80
+paper-80 bounded 80
+paper-80 uncapped 80
+vm-small linux 2
+vm-small fair-only 2
+vm-small bounded 2
+vm-small uncapped 2
+vm-medium linux 8
+vm-medium fair-only 8
+vm-medium bounded 8
+vm-medium uncapped 8
+vm-db-alone linux 2
+vm-db-alone fair-only 2
+vm-db-alone bounded 2
+vm-db-alone uncapped 2

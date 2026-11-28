@@ -1,0 +1,16 @@
+id	scenario	policy	status	stage	enable_seq	exit_code
+r1-S6-low-linux	S6-low	linux	valid	complete	96	0
+r1-S6-low-fair-only	S6-low	fair-only	valid	complete	97	0
+r1-S6-low-bounded	S6-low	bounded	valid	complete	98	0
+r1-S6-low-bounded-override	S6-low	bounded-override	valid	complete	99	0
+r1-S6-low-uncapped	S6-low	uncapped	valid	complete	100	0
+r2-S6-low-bounded	S6-low	bounded	valid	complete	101	0
+r2-S6-low-bounded-override	S6-low	bounded-override	valid	complete	102	0
+r2-S6-low-uncapped	S6-low	uncapped	valid	complete	103	0
+r2-S6-low-linux	S6-low	linux	valid	complete	103	0
+r2-S6-low-fair-only	S6-low	fair-only	valid	complete	104	0
+r3-S6-low-uncapped	S6-low	uncapped	valid	complete	105	0
+r3-S6-low-linux	S6-low	linux	valid	complete	105	0
+r3-S6-low-fair-only	S6-low	fair-only	valid	complete	106	0
+r3-S6-low-bounded	S6-low	bounded	valid	complete	107	0
+r3-S6-low-bounded-override	S6-low	bounded-override	valid	complete	108	0

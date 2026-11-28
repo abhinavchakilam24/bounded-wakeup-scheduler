@@ -1,0 +1,10 @@
+bwb attached mode=uncapped cpu=0 slice_ns=4000000 period_ns=0 budget_ns=0 grant_floor_ns=0
+running=0 fair_service_ns=0 retained=0 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=0
+running=12099 fair_service_ns=477395941 retained=303 failed_moves=0 boost_service_ns=214875136 boost_episodes=6338 preempt_requests=4147 credit_ns=0
+running=39663 fair_service_ns=800528188 retained=1093 failed_moves=0 boost_service_ns=718295652 boost_episodes=21334 preempt_requests=14793 credit_ns=0
+running=67754 fair_service_ns=1128162259 retained=1862 failed_moves=0 boost_service_ns=1269456406 boost_episodes=37174 preempt_requests=25113 credit_ns=0
+running=94657 fair_service_ns=1457385506 retained=2573 failed_moves=0 boost_service_ns=1791339714 boost_episodes=52069 preempt_requests=35057 credit_ns=0
+running=119597 fair_service_ns=1790141964 retained=3313 failed_moves=0 boost_service_ns=2327225963 boost_episodes=66019 preempt_requests=44349 credit_ns=0
+running=139696 fair_service_ns=2041730071 retained=3856 failed_moves=0 boost_service_ns=2717024888 boost_episodes=77344 preempt_requests=51638 credit_ns=0
+running=143125 fair_service_ns=2138576581 retained=3861 failed_moves=0 boost_service_ns=2732874640 boost_episodes=77719 preempt_requests=51806 credit_ns=0
+bwb exit kind=64 reason=unregistered from user space

@@ -1,0 +1,3 @@
+id	scenario	policy	workers	slice_ns	period_ns	budget_ns	grant_floor_ns	phase_ns	trace
+S6-over-bounded	S6-over	bounded	5	4000000	100000000	20000000	1000000	-	1
+S6-over-bounded-override	S6-over	bounded-override	5	4000000	100000000	20000000	1000000	-	1

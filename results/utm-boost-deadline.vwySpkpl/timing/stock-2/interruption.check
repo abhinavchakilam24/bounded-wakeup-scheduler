@@ -1,0 +1,22 @@
+grant tid=5032 requested_ns=4000000 installed_slice_ns=0 slice_recorded=0 actual_ns=4605667 epoch_ns=1747337693562 deadline_kicks=0 deadline_lag_ns=0
+grant tid=5032 requested_ns=4000000 installed_slice_ns=0 slice_recorded=0 actual_ns=4385250 epoch_ns=1747337693562 deadline_kicks=0 deadline_lag_ns=0
+grant tid=5032 requested_ns=4000000 installed_slice_ns=0 slice_recorded=0 actual_ns=4303500 epoch_ns=1747337693562 deadline_kicks=0 deadline_lag_ns=0
+grant tid=5032 requested_ns=4000000 installed_slice_ns=0 slice_recorded=0 actual_ns=4930875 epoch_ns=1747337693562 deadline_kicks=0 deadline_lag_ns=0
+grant tid=5032 requested_ns=4000000 installed_slice_ns=0 slice_recorded=0 actual_ns=3860042 epoch_ns=1747737693562 deadline_kicks=0 deadline_lag_ns=0
+grant tid=5032 requested_ns=4000000 installed_slice_ns=0 slice_recorded=0 actual_ns=4498750 epoch_ns=1747737693562 deadline_kicks=0 deadline_lag_ns=0
+grant tid=5032 requested_ns=4000000 installed_slice_ns=0 slice_recorded=0 actual_ns=4313083 epoch_ns=1747737693562 deadline_kicks=0 deadline_lag_ns=0
+grant tid=5032 requested_ns=4000000 installed_slice_ns=0 slice_recorded=0 actual_ns=4233666 epoch_ns=1747737693562 deadline_kicks=0 deadline_lag_ns=0
+grant tid=5032 requested_ns=3094459 installed_slice_ns=0 slice_recorded=0 actual_ns=3153958 epoch_ns=1747737693562 deadline_kicks=0 deadline_lag_ns=0
+grant tid=5032 requested_ns=4000000 installed_slice_ns=0 slice_recorded=0 actual_ns=4900542 epoch_ns=1747837693562 deadline_kicks=0 deadline_lag_ns=0
+grant tid=5032 requested_ns=4000000 installed_slice_ns=0 slice_recorded=0 actual_ns=4975541 epoch_ns=1747837693562 deadline_kicks=0 deadline_lag_ns=0
+grant tid=5032 requested_ns=4000000 installed_slice_ns=0 slice_recorded=0 actual_ns=4789917 epoch_ns=1747837693562 deadline_kicks=0 deadline_lag_ns=0
+grant tid=5032 requested_ns=4000000 installed_slice_ns=0 slice_recorded=0 actual_ns=4690542 epoch_ns=1747837693562 deadline_kicks=0 deadline_lag_ns=0
+grant tid=5032 requested_ns=4000000 installed_slice_ns=0 slice_recorded=0 actual_ns=4929000 epoch_ns=1747937693562 deadline_kicks=0 deadline_lag_ns=0
+grant tid=5032 requested_ns=4000000 installed_slice_ns=0 slice_recorded=0 actual_ns=4848083 epoch_ns=1747937693562 deadline_kicks=0 deadline_lag_ns=0
+grant tid=5032 requested_ns=4000000 installed_slice_ns=0 slice_recorded=0 actual_ns=4762166 epoch_ns=1747937693562 deadline_kicks=0 deadline_lag_ns=0
+grant tid=5032 requested_ns=4000000 installed_slice_ns=0 slice_recorded=0 actual_ns=4927333 epoch_ns=1747937693562 deadline_kicks=0 deadline_lag_ns=0
+grant tid=5032 requested_ns=4000000 installed_slice_ns=0 slice_recorded=0 actual_ns=4918959 epoch_ns=1748037693562 deadline_kicks=0 deadline_lag_ns=0
+grant tid=5032 requested_ns=4000000 installed_slice_ns=0 slice_recorded=0 actual_ns=4839959 epoch_ns=1748037693562 deadline_kicks=0 deadline_lag_ns=0
+grant tid=5032 requested_ns=4000000 installed_slice_ns=0 slice_recorded=0 actual_ns=4928208 epoch_ns=1748037693562 deadline_kicks=0 deadline_lag_ns=0
+grant tid=5032 requested_ns=4000000 installed_slice_ns=0 slice_recorded=0 actual_ns=4851916 epoch_ns=1748037693562 deadline_kicks=0 deadline_lag_ns=0
+PASS records=1526 tasks=2 decisions=413 changed=0 retained=301 wake_opportunities=30 fair_ns=1557768413 boost_ns=96646957 grants=21 refills=17 debt_refills=1 lowest_credit_ns=-59499 interrupted=17 unstaged_fair=2 continued=2 overrun_episodes=20 max_overrun_ns=975541 max_overrun_grant_ns=4000000 over_10pct=15 deadline_kicks=0 max_deadline_lag_ns=0

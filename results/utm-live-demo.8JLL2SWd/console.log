@@ -1,0 +1,22 @@
+BWB live workload demonstration | Ubuntu ARM64 on UTM
+7.0.0-38-generic
+
+1. Attach bounded BWB to CPU 0
+Maximum slice 4 ms. Shared boost budget 20 ms per 100 ms.
+
+2. Launch real workloads through the enrollment tool
+$ build/enroll --cpu 0 -- build/fibo 6
+$ build/enroll --cpu 0 -- build/synthetic S1
+
+3. Inspect the live workloads from the guest kernel
+sched_ext state=enabled ops=bwb enable_seq=93 (before=92)
+PID 60041  fibo         CPU=0  policy=7 (SCHED_EXT)
+PID 60042  synthetic    CPU=0  policy=7 (SCHED_EXT)
+Fibonacci CPU service increased from 241765119 to 341953367 ns.
+Both commands are live. BWB is still attached.
+
+4. Verify completion, accounting and detach
+S1 requests=150 on_time=150 late=0 dropped=0 pending=0
+Fibonacci completed 134644 chunks and received 5234297462 ns of CPU service.
+Trace replay PASS | records=6183 decisions=1543 grants=155 refills=60
+sched_ext state=disabled enable_seq=93

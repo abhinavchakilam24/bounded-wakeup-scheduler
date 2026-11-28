@@ -1,0 +1,2 @@
+mkdir -p build
+cc  -O2 -std=c11 -Wall -Wextra -Werror -Wconversion -Wshadow analysis/summarize-database.c -o build/summarize-database

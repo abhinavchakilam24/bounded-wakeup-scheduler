@@ -1,0 +1,1 @@
+PASS records=1003 tasks=8 decisions=189 changed=2 retained=1 wake_opportunities=14 fair_ns=764697370 boost_ns=688086 grants=13 refills=0 debt_refills=0 lowest_credit_ns=0 interrupted=6 unstaged_fair=2 continued=8 overrun_episodes=0 max_overrun_ns=0 max_overrun_grant_ns=0 over_10pct=0 deadline_kicks=0 max_deadline_lag_ns=0

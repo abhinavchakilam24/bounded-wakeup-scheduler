@@ -1,0 +1,4 @@
+id	scenario	policy	workers	slice_ns	period_ns	budget_ns	grant_floor_ns	phase_ns	trace
+bad-workload	S1-unknown	linux	2	0	0	0	0	-	0
+wrong-population	S1	bounded	1	4000000	100000000	20000000	1000000	-	0
+continue	S1	linux	2	0	0	0	0	-	0

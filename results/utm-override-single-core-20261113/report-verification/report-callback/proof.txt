@@ -1,0 +1,8 @@
+UTM Linux guest: 7.0.0-38-generic
+Online CPU during trial: 0
+BWB mode=bounded-override, cpu=0, controller_cpu=0
+bwb_running callbacks sampled: 535
+S1 requests: 150 total, 143 on time, 0 dropped
+Trace replay: PASS, decisions=766, changed=3, grants=3
+sched_ext after trial: disabled
+Guest CPUs restored: 0-1

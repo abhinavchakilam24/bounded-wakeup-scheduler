@@ -1,0 +1,5 @@
+mkdir -p build
+cc  -O2 -std=c11 -Wall -Wextra -Werror -Wconversion -Wshadow -Iinclude analysis/check-trace.c -o build/check-trace
+sh scripts/check-scheduler.sh "final-check"
+Killed
+Scheduler validation passed

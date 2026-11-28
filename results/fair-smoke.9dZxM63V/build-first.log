@@ -1,0 +1,387 @@
+370b1cea95c6bb668d5b9261f069d433142b9986
+bpf_task_storage.c
+ext.c
+CC = cc
+CFLAGS = -O2 -g -std=c11 -Wall -Wextra -Wpedantic
+SCX_ROOT ?= /opt/srpt-support/reference/scx-c-examples
+BPF_CLANG ?= clang
+BPFTOOL ?= bpftool
+SCX_INCLUDE = -I$(SCX_ROOT)/scheds/include -I$(SCX_ROOT)/scheds/include/bpf-compat -I$(SCX_ROOT)/scheds/include/lib -I$(SCX_ROOT)/scheds/vmlinux -I$(SCX_ROOT)/scheds/vmlinux/arch/arm64
+
+.PHONY: all clean
+.DELETE_ON_ERROR:
+
+all: build/jobs build/srpt
+
+build/jobs: src/jobs.c include/job.h
+	mkdir -p build
+	$(CC) $(CPPFLAGS) $(CFLAGS) -Iinclude -pthread $(LDFLAGS) $< $(LDLIBS) -lbpf -o $@
+
+build/srpt.bpf.o: src/srpt.bpf.c include/job.h
+	mkdir -p build
+	$(BPF_CLANG) -g -O2 -target bpf -mcpu=v3 -D__TARGET_ARCH_arm64 -Wall -Wno-compare-distinct-pointer-types $(SCX_INCLUDE) -Iinclude -c $< -o $@
+
+build/srpt.skel.h: build/srpt.bpf.o
+	$(BPFTOOL) gen skeleton $< name srpt > $@
+
+build/srpt: src/srpt.c include/job.h build/srpt.skel.h
+	$(CC) $(CPPFLAGS) $(filter-out -std=c11 -Wpedantic,$(CFLAGS)) -std=gnu11 $(subst -I,-isystem ,$(SCX_INCLUDE)) -Iinclude -Ibuild $(LDFLAGS) $< $(LDLIBS) -lbpf -lelf -lz -lzstd -o $@
+
+clean:
+	rm -f build/jobs build/srpt build/srpt.bpf.o build/srpt.skel.h
+sh scripts/check-environment.sh
+Linux srpt-linux 7.0.0-38-generic #38-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 09:28:02 UTC 2026 aarch64 GNU/Linux
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+/sys/devices/system/cpu/online: 0-1
+/sys/kernel/sched_ext/state: disabled
+/sys/kernel/sched_ext/enable_seq: 0
+Cpus_allowed_list:	0-1
+0::/system.slice/qemu-guest-agent.service
+Ubuntu clang version 21.1.8 (6ubuntu1)
+Target: aarch64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /usr/lib/llvm-21/bin
+    bpf         - BPF (host endian)
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+bpftool v7.7.0
+using libbpf v1.7
+features:
+1.6.3
+Inventory complete. Callback API and attach/detach require separate checks.
+mkdir -p build
+cc  -O2 -std=c11 -Wall -Wextra -Werror -Wconversion -Wshadow -Iinclude tests/check_policy.c -o build/check_policy
+./build/check_policy
+BWB policy checks passed
+mkdir -p build
+bpftool btf dump file "/sys/kernel/btf/vmlinux" format c > "build/vmlinux.h.tmp"
+mv "build/vmlinux.h.tmp" "build/vmlinux.h"
+clang -g -O2 -target bpfel -D__BPF__ -D__TARGET_ARCH_arm64 \
+	-Ibuild -Iinclude -I"/opt/srpt-support/reference/scx-c-examples/scheds/include" `pkg-config --cflags libbpf` -c src/bwb.bpf.c -o build/bwb.bpf.o
+In file included from src/bwb.bpf.c:2:
+In file included from /opt/srpt-support/reference/scx-c-examples/scheds/include/scx/common.bpf.h:21:
+build/vmlinux.h:69120:2: warning: declaration does not declare anything [-Wmissing-declarations]
+ 69120 |         struct aes_enckey;
+       |         ^~~~~~~~~~~~~~~~~
+build/vmlinux.h:85374:3: warning: declaration does not declare anything [-Wmissing-declarations]
+ 85374 |                 struct ns_tree;
+       |                 ^~~~~~~~~~~~~~
+build/vmlinux.h:108724:2: warning: declaration does not declare anything [-Wmissing-declarations]
+ 108724 |         struct __filename_head;
+        |         ^~~~~~~~~~~~~~~~~~~~~~
+build/vmlinux.h:152761:2: warning: declaration does not declare anything [-Wmissing-declarations]
+ 152761 |         union pipe_index;
+        |         ^~~~~~~~~~~~~~~~
+build/vmlinux.h:171034:4: warning: declaration does not declare anything [-Wmissing-declarations]
+ 171034 |                         struct freelist_counters;
+        |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+5 warnings generated.
+bpftool gen skeleton "build/bwb.bpf.o" name bwb > "build/bwb.skel.h.tmp"
+mv "build/bwb.skel.h.tmp" "build/bwb.skel.h"
+cc  -O2 -std=c11 -Wall -Wextra -Werror -Wconversion -Wshadow -isystem build \
+	`pkg-config --cflags libbpf` src/bwb.c -o build/bwb `pkg-config --libs libbpf`
+In file included from src/bwb.c:13:
+build/bwb.skel.h:94:17: error: unknown type name ‘u64’
+   94 |                 u64 __SCX_OPS_NAME_LEN;
+      |                 ^~~
+build/bwb.skel.h:95:17: error: unknown type name ‘u64’
+   95 |                 u64 __SCX_SLICE_DFL;
+      |                 ^~~
+build/bwb.skel.h:96:17: error: unknown type name ‘u64’
+   96 |                 u64 __SCX_SLICE_INF;
+      |                 ^~~
+build/bwb.skel.h:97:17: error: unknown type name ‘u64’
+   97 |                 u64 __SCX_RQ_ONLINE;
+      |                 ^~~
+build/bwb.skel.h:98:17: error: unknown type name ‘u64’
+   98 |                 u64 __SCX_RQ_CAN_STOP_TICK;
+      |                 ^~~
+build/bwb.skel.h:99:17: error: unknown type name ‘u64’
+   99 |                 u64 __SCX_RQ_BAL_PENDING;
+      |                 ^~~
+build/bwb.skel.h:100:17: error: unknown type name ‘u64’
+  100 |                 u64 __SCX_RQ_BAL_KEEP;
+      |                 ^~~
+build/bwb.skel.h:101:17: error: unknown type name ‘u64’
+  101 |                 u64 __SCX_RQ_BYPASSING;
+      |                 ^~~
+build/bwb.skel.h:102:17: error: unknown type name ‘u64’
+  102 |                 u64 __SCX_RQ_CLK_VALID;
+      |                 ^~~
+build/bwb.skel.h:103:17: error: unknown type name ‘u64’
+  103 |                 u64 __SCX_RQ_IN_WAKEUP;
+      |                 ^~~
+build/bwb.skel.h:104:17: error: unknown type name ‘u64’
+  104 |                 u64 __SCX_RQ_IN_BALANCE;
+      |                 ^~~
+build/bwb.skel.h:105:17: error: unknown type name ‘u64’
+  105 |                 u64 __SCX_DSQ_FLAG_BUILTIN;
+      |                 ^~~
+build/bwb.skel.h:106:17: error: unknown type name ‘u64’
+  106 |                 u64 __SCX_DSQ_FLAG_LOCAL_ON;
+      |                 ^~~
+build/bwb.skel.h:107:17: error: unknown type name ‘u64’
+  107 |                 u64 __SCX_DSQ_INVALID;
+      |                 ^~~
+build/bwb.skel.h:108:17: error: unknown type name ‘u64’
+  108 |                 u64 __SCX_DSQ_GLOBAL;
+      |                 ^~~
+build/bwb.skel.h:109:17: error: unknown type name ‘u64’
+  109 |                 u64 __SCX_DSQ_LOCAL;
+      |                 ^~~
+build/bwb.skel.h:110:17: error: unknown type name ‘u64’
+  110 |                 u64 __SCX_DSQ_LOCAL_ON;
+      |                 ^~~
+build/bwb.skel.h:111:17: error: unknown type name ‘u64’
+  111 |                 u64 __SCX_DSQ_LOCAL_CPU_MASK;
+      |                 ^~~
+build/bwb.skel.h:112:17: error: unknown type name ‘u64’
+  112 |                 u64 __SCX_TASK_QUEUED;
+      |                 ^~~
+build/bwb.skel.h:113:17: error: unknown type name ‘u64’
+  113 |                 u64 __SCX_TASK_RESET_RUNNABLE_AT;
+      |                 ^~~
+build/bwb.skel.h:114:17: error: unknown type name ‘u64’
+  114 |                 u64 __SCX_TASK_DEQD_FOR_SLEEP;
+      |                 ^~~
+build/bwb.skel.h:115:17: error: unknown type name ‘u64’
+  115 |                 u64 __SCX_TASK_STATE_SHIFT;
+      |                 ^~~
+build/bwb.skel.h:116:17: error: unknown type name ‘u64’
+  116 |                 u64 __SCX_TASK_STATE_BITS;
+      |                 ^~~
+build/bwb.skel.h:117:17: error: unknown type name ‘u64’
+  117 |                 u64 __SCX_TASK_STATE_MASK;
+      |                 ^~~
+build/bwb.skel.h:118:17: error: unknown type name ‘u64’
+  118 |                 u64 __SCX_TASK_CURSOR;
+      |                 ^~~
+build/bwb.skel.h:119:17: error: unknown type name ‘u64’
+  119 |                 u64 __SCX_TASK_NONE;
+      |                 ^~~
+build/bwb.skel.h:120:17: error: unknown type name ‘u64’
+  120 |                 u64 __SCX_TASK_INIT;
+      |                 ^~~
+build/bwb.skel.h:121:17: error: unknown type name ‘u64’
+  121 |                 u64 __SCX_TASK_READY;
+      |                 ^~~
+build/bwb.skel.h:122:17: error: unknown type name ‘u64’
+  122 |                 u64 __SCX_TASK_ENABLED;
+      |                 ^~~
+build/bwb.skel.h:123:17: error: unknown type name ‘u64’
+  123 |                 u64 __SCX_TASK_NR_STATES;
+      |                 ^~~
+build/bwb.skel.h:124:17: error: unknown type name ‘u64’
+  124 |                 u64 __SCX_TASK_DSQ_ON_PRIQ;
+      |                 ^~~
+build/bwb.skel.h:125:17: error: unknown type name ‘u64’
+  125 |                 u64 __SCX_KICK_IDLE;
+      |                 ^~~
+build/bwb.skel.h:126:17: error: unknown type name ‘u64’
+  126 |                 u64 __SCX_KICK_PREEMPT;
+      |                 ^~~
+build/bwb.skel.h:127:17: error: unknown type name ‘u64’
+  127 |                 u64 __SCX_KICK_WAIT;
+      |                 ^~~
+build/bwb.skel.h:128:17: error: unknown type name ‘u64’
+  128 |                 u64 __SCX_ENQ_WAKEUP;
+      |                 ^~~
+build/bwb.skel.h:129:17: error: unknown type name ‘u64’
+  129 |                 u64 __SCX_ENQ_HEAD;
+      |                 ^~~
+build/bwb.skel.h:130:17: error: unknown type name ‘u64’
+  130 |                 u64 __SCX_ENQ_PREEMPT;
+      |                 ^~~
+build/bwb.skel.h:131:17: error: unknown type name ‘u64’
+  131 |                 u64 __SCX_ENQ_REENQ;
+      |                 ^~~
+build/bwb.skel.h:132:17: error: unknown type name ‘u64’
+  132 |                 u64 __SCX_ENQ_LAST;
+      |                 ^~~
+build/bwb.skel.h:133:17: error: unknown type name ‘u64’
+  133 |                 u64 __SCX_ENQ_CLEAR_OPSS;
+      |                 ^~~
+build/bwb.skel.h:134:17: error: unknown type name ‘u64’
+  134 |                 u64 __SCX_ENQ_DSQ_PRIQ;
+      |                 ^~~
+build/bwb.skel.h:135:17: error: unknown type name ‘s32’
+  135 |                 s32 target_cpu;
+      |                 ^~~
+build/bwb.skel.h:137:17: error: unknown type name ‘u64’
+  137 |                 u64 slice_ns;
+      |                 ^~~
+build/bwb.skel.h:140:17: error: unknown type name ‘u64’
+  140 |                 u64 run_callbacks;
+      |                 ^~~
+build/bwb.skel.h:141:17: error: unknown type name ‘u64’
+  141 |                 u64 fair_service_ns;
+      |                 ^~~
+build/bwb.skel.h:142:17: error: unknown type name ‘u64’
+  142 |                 u64 retained_decisions;
+      |                 ^~~
+build/bwb.skel.h:143:17: error: unknown type name ‘u64’
+  143 |                 u64 failed_moves;
+      |                 ^~~
+build/bwb.skel.h:144:17: error: unknown type name ‘s32’
+  144 |                 s32 exit_kind;
+      |                 ^~~
+build/bwb.skel.h: In function ‘bwb__assert’:
+build/bwb.skel.h:44426:9: error: static assertion failed: "unexpected size of \'__SCX_OPS_NAME_LEN\'"
+44426 |         _Static_assert(sizeof(s->rodata->__SCX_OPS_NAME_LEN) == 8, "unexpected size of '__SCX_OPS_NAME_LEN'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44427:9: error: static assertion failed: "unexpected size of \'__SCX_SLICE_DFL\'"
+44427 |         _Static_assert(sizeof(s->rodata->__SCX_SLICE_DFL) == 8, "unexpected size of '__SCX_SLICE_DFL'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44428:9: error: static assertion failed: "unexpected size of \'__SCX_SLICE_INF\'"
+44428 |         _Static_assert(sizeof(s->rodata->__SCX_SLICE_INF) == 8, "unexpected size of '__SCX_SLICE_INF'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44429:9: error: static assertion failed: "unexpected size of \'__SCX_RQ_ONLINE\'"
+44429 |         _Static_assert(sizeof(s->rodata->__SCX_RQ_ONLINE) == 8, "unexpected size of '__SCX_RQ_ONLINE'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44430:9: error: static assertion failed: "unexpected size of \'__SCX_RQ_CAN_STOP_TICK\'"
+44430 |         _Static_assert(sizeof(s->rodata->__SCX_RQ_CAN_STOP_TICK) == 8, "unexpected size of '__SCX_RQ_CAN_STOP_TICK'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44431:9: error: static assertion failed: "unexpected size of \'__SCX_RQ_BAL_PENDING\'"
+44431 |         _Static_assert(sizeof(s->rodata->__SCX_RQ_BAL_PENDING) == 8, "unexpected size of '__SCX_RQ_BAL_PENDING'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44432:9: error: static assertion failed: "unexpected size of \'__SCX_RQ_BAL_KEEP\'"
+44432 |         _Static_assert(sizeof(s->rodata->__SCX_RQ_BAL_KEEP) == 8, "unexpected size of '__SCX_RQ_BAL_KEEP'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44433:9: error: static assertion failed: "unexpected size of \'__SCX_RQ_BYPASSING\'"
+44433 |         _Static_assert(sizeof(s->rodata->__SCX_RQ_BYPASSING) == 8, "unexpected size of '__SCX_RQ_BYPASSING'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44434:9: error: static assertion failed: "unexpected size of \'__SCX_RQ_CLK_VALID\'"
+44434 |         _Static_assert(sizeof(s->rodata->__SCX_RQ_CLK_VALID) == 8, "unexpected size of '__SCX_RQ_CLK_VALID'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44435:9: error: static assertion failed: "unexpected size of \'__SCX_RQ_IN_WAKEUP\'"
+44435 |         _Static_assert(sizeof(s->rodata->__SCX_RQ_IN_WAKEUP) == 8, "unexpected size of '__SCX_RQ_IN_WAKEUP'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44436:9: error: static assertion failed: "unexpected size of \'__SCX_RQ_IN_BALANCE\'"
+44436 |         _Static_assert(sizeof(s->rodata->__SCX_RQ_IN_BALANCE) == 8, "unexpected size of '__SCX_RQ_IN_BALANCE'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44437:9: error: static assertion failed: "unexpected size of \'__SCX_DSQ_FLAG_BUILTIN\'"
+44437 |         _Static_assert(sizeof(s->rodata->__SCX_DSQ_FLAG_BUILTIN) == 8, "unexpected size of '__SCX_DSQ_FLAG_BUILTIN'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44438:9: error: static assertion failed: "unexpected size of \'__SCX_DSQ_FLAG_LOCAL_ON\'"
+44438 |         _Static_assert(sizeof(s->rodata->__SCX_DSQ_FLAG_LOCAL_ON) == 8, "unexpected size of '__SCX_DSQ_FLAG_LOCAL_ON'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44439:9: error: static assertion failed: "unexpected size of \'__SCX_DSQ_INVALID\'"
+44439 |         _Static_assert(sizeof(s->rodata->__SCX_DSQ_INVALID) == 8, "unexpected size of '__SCX_DSQ_INVALID'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44440:9: error: static assertion failed: "unexpected size of \'__SCX_DSQ_GLOBAL\'"
+44440 |         _Static_assert(sizeof(s->rodata->__SCX_DSQ_GLOBAL) == 8, "unexpected size of '__SCX_DSQ_GLOBAL'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44441:9: error: static assertion failed: "unexpected size of \'__SCX_DSQ_LOCAL\'"
+44441 |         _Static_assert(sizeof(s->rodata->__SCX_DSQ_LOCAL) == 8, "unexpected size of '__SCX_DSQ_LOCAL'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44442:9: error: static assertion failed: "unexpected size of \'__SCX_DSQ_LOCAL_ON\'"
+44442 |         _Static_assert(sizeof(s->rodata->__SCX_DSQ_LOCAL_ON) == 8, "unexpected size of '__SCX_DSQ_LOCAL_ON'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44443:9: error: static assertion failed: "unexpected size of \'__SCX_DSQ_LOCAL_CPU_MASK\'"
+44443 |         _Static_assert(sizeof(s->rodata->__SCX_DSQ_LOCAL_CPU_MASK) == 8, "unexpected size of '__SCX_DSQ_LOCAL_CPU_MASK'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44444:9: error: static assertion failed: "unexpected size of \'__SCX_TASK_QUEUED\'"
+44444 |         _Static_assert(sizeof(s->rodata->__SCX_TASK_QUEUED) == 8, "unexpected size of '__SCX_TASK_QUEUED'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44445:9: error: static assertion failed: "unexpected size of \'__SCX_TASK_RESET_RUNNABLE_AT\'"
+44445 |         _Static_assert(sizeof(s->rodata->__SCX_TASK_RESET_RUNNABLE_AT) == 8, "unexpected size of '__SCX_TASK_RESET_RUNNABLE_AT'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44446:9: error: static assertion failed: "unexpected size of \'__SCX_TASK_DEQD_FOR_SLEEP\'"
+44446 |         _Static_assert(sizeof(s->rodata->__SCX_TASK_DEQD_FOR_SLEEP) == 8, "unexpected size of '__SCX_TASK_DEQD_FOR_SLEEP'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44447:9: error: static assertion failed: "unexpected size of \'__SCX_TASK_STATE_SHIFT\'"
+44447 |         _Static_assert(sizeof(s->rodata->__SCX_TASK_STATE_SHIFT) == 8, "unexpected size of '__SCX_TASK_STATE_SHIFT'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44448:9: error: static assertion failed: "unexpected size of \'__SCX_TASK_STATE_BITS\'"
+44448 |         _Static_assert(sizeof(s->rodata->__SCX_TASK_STATE_BITS) == 8, "unexpected size of '__SCX_TASK_STATE_BITS'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44449:9: error: static assertion failed: "unexpected size of \'__SCX_TASK_STATE_MASK\'"
+44449 |         _Static_assert(sizeof(s->rodata->__SCX_TASK_STATE_MASK) == 8, "unexpected size of '__SCX_TASK_STATE_MASK'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44450:9: error: static assertion failed: "unexpected size of \'__SCX_TASK_CURSOR\'"
+44450 |         _Static_assert(sizeof(s->rodata->__SCX_TASK_CURSOR) == 8, "unexpected size of '__SCX_TASK_CURSOR'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44451:9: error: static assertion failed: "unexpected size of \'__SCX_TASK_NONE\'"
+44451 |         _Static_assert(sizeof(s->rodata->__SCX_TASK_NONE) == 8, "unexpected size of '__SCX_TASK_NONE'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44452:9: error: static assertion failed: "unexpected size of \'__SCX_TASK_INIT\'"
+44452 |         _Static_assert(sizeof(s->rodata->__SCX_TASK_INIT) == 8, "unexpected size of '__SCX_TASK_INIT'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44453:9: error: static assertion failed: "unexpected size of \'__SCX_TASK_READY\'"
+44453 |         _Static_assert(sizeof(s->rodata->__SCX_TASK_READY) == 8, "unexpected size of '__SCX_TASK_READY'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44454:9: error: static assertion failed: "unexpected size of \'__SCX_TASK_ENABLED\'"
+44454 |         _Static_assert(sizeof(s->rodata->__SCX_TASK_ENABLED) == 8, "unexpected size of '__SCX_TASK_ENABLED'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44455:9: error: static assertion failed: "unexpected size of \'__SCX_TASK_NR_STATES\'"
+44455 |         _Static_assert(sizeof(s->rodata->__SCX_TASK_NR_STATES) == 8, "unexpected size of '__SCX_TASK_NR_STATES'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44456:9: error: static assertion failed: "unexpected size of \'__SCX_TASK_DSQ_ON_PRIQ\'"
+44456 |         _Static_assert(sizeof(s->rodata->__SCX_TASK_DSQ_ON_PRIQ) == 8, "unexpected size of '__SCX_TASK_DSQ_ON_PRIQ'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44457:9: error: static assertion failed: "unexpected size of \'__SCX_KICK_IDLE\'"
+44457 |         _Static_assert(sizeof(s->rodata->__SCX_KICK_IDLE) == 8, "unexpected size of '__SCX_KICK_IDLE'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44458:9: error: static assertion failed: "unexpected size of \'__SCX_KICK_PREEMPT\'"
+44458 |         _Static_assert(sizeof(s->rodata->__SCX_KICK_PREEMPT) == 8, "unexpected size of '__SCX_KICK_PREEMPT'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44459:9: error: static assertion failed: "unexpected size of \'__SCX_KICK_WAIT\'"
+44459 |         _Static_assert(sizeof(s->rodata->__SCX_KICK_WAIT) == 8, "unexpected size of '__SCX_KICK_WAIT'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44460:9: error: static assertion failed: "unexpected size of \'__SCX_ENQ_WAKEUP\'"
+44460 |         _Static_assert(sizeof(s->rodata->__SCX_ENQ_WAKEUP) == 8, "unexpected size of '__SCX_ENQ_WAKEUP'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44461:9: error: static assertion failed: "unexpected size of \'__SCX_ENQ_HEAD\'"
+44461 |         _Static_assert(sizeof(s->rodata->__SCX_ENQ_HEAD) == 8, "unexpected size of '__SCX_ENQ_HEAD'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44462:9: error: static assertion failed: "unexpected size of \'__SCX_ENQ_PREEMPT\'"
+44462 |         _Static_assert(sizeof(s->rodata->__SCX_ENQ_PREEMPT) == 8, "unexpected size of '__SCX_ENQ_PREEMPT'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44463:9: error: static assertion failed: "unexpected size of \'__SCX_ENQ_REENQ\'"
+44463 |         _Static_assert(sizeof(s->rodata->__SCX_ENQ_REENQ) == 8, "unexpected size of '__SCX_ENQ_REENQ'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44464:9: error: static assertion failed: "unexpected size of \'__SCX_ENQ_LAST\'"
+44464 |         _Static_assert(sizeof(s->rodata->__SCX_ENQ_LAST) == 8, "unexpected size of '__SCX_ENQ_LAST'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44465:9: error: static assertion failed: "unexpected size of \'__SCX_ENQ_CLEAR_OPSS\'"
+44465 |         _Static_assert(sizeof(s->rodata->__SCX_ENQ_CLEAR_OPSS) == 8, "unexpected size of '__SCX_ENQ_CLEAR_OPSS'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44466:9: error: static assertion failed: "unexpected size of \'__SCX_ENQ_DSQ_PRIQ\'"
+44466 |         _Static_assert(sizeof(s->rodata->__SCX_ENQ_DSQ_PRIQ) == 8, "unexpected size of '__SCX_ENQ_DSQ_PRIQ'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44468:9: error: static assertion failed: "unexpected size of \'slice_ns\'"
+44468 |         _Static_assert(sizeof(s->rodata->slice_ns) == 8, "unexpected size of 'slice_ns'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44469:9: error: static assertion failed: "unexpected size of \'run_callbacks\'"
+44469 |         _Static_assert(sizeof(s->bss->run_callbacks) == 8, "unexpected size of 'run_callbacks'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44470:9: error: static assertion failed: "unexpected size of \'fair_service_ns\'"
+44470 |         _Static_assert(sizeof(s->bss->fair_service_ns) == 8, "unexpected size of 'fair_service_ns'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44471:9: error: static assertion failed: "unexpected size of \'retained_decisions\'"
+44471 |         _Static_assert(sizeof(s->bss->retained_decisions) == 8, "unexpected size of 'retained_decisions'");
+      |         ^~~~~~~~~~~~~~
+build/bwb.skel.h:44472:9: error: static assertion failed: "unexpected size of \'failed_moves\'"
+44472 |         _Static_assert(sizeof(s->bss->failed_moves) == 8, "unexpected size of 'failed_moves'");
+      |         ^~~~~~~~~~~~~~
+src/bwb.c: In function ‘main’:
+src/bwb.c:99:34: error: conversion from ‘uint64_t’ {aka ‘long unsigned int’} to ‘int’ may change value [-Werror=conversion]
+   99 |         skel->rodata->slice_ns = slice;
+      |                                  ^~~~~
+cc1: all warnings being treated as errors
+make: *** [Makefile:46: build/bwb] Error 1

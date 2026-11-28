@@ -1,0 +1,5 @@
+bwb attached mode=bounded cpu=0 slice_ns=4000000 period_ns=100000000 budget_ns=20000000 grant_floor_ns=1000000 controller_cpu=1 epoch_ns=105489771661
+running=0 fair_service_ns=0 retained=0 failed_moves=0 boost_service_ns=0 boost_episodes=0 preempt_requests=0 credit_ns=20000000 interrupted_slices=0 changed_candidates=0 deadline_kicks=0
+running=91 fair_service_ns=378389992 retained=73 failed_moves=0 boost_service_ns=6136131 boost_episodes=43 preempt_requests=41 credit_ns=19802832 interrupted_slices=1 changed_candidates=3 deadline_kicks=1
+running=296 fair_service_ns=1373331239 retained=268 failed_moves=0 boost_service_ns=11157755 boost_episodes=143 preempt_requests=141 credit_ns=19782291 interrupted_slices=5 changed_candidates=3 deadline_kicks=1
+bwb exit kind=64 reason=unregistered from user space

@@ -1,0 +1,10 @@
+/usr/sbin/mysqld  Ver 8.4.13-0ubuntu0.26.04.2 for Linux on aarch64 ((Ubuntu))
+sysbench 1.0.20
+d3d68413ecce348242308cf693d5db7a320292e1def93ecc9cb080b2b4f32b45  /usr/share/sysbench/oltp_read_write.lua
+710c3b38027668c83e46f3c0814dc7cfd67cc8c4012df6cab461e46d62b5996a  /usr/share/sysbench/oltp_common.lua
+private_datadir=/var/tmp/bwb-mysql.dUNBC9sf/data
+online_cpus=0-2
+client_cpu=1
+               total        used        free      shared  buff/cache   available
+Mem:            2947         338        1961           5         732        2609
+Swap:              0           0           0

@@ -1,0 +1,2 @@
+id	scenario	policy	workers	slice_ns	period_ns	budget_ns	grant_floor_ns	phase_ns	trace
+injected	S1	linux	2	0	0	0	0	-	0

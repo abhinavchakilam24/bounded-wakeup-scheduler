@@ -1,0 +1,16 @@
+pipe alone linux
+pipe alone fair-only
+pipe alone bounded
+pipe alone uncapped
+pipe colocated linux
+pipe colocated fair-only
+pipe colocated bounded
+pipe colocated uncapped
+socket alone linux
+socket alone fair-only
+socket alone bounded
+socket alone uncapped
+socket colocated linux
+socket colocated fair-only
+socket colocated bounded
+socket colocated uncapped

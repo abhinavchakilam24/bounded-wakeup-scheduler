@@ -1,0 +1,2 @@
+id	scenario	policy	status	stage	enable_seq	exit_code
+S1-fair-only	S1	fair-only	valid	complete	89	0

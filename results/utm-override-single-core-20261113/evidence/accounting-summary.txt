@@ -1,0 +1,6 @@
+S1-bounded-override mode 3 same-choice opportunities 154 same-choice grants 0 possible overrides 2 budget/time denied 0 granted overrides 2
+S1-bounded mode 1 same-choice opportunities 148 same-choice grants 148 possible overrides 2 budget/time denied 0 granted overrides 2
+S6-over-bounded-override mode 3 same-choice opportunities 11 same-choice grants 0 possible overrides 8 budget/time denied 0 granted overrides 8
+S6-over-bounded mode 1 same-choice opportunities 12 same-choice grants 12 possible overrides 18 budget/time denied 0 granted overrides 18
+S3-cluster-early-override mode 3 same-choice opportunities 589 same-choice grants 0 possible overrides 10 budget/time denied 0 granted overrides 10
+S3-cluster-early mode 1 same-choice opportunities 599 same-choice grants 599 possible overrides 8 budget/time denied 0 granted overrides 8
