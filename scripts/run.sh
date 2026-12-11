@@ -13,16 +13,23 @@ fi
 matrix=$1
 tab=$(printf '\t')
 header=$(printf 'id\tscenario\tpolicy\tworkers\tslice_ns\tperiod_ns\tbudget_ns\tgrant_floor_ns\tphase_ns\ttrace')
-awk -F "$tab" -v header="$header" '
+# The extended header adds the measured horizon and interactive interval/work overrides.
+extended=$(printf '%s\thorizon_ns\tinterval_ns\tsteps' "$header")
+awk -F "$tab" -v header="$header" -v extended="$extended" '
 function bad() { print "Invalid or duplicate matrix row " NR > "/dev/stderr"; failed=1; exit 2 }
 function ns(x) { return x ~ /^(0|[1-9][0-9]*)$/ && length(x) <= 10 && x+0 <= 1000000000 }
-NR==1 { if ($0 != header) bad(); next }
+function big(x) { return x ~ /^(0|[1-9][0-9]*)$/ && length(x) <= 12 && x+0 <= 120000000000 }
+NR==1 { if ($0 == header) columns=10; else if ($0 == extended) columns=13; else bad(); next }
 {
-	if (NF!=10 || $1 !~ /^[A-Za-z0-9][A-Za-z0-9_-]*$/ || ids[$1]++ ||
-	    $2 !~ /^S[0-6](-[A-Za-z0-9]+)?$/ || $3 !~ /^(linux|fair-only|bounded|bounded-override|uncapped)$/ ||
+	if (NF!=columns ||
+	    (columns==13 && (!big($11) || ($11!=0 && $11+0 < 100000000) || !ns($12) || !ns($13))) || $1 !~ /^[A-Za-z0-9][A-Za-z0-9_-]*$/ || ids[$1]++ ||
+	    $2 !~ /^S[0-6](-[A-Za-z0-9]+)?$/ ||
+	    $3 !~ /^(linux|fair-only|fair-wake|bounded|bounded-override|uncapped|floor|cfs|cfs-nogroup|ule)$/ ||
 	    !ns($4) || $4<1 || $4>17 || !ns($5) || !ns($6) || !ns($7) || !ns($8) ||
 	    ($9!="-" && (!ns($9) || $9+0 >= $6+0)) || $10 !~ /^[01]$/) bad()
-	if (($3=="linux" && ($5!=0 || $10!=0)) || ($3!="linux" && $5==0)) bad()
+	# The native kernel and the baseline ports choose their own slices and have no BWB trace.
+	native = $3 ~ /^(linux|floor|cfs|cfs-nogroup|ule)$/
+	if ((native && ($5!=0 || $10!=0)) || (!native && $5==0)) bad()
 	if ($3=="bounded" || $3=="bounded-override") {
 		if ($7==0 || $7+0 >= $6+0 || $8==0 || $8+0 > $7+0 || $8+0 > $5+0) bad()
 	} else if ($7!=0 || $8!=0 || ($9=="-" && $6!=0)) bad()
@@ -34,24 +41,29 @@ mkdir "$out"
 cp "$matrix" "$out/matrix.tsv"
 . scripts/research-common.sh
 test "$(cat "$sys/state")" = disabled
-make check-environment check-policy scheduler workloads build/check-trace build/summarize-synthetic > "$out/build.log" 2>&1
+make check-environment check-policy scheduler models workloads build/check-trace build/summarize-synthetic > "$out/build.log" 2>&1
 {
 	date -u
 	cat /proc/self/cgroup /proc/self/autogroup
-	sha256sum "$out/matrix.tsv" Makefile src/*.c include/*.h workloads/*.c workloads/*.h \
+	sha256sum "$out/matrix.tsv" Makefile src/*.c include/*.h baselines/*/*.c baselines/*/*.h \
+		workloads/*.c workloads/*.h \
 		scripts/run.sh scripts/research-common.sh analysis/check-trace.c analysis/summarize-synthetic.c \
-		"/sys/kernel/btf/vmlinux" build/bwb.bpf.o build/bwb build/enroll build/synthetic
+		"/sys/kernel/btf/vmlinux" build/bwb.bpf.o build/bwb build/sched-model build/enroll build/synthetic
 } > "$out/manifest.log"
 printf 'id\tscenario\tpolicy\tstatus\tstage\tenable_seq\texit_code\n' > "$out/run-index.tsv"
 
 {
 	IFS= read -r ignored
 	failed=0
-	while IFS="$tab" read -r id scenario mode workers slice period budget floor phase trace || [ -n "$id" ]; do
+	while IFS="$tab" read -r id scenario mode workers slice period budget floor phase trace horizon interval steps || [ -n "$id" ]; do
 		dir=$out/$id
 		mkdir "$dir"
-		printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
-			"$id" "$scenario" "$mode" "$workers" "$slice" "$period" "$budget" "$floor" "$phase" "$trace" > "$dir/config.tsv"
+		horizon=${horizon:-0}
+		interval=${interval:-0}
+		steps=${steps:-0}
+		printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+			"$id" "$scenario" "$mode" "$workers" "$slice" "$period" "$budget" "$floor" "$phase" "$trace" \
+			"$horizon" "$interval" "$steps" > "$dir/config.tsv"
 
 		set +e
 		(
@@ -72,7 +84,8 @@ printf 'id\tscenario\tpolicy\tstatus\tstage\tenable_seq\texit_code\n' > "$out/ru
 			}
 			trap finish EXIT
 			trap 'exit 1' HUP INT TERM
-			set -- --slice-ns "$slice"
+			set --
+			if [ "$slice" != 0 ]; then set -- --slice-ns "$slice"; fi
 			if { [ "$mode" = bounded ] || [ "$mode" = bounded-override ]; }; then
 				set -- "$@" --period-ns "$period" --budget-ns "$budget" --grant-floor-ns "$floor"
 			fi
@@ -95,9 +108,18 @@ printf 'id\tscenario\tpolicy\tstatus\tstage\tenable_seq\texit_code\n' > "$out/ru
 				set -- "$@" "$anchor" "$period" "$phase"
 			fi
 
+			# Zero keeps the preset 1.5 s horizon; allow ten seconds of setup and drain.
+			limit=12
+			if [ "$horizon" != 0 ]; then
+				set -- "$@" --horizon-ns "$horizon"
+				limit=$(( horizon / 1000000000 + 11 ))
+			fi
+			if [ "$interval" != 0 ]; then set -- "$@" --interval-ns "$interval"; fi
+			if [ "$steps" != 0 ]; then set -- "$@" --steps "$steps"; fi
+
 			stage=workload
 			result=failed
-			(on_workload_cpu timeout --kill-after=2 12 build/synthetic "$@") > "$dir/workload.csv" 2> "$dir/workload.stderr" &
+			(on_workload_cpu timeout --kill-after=2 "$limit" build/synthetic "$@") > "$dir/workload.csv" 2> "$dir/workload.stderr" &
 			work=$!
 			sleep .2
 			if kill -0 "$work" 2>/dev/null; then

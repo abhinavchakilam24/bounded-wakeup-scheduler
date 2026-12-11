@@ -1,12 +1,30 @@
 #!/bin/bash
 set -eu
-test "$#" -ge 1 || { echo 'Usage: run-database.sh NEW_DIRECTORY [--compare-override] [PROFILE ...]' >&2; exit 2; }
+usage='Usage: run-database.sh NEW_DIRECTORY [--compare-override | --modes "MODE ..."] [PROFILE ...]'
+test "$#" -ge 1 || { echo "$usage" >&2; exit 2; }
 out=$1
 shift
 modes=(linux fair-only bounded uncapped)
 if [ "${1-}" = --compare-override ]; then
 	modes+=(bounded-override)
 	shift
+elif [ "${1-}" = --modes ]; then
+	# An explicit, possibly rotated policy order for repeated rounds.
+	test "$#" -ge 2 || { echo "$usage" >&2; exit 2; }
+	read -r -a modes <<< "$2"
+	shift 2
+	test "${#modes[@]}" -ge 1 || { echo "$usage" >&2; exit 2; }
+	seen_modes=' '
+	for mode in "${modes[@]}"; do
+		case "$mode" in
+			linux|fair-only|fair-wake|bounded|bounded-override|uncapped|floor|cfs|cfs-nogroup|ule) ;;
+			*) printf 'Unknown policy: %s\n' "$mode" >&2; exit 2 ;;
+		esac
+		case "$seen_modes" in
+			*" $mode "*) printf 'Duplicate policy: %s\n' "$mode" >&2; exit 2 ;;
+		esac
+		seen_modes="$seen_modes$mode "
+	done
 fi
 if [ "$#" -eq 0 ]; then
 	set -- paper-80 vm-small vm-medium vm-db-alone
@@ -14,7 +32,7 @@ fi
 seen_profiles=' '
 for profile in "$@"; do
 	case "$profile" in
-		paper-80|vm-one|vm-small|vm-medium|vm-db-alone) ;;
+		paper-80|paper-128|vm-one|vm-small|vm-medium|vm-db-alone) ;;
 		*) printf 'Unknown database profile: %s\n' "$profile" >&2; exit 2 ;;
 	esac
 	case "$seen_profiles" in
@@ -23,6 +41,7 @@ for profile in "$@"; do
 	seen_profiles="$seen_profiles$profile "
 done
 mkdir "$out"
+printf '%s\n' "${modes[@]}" > "$out/modes.txt"
 . scripts/research-common.sh
 test "$(cat "$sys/state")" = disabled
 online_cpus=$(cat /sys/devices/system/cpu/online)
@@ -33,9 +52,12 @@ socket=$scratch/mysql.sock
 server=
 fibo=
 client=
+timeline=
+# max_connections stays 96 for every profile except paper-128, which needs 128 clients.
+connections=96
 cleanup()
 {
-	for pid in "$client" "$fibo" "$server"; do
+	for pid in "$timeline" "$client" "$fibo" "$server"; do
 		if [ -n "$pid" ]; then
 			kill -TERM "$pid" 2>/dev/null || :
 			wait "$pid" || :
@@ -45,6 +67,24 @@ cleanup()
 }
 trap cleanup EXIT
 trap 'exit 1' HUP INT TERM
+
+# Run a command in its own cgroup, as the paper's applications are: group-fair policies
+# then divide CPU 0 between MySQL, Sysbench and Fibonacci. The process keeps its PID.
+scopes=0
+scoped()
+{
+	exec systemd-run --scope --quiet --collect --unit="$1" -p CPUWeight=100 "${@:2}"
+}
+
+# on_workload_cpu inside a new scope.
+scoped_on_cpu()
+{
+	if [ "$policy" = linux ]; then
+		scoped "$1" build/enroll --cpu 0 --class normal -- "${@:2}"
+	else
+		scoped "$1" build/enroll --cpu 0 --ops "$ops" -- "${@:2}"
+	fi
+}
 
 mysql_query()
 {
@@ -64,12 +104,13 @@ wait_server()
 
 start_server()
 {
-	(on_workload_cpu setpriv --bounding-set=-sys_nice --no-new-privs /usr/sbin/mysqld --no-defaults --user=root \
+	scopes=$((scopes + 1))
+	(scoped_on_cpu "bwb-db-$$-$scopes" setpriv --bounding-set=-sys_nice --no-new-privs /usr/sbin/mysqld --no-defaults --user=root \
 		--datadir="$scratch/data" --socket="$socket" --pid-file="$scratch/mysql.pid" \
 		--skip-networking --secure-file-priv=NULL --mysqlx=OFF --skip-log-bin --performance-schema=OFF \
 		--innodb-buffer-pool-size=128M --innodb-redo-log-capacity=64M \
 		--innodb-flush-log-at-trx-commit=1 --innodb-read-io-threads=2 \
-		--innodb-write-io-threads=2 --innodb-purge-threads=1 --max-connections=96 \
+		--innodb-write-io-threads=2 --innodb-purge-threads=1 --max-connections="$connections" \
 		--thread-cache-size=0 --innodb-buffer-pool-dump-at-shutdown=OFF \
 		--innodb-buffer-pool-load-at-startup=OFF) >> "$log.mysql" 2>&1 &
 	server=$!
@@ -88,10 +129,11 @@ bench()
 	set -- sysbench /usr/share/sysbench/oltp_read_write.lua \
 		--db-driver=mysql --mysql-socket="$socket" --mysql-user=root \
 		--mysql-db=bwbbench --tables=1 --table-size=10000 --rand-seed=42 "$@"
+	# $BASHPID differs per call: the measured run calls bench from a subshell.
 	if [ "$client_cpu" = 0 ]; then
-		(on_workload_cpu "$@")
+		(scoped_on_cpu "bwb-client-$BASHPID-$RANDOM" "$@")
 	else
-		taskset -c "$client_cpu" "$@"
+		(scoped "bwb-client-$BASHPID-$RANDOM" taskset -c "$client_cpu" "$@")
 	fi
 }
 
@@ -145,12 +187,15 @@ for mode in "${modes[@]}"; do
 done
 
 for profile in "$@"; do
+	connections=96
 	case "$profile" in
 		vm-db-alone) threads=2; seconds=4; lead=0 ;;
 		vm-one) threads=1; seconds=4; lead=1 ;;
 		vm-small) threads=2; seconds=4; lead=1 ;;
 		vm-medium) threads=8; seconds=4; lead=1 ;;
 		paper-80) threads=80; seconds=6; lead=7 ;;
+		# Paper §5.2: Sysbench alone with 128 threads; one CPU puts the client there too.
+		paper-128) threads=128; seconds=6; lead=0; connections=160 ;;
 	esac
 	for mode in "${modes[@]}"; do
 		log=$out/$profile-$mode
@@ -166,19 +211,36 @@ for profile in "$@"; do
 		bench --threads="$threads" --time=1 run > "$log.warmup" 2>&1
 		snapshot > "$log.threads-before"
 		if [ "$lead" -gt 0 ]; then
-			(on_workload_cpu build/fibo "$((lead + seconds + 3))") > "$log.fibo.csv" &
+			(scoped_on_cpu "bwb-fibo-$$-$scopes" build/fibo "$((lead + seconds + 3))") > "$log.fibo.csv" &
 			fibo=$!
 			sleep "$lead"
 		fi
 		awk '{print "client_start_uptime_s=" $1}' /proc/uptime > "$log.window"
+		clocks_before=$(build/clocks)
 		(time -p bench --threads="$threads" --time="$seconds" --report-interval=1 run) > "$log.sysbench" 2> "$log.client-time" &
 		client=$!
+		# Cumulative per-thread runtime of the server (and fibo) for the paper's Figs. 1 and 3.
+		if [ "$client_cpu" = 0 ]; then
+			build/threadtime 250 "$server" $fibo > "$log.threadtime.csv" &
+		else
+			taskset -c "$client_cpu" build/threadtime 250 "$server" $fibo > "$log.threadtime.csv" &
+		fi
+		timeline=$!
 		sleep 2
 		snapshot > "$log.threads-during"
 		verify_policy
 		wait "$client"
 		client=
+		kill -TERM "$timeline"
+		wait "$timeline" || :
+		timeline=
 		awk '{print "client_end_uptime_s=" $1}' /proc/uptime >> "$log.window"
+		# A clock slewed by over 0.1% mismeasures the trial and fails the round (D15).
+		echo "$clocks_before $(build/clocks)" | awk '{
+			ppm = (($3 - $1) / ($4 - $2) - 1) * 1e6
+			printf "clock_rate_ppm=%.1f\n", ppm
+			exit !(ppm >= -1000 && ppm <= 1000)
+		}' >> "$log.window"
 		if [ -n "$fibo" ]; then
 			wait "$fibo"
 			fibo=

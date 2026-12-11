@@ -70,12 +70,13 @@ sleep 1
 test "$(cat "$sys/root/ops")" = bwb
 test "$(cat "$sys/enable_seq")" = "$during"
 awk '/^running=[1-9][0-9]* fair_service_ns=[1-9]/ { found=1 } END { exit !found }' "$log"
-if grep -q '^bwb attached mode=fair-only ' "$log"; then
+if grep -Eq '^bwb attached mode=(fair-only|fair-wake) ' "$log"; then
 	if grep -Eq 'boost_service_ns=[1-9]|boost_episodes=[1-9]' "$log"; then
-		echo 'Fair-only unexpectedly reported a boost.' >&2
+		echo 'A fair-selection mode unexpectedly reported a boost.' >&2
 		exit 1
 	fi
-else
+elif ! grep -q '^bwb attached mode=bounded-override ' "$log"; then
+	# Override boosts only when the pick changes, which this small workload may not cause.
 	grep -Eq 'boost_service_ns=[1-9][0-9]* boost_episodes=[1-9]' "$log"
 fi
 

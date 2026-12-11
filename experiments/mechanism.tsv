@@ -1,0 +1,11 @@
+id	scenario	policy	workers	slice_ns	period_ns	budget_ns	grant_floor_ns	phase_ns	trace	horizon_ns	interval_ns	steps
+S1-fair-only-trace	S1	fair-only	2	4000000	0	0	0	-	1	0	0	0
+S1-fair-wake-trace	S1	fair-wake	2	4000000	0	0	0	-	1	0	0	0
+S1-bounded-override-trace	S1	bounded-override	2	4000000	100000000	20000000	1000000	-	1	0	0	0
+S1-bounded-trace	S1	bounded	2	4000000	100000000	20000000	1000000	-	1	0	0	0
+S1-uncapped-trace	S1	uncapped	2	4000000	0	0	0	-	1	0	0	0
+S6-load110-fair-only-trace	S6-over	fair-only	5	4000000	0	0	0	-	1	0	564000	0
+S6-load110-fair-wake-trace	S6-over	fair-wake	5	4000000	0	0	0	-	1	0	564000	0
+S6-load110-bounded-override-trace	S6-over	bounded-override	5	4000000	100000000	20000000	1000000	-	1	0	564000	0
+S6-load110-bounded-trace	S6-over	bounded	5	4000000	100000000	20000000	1000000	-	1	0	564000	0
+S6-load110-uncapped-trace	S6-over	uncapped	5	4000000	0	0	0	-	1	0	564000	0

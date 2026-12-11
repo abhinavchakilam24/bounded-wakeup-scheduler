@@ -34,13 +34,54 @@ static void require(bool condition, const char *description)
 	}
 }
 
+/* Profiles with no Fibonacci worker beside the database. */
+static bool database_alone(const char *profile)
+{
+	return !strcmp(profile, "vm-db-alone") || !strcmp(profile, "paper-128");
+}
+
+/*
+ * Fibonacci's CPU time inside the client window, from the runner's per-thread timeline.
+ * Its own once-a-second samples stop while it is starved, so they cannot show a share
+ * near zero. Returns false for results recorded without a timeline.
+ */
+static bool fibo_timeline(const char *dir, const char *profile, const char *mode,
+			  double begin, double end, double *window_ns, double *cpu_ns)
+{
+	char path[4096], line[256], name[64];
+	uint64_t time, used, first_time = 0, first_used = 0, last_time = 0, last_used = 0;
+	int length = snprintf(path, sizeof(path), "%s/%s-%s.threadtime.csv", dir, profile, mode);
+	FILE *file;
+
+	require(length > 0 && (size_t)length < sizeof(path), "result path");
+	file = fopen(path, "r");
+	if (!file)
+		return false;
+	while (fgets(line, sizeof(line), file)) {
+		if (sscanf(line, "%" SCNu64 ",%*u,%*u,%63[^,],%" SCNu64, &time, name, &used) != 3 ||
+		    strcmp(name, "fibo") || (double)time < begin * SECOND ||
+		    (double)time > end * SECOND)
+			continue;
+		if (!first_time) {
+			first_time = time;
+			first_used = used;
+		}
+		last_time = time;
+		last_used = used;
+	}
+	fclose(file);
+	*window_ns = (double)(last_time - first_time);
+	*cpu_ns = (double)(last_used - first_used);
+	return last_time > first_time;
+}
+
 static void summarize(const char *dir, const char *profile, const char *mode)
 {
 	char line[1024];
 	unsigned int threads = 0, ignored = 0, count = 0;
 	double tps = 0, p95 = 0, real = 0, user = 0, system = 0;
 	double begin, end;
-	uint64_t start, wall, cpu, chunks, first_wall = 0, first_cpu = 0,
+	uint64_t start, wall, cpu = 0, chunks = 0, first_wall = 0, first_cpu = 0,
 		 first_chunks = 0, last_wall = 0, last_cpu = 0, last_chunks = 0;
 	FILE *file = open_result(dir, profile, mode, "sysbench");
 
@@ -69,7 +110,7 @@ static void summarize(const char *dir, const char *profile, const char *mode)
 	printf("%s,%s,%u,%u,%.2f,%.2f,%u,%.2f,", profile, mode, threads,
 	       count, tps, p95, ignored, 100 * (user + system) / real);
 
-	if (!strcmp(profile, "vm-db-alone")) {
+	if (database_alone(profile)) {
 		puts(",,");
 		return;
 	}
@@ -101,6 +142,15 @@ static void summarize(const char *dir, const char *profile, const char *mode)
 		last_chunks = chunks;
 	}
 	fclose(file);
+	double window_ns, cpu_ns;
+
+	if (fibo_timeline(dir, profile, mode, begin, end, &window_ns, &cpu_ns)) {
+		/* The work per CPU second is fixed, so the whole run gives the chunk rate. */
+		require(cpu > 0, "Fibonacci total");
+		printf("%.3f,%.2f,%.1f\n", window_ns / SECOND, 100 * cpu_ns / window_ns,
+		       SECOND * cpu_ns / window_ns * (double)chunks / (double)cpu);
+		return;
+	}
 	require(last_wall > first_wall && last_cpu >= first_cpu &&
 		last_chunks >= first_chunks, "interior Fibonacci window");
 	printf("%.3f,%.2f,%.1f\n", (double)(last_wall - first_wall) / SECOND,
@@ -108,12 +158,40 @@ static void summarize(const char *dir, const char *profile, const char *mode)
 	       SECOND * (double)(last_chunks - first_chunks) / (double)(last_wall - first_wall));
 }
 
+/* Policies come from the runner's modes.txt; older result directories lack it. */
+static size_t read_modes(const char *dir, bool compare_override, char modes[][32], size_t limit)
+{
+	static const char *const defaults[] = { "linux", "fair-only", "bounded", "uncapped", "bounded-override" };
+	char path[4096], line[64];
+	size_t count = 0;
+	FILE *file;
+	int length = snprintf(path, sizeof(path), "%s/modes.txt", dir);
+
+	require(length > 0 && (size_t)length < sizeof(path), "result path");
+	file = fopen(path, "r");
+	if (!file) {
+		count = sizeof(defaults) / sizeof(defaults[0]) - !compare_override;
+		for (size_t i = 0; i < count; i++)
+			snprintf(modes[i], sizeof(modes[i]), "%s", defaults[i]);
+		return count;
+	}
+	while (fgets(line, sizeof(line), file)) {
+		line[strcspn(line, "\n")] = 0;
+		require(count < limit && line[0] && strlen(line) < sizeof(modes[0]), "modes.txt entry");
+		memcpy(modes[count++], line, strlen(line) + 1);
+	}
+	fclose(file);
+	require(count > 0, "modes.txt");
+	return count;
+}
+
 int main(int argc, char **argv)
 {
 	static const char *const profiles[] = {
-		"vm-db-alone", "vm-small", "vm-medium", "paper-80", "vm-one",
+		"vm-db-alone", "vm-small", "vm-medium", "paper-80", "vm-one", "paper-128",
 	};
-	static const char *const modes[] = { "linux", "fair-only", "bounded", "uncapped", "bounded-override" };
+	char modes[8][32];
+	size_t mode_count;
 	bool selected[sizeof(profiles) / sizeof(profiles[0])] = { false };
 	const size_t profile_count = sizeof(profiles) / sizeof(profiles[0]);
 	const bool compare_override = argc > 2 && !strcmp(argv[2], "--compare-override");
@@ -139,11 +217,12 @@ int main(int argc, char **argv)
 		}
 		selected[i] = true;
 	}
+	mode_count = read_modes(argv[1], compare_override, modes, sizeof(modes) / sizeof(modes[0]));
 	puts("profile,policy,client_threads,transactions,tps,p95_ms,ignored_errors,client_cpu_pct,fibo_window_s,fibo_cpu_pct,fibo_chunks_per_s");
 	for (size_t i = 0; i < profile_count; i++) {
 		if (argc > first_profile ? !selected[i] : !strcmp(profiles[i], "vm-one"))
 			continue;
-		for (size_t j = 0; j < sizeof(modes) / sizeof(modes[0]) - !compare_override; j++)
+		for (size_t j = 0; j < mode_count; j++)
 			summarize(argv[1], profiles[i], modes[j]);
 	}
 	return EXIT_SUCCESS;

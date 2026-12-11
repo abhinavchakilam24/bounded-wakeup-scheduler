@@ -20,7 +20,7 @@ static u64 records, decisions, changed, grants, retained, wakes, fair, boost;
 static u64 interruptions, refills, debt_refills, overshoot, max_overrun, unselected, continued;
 static u64 largest_overrun_grant, over_tenth;
 static u64 epoch;
-static u64 deadline_kicks, max_deadline_lag;
+static u64 deadline_kicks, max_deadline_lag, wake_preemptions, residuals;
 static s64 credit, lowest_credit;
 static bool print_grants;
 
@@ -110,7 +110,7 @@ static void check_decision(const struct bwb_trace_header *h,
 			grant = e->field[5];
 	}
 	use_boost = eligible && (e->flags & BWB_T_COMPETITION) &&
-		    h->mode != BWB_FAIR_ONLY && grant && grant >= h->floor_ns &&
+		    bwb_prefers_wakeups(h->mode) && grant && grant >= h->floor_ns &&
 		    (h->mode != BWB_BOUNDED_OVERRIDE || eligible != best);
 	selected = use_boost ? eligible : best;
 	require(selected == e->field[6] && ids[selected] == t->tid &&
@@ -270,15 +270,24 @@ static void check_event(const struct bwb_trace_header *h, const struct bwb_trace
 			grants++;
 		break;
 	case BWB_T_CHARGE:
-		require(current == t && t->running && boosted == t->boosted &&
-			e->field[0] == t->cursor &&
-			e->field[1] > t->cursor, "double charge or invalid runtime delta");
+		if (flags & BWB_T_RESIDUAL) {
+			/* D10: service accounted after the episode stopped, on its path. */
+			require(h->version >= 2 && current != t && !t->running && !t->queued &&
+				boosted == t->boosted, "residual charge outside a stopped task");
+			residuals++;
+		} else {
+			require(current == t && t->running && boosted == t->boosted,
+				"charge outside the task's execution episode");
+		}
+		require(e->field[0] == t->cursor && e->field[1] > t->cursor,
+			"double charge or invalid runtime delta");
 		delta = e->field[1] - t->cursor;
 		require(e->field[2] >= t->vruntime && e->field[2] - t->vruntime == delta,
 			"actual runtime did not advance fair vtime");
 		t->cursor = e->field[1];
 		t->vruntime = e->field[2];
-		t->actual += delta;
+		if (!(flags & BWB_T_RESIDUAL))
+			t->actual += delta;
 		if (boosted) {
 			boost += delta;
 			if (bwb_is_bounded(h->mode)) {
@@ -301,6 +310,11 @@ static void check_event(const struct bwb_trace_header *h, const struct bwb_trace
 		t->suspended = true;
 		if (flags & BWB_T_INTERRUPTED)
 			interruptions++;
+		if (flags & BWB_T_WAKE_PREEMPT) {
+			require(!t->boosted && bwb_kicks_on_wakeup(h->mode),
+				"wakeup preemption outside a fair episode or kicking mode");
+			wake_preemptions++;
+		}
 		break;
 	default:
 		require(false, "unknown event");
@@ -326,8 +340,22 @@ int main(int argc, char **argv)
 		return EXIT_FAILURE;
 	}
 	require(fread(&header, sizeof(header), 1, file) == 1 &&
-		header.magic == BWB_TRACE_MAGIC && header.version == BWB_TRACE_VERSION &&
-		header.mode <= BWB_BOUNDED_OVERRIDE && header.slice_ns > 0, "invalid header");
+		header.magic == BWB_TRACE_MAGIC && header.version >= 1 &&
+		header.version <= BWB_TRACE_VERSION &&
+		header.mode < BWB_MODE_COUNT && header.slice_ns > 0, "invalid header");
+	/*
+	 * Read the footer first: a lost event, or a dispatch move the kernel refused
+	 * (as it does once sched_ext starts to detach), makes later records unreplayable,
+	 * so report that cause rather than the first invariant it breaks.
+	 */
+	require(fseek(file, -(long)sizeof(event), SEEK_END) == 0 &&
+		fread(&event, sizeof(event), 1, file) == 1 && event.type == BWB_T_END,
+		"missing clean footer or trailing data");
+	require(!event.field[0] && !event.field[1], "trace was lost or truncated");
+	require(!event.field[6], "a dispatch move failed: the trace includes sched_ext detach "
+		"or abort while a task was queued");
+	require(fseek(file, (long)sizeof(header), SEEK_SET) == 0, "cannot rewind trace");
+	event = (struct bwb_trace_event){ 0 };
 	if (bwb_is_bounded(header.mode)) {
 		require(header.budget_ns && header.budget_ns <= INT64_MAX &&
 			header.budget_ns < header.period_ns && header.floor_ns &&
@@ -357,12 +385,13 @@ int main(int argc, char **argv)
 	       " fair_ns=%" PRIu64 " boost_ns=%" PRIu64 " grants=%" PRIu64
 	       " refills=%" PRIu64 " debt_refills=%" PRIu64 " lowest_credit_ns=%" PRId64
 	       " interrupted=%" PRIu64 " unstaged_fair=%" PRIu64 " continued=%" PRIu64
-	       " overrun_episodes=%" PRIu64 " max_overrun_ns=%" PRIu64
+	       " residual_charges=%" PRIu64 " overrun_episodes=%" PRIu64 " max_overrun_ns=%" PRIu64
 	       " max_overrun_grant_ns=%" PRIu64 " over_10pct=%" PRIu64
-	       " deadline_kicks=%" PRIu64 " max_deadline_lag_ns=%" PRIu64 "\n",
+	       " deadline_kicks=%" PRIu64 " max_deadline_lag_ns=%" PRIu64
+	       " wake_preemptions=%" PRIu64 "\n",
 	       records, task_count, decisions, changed, retained, wakes, fair, boost, grants,
 	       refills, debt_refills, lowest_credit, interruptions, unselected, continued,
-	       overshoot, max_overrun, largest_overrun_grant, over_tenth,
-	       deadline_kicks, max_deadline_lag);
+	       residuals, overshoot, max_overrun, largest_overrun_grant, over_tenth,
+	       deadline_kicks, max_deadline_lag, wake_preemptions);
 	return EXIT_SUCCESS;
 }

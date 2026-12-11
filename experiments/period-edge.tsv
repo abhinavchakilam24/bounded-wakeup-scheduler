@@ -1,0 +1,4 @@
+id	scenario	policy	workers	slice_ns	period_ns	budget_ns	grant_floor_ns	phase_ns	trace	horizon_ns	interval_ns	steps
+S1-edge-fair-wake	S1	fair-wake	2	4000000	100000000	0	0	99300000	0	10000000000	0	0
+S1-edge-bounded-override	S1	bounded-override	2	4000000	100000000	20000000	1000000	99300000	0	10000000000	0	0
+S1-edge-bounded	S1	bounded	2	4000000	100000000	20000000	1000000	99300000	0	10000000000	0	0

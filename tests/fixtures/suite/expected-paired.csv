@@ -1,0 +1,80 @@
+row_id,workload,scenario,policy,statistic,budget_ns,period_ns,reference_policy,reference_row,metric,n,median,min,max,ci95_low,ci95_high
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,difference,0,0,linux,hogs-linux,horizon_s,3,0,0,0,0,0
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,relative_change,0,0,linux,hogs-linux,horizon_s,3,0,0,0,0,0
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,difference,0,0,linux,hogs-linux,g0_cpu_share,3,0.000190668,-0.00307841,0.000849543,-0.00307841,0.000849543
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,relative_change,0,0,linux,hogs-linux,g0_cpu_share,3,0.000191028,-0.00307948,0.000852541,-0.00307948,0.000852541
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,difference,0,0,linux,hogs-linux,g0_completed,3,-16,-129,139,-129,139
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,relative_change,0,0,linux,hogs-linux,g0_completed,3,-0.000668282,-0.0053741,0.00582711,-0.0053741,0.00582711
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,difference,0,0,linux,hogs-linux,g0_nvcsw,3,0,0,0,0,0
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,relative_change,0,0,linux,hogs-linux,g0_nvcsw,3,0,0,0,0,0
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,difference,0,0,linux,hogs-linux,g0_nivcsw,3,-493,-504,-483,-504,-483
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,reduction,0,0,linux,hogs-linux,g0_nivcsw,3,0.6983,0.68608,0.704895,0.68608,0.704895
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,difference,0,0,linux,hogs-linux,cpu_runtime_share,3,-0.000634708,-0.00314575,-0.000621583,-0.00314575,-0.000621583
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,relative_change,0,0,linux,hogs-linux,cpu_runtime_share,3,-0.000637569,-0.00315815,-0.000625411,-0.00315815,-0.000625411
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,difference,0,0,linux,hogs-linux,workload_cpu_share,3,0.000190668,-0.00307841,0.000849543,-0.00307841,0.000849543
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,relative_change,0,0,linux,hogs-linux,workload_cpu_share,3,0.000191028,-0.00307948,0.000852541,-0.00307948,0.000852541
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,difference,0,0,linux,hogs-linux,foreign_cpu_share,3,-0.000825376,-0.00147113,-6.7338e-05,-0.00147113,-6.7338e-05
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,relative_change,0,0,linux,hogs-linux,foreign_cpu_share,3,0.317163,0.0188121,0.564912,0.0188121,0.564912
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,difference,0,0,linux,hogs-linux,g0_jain_10ms_mean,3,-0.338235,-0.352781,-0.33805,-0.352781,-0.33805
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,relative_change,0,0,linux,hogs-linux,g0_jain_10ms_mean,3,-0.35038,-0.365785,-0.349627,-0.365785,-0.349627
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,difference,0,0,linux,hogs-linux,g0_jain_10ms_min,3,-0.456621,-0.456928,-0.414084,-0.456928,-0.414084
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,relative_change,0,0,linux,hogs-linux,g0_jain_10ms_min,3,-0.484553,-0.491864,-0.453041,-0.491864,-0.453041
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,difference,0,0,linux,hogs-linux,g0_jain_100ms_mean,3,-0.00211833,-0.00228104,-0.00205333,-0.00228104,-0.00205333
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,relative_change,0,0,linux,hogs-linux,g0_jain_100ms_mean,3,-0.00211956,-0.00228216,-0.00205452,-0.00228216,-0.00205452
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,difference,0,0,linux,hogs-linux,g0_jain_100ms_min,3,-0.00593148,-0.00777649,-0.00507373,-0.00777649,-0.00507373
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,relative_change,0,0,linux,hogs-linux,g0_jain_100ms_min,3,-0.00593604,-0.00778353,-0.00507787,-0.00778353,-0.00507787
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,difference,0,0,linux,hogs-linux,g0_jain_1s_mean,3,-5.3758e-05,-0.000154241,-5.1433e-05,-0.000154241,-5.1433e-05
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,relative_change,0,0,linux,hogs-linux,g0_jain_1s_mean,3,-5.37582e-05,-0.000154241,-5.14332e-05,-0.000154241,-5.14332e-05
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,difference,0,0,linux,hogs-linux,g0_jain_1s_min,3,-5.3758e-05,-0.000154241,-5.1433e-05,-0.000154241,-5.1433e-05
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,relative_change,0,0,linux,hogs-linux,g0_jain_1s_min,3,-5.37582e-05,-0.000154241,-5.14332e-05,-0.000154241,-5.14332e-05
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,horizon_s,3,0,0,0,0,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,relative_change,0,0,linux,timer-linux,horizon_s,3,0,0,0,0,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g0_cpu_share,3,0.000558763,0.000365078,0.000759104,0.000365078,0.000759104
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,relative_change,0,0,linux,timer-linux,g0_cpu_share,3,0.181966,0.116951,0.2509,0.116951,0.2509
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g0_completed,3,-1,-3,0,-3,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,relative_change,0,0,linux,timer-linux,g0_completed,3,-0.001,-0.003,0,-0.003,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g0_nvcsw,3,-800,-800,-798,-800,-798
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,relative_change,0,0,linux,timer-linux,g0_nvcsw,3,-0.799201,-0.799201,-0.798,-0.799201,-0.798
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g0_nivcsw,3,0,0,1,0,1
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,cpu_runtime_share,3,-0.00591275,-0.00821633,-0.00429525,-0.00821633,-0.00429525
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,relative_change,0,0,linux,timer-linux,cpu_runtime_share,3,-0.00591508,-0.00821674,-0.00429533,-0.00821674,-0.00429533
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,workload_cpu_share,3,-0.00205942,-0.00402275,3.8291e-05,-0.00402275,3.8291e-05
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,relative_change,0,0,linux,timer-linux,workload_cpu_share,3,-0.00206139,-0.00402385,3.8307e-05,-0.00402385,3.8307e-05
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,foreign_cpu_share,3,-0.00419358,-0.00433354,-0.00385333,-0.00433354,-0.00385333
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,relative_change,0,0,linux,timer-linux,foreign_cpu_share,3,-10.8137,-18.6797,-6.8256,-18.6797,-6.8256
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g0_operations,3,0,0,0,0,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,relative_change,0,0,linux,timer-linux,g0_operations,3,0,0,0,0,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g0_requests,3,0,0,0,0,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,relative_change,0,0,linux,timer-linux,g0_requests,3,0,0,0,0,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g0_dropped,3,0,0,0,0,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g0_pending,3,1,0,3,0,3
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g0_late,3,798,798,800,798,800
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,reduction,0,0,linux,timer-linux,g0_late,1,-798,-798,-798,,
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g0_completed_fraction,3,-0.001,-0.003,0,-0.003,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,relative_change,0,0,linux,timer-linux,g0_completed_fraction,3,-0.001,-0.003,0,-0.003,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g0_deadline_miss_ratio,3,0.8,0.799,0.801,0.799,0.801
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,reduction,0,0,linux,timer-linux,g0_deadline_miss_ratio,1,-799,-799,-799,,
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g0_response_ms_p50,3,2.35334,2.30647,2.35991,2.30647,2.35991
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,reduction,0,0,linux,timer-linux,g0_response_ms_p50,3,-41.1351,-41.2485,-40.3251,-41.2485,-40.3251
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g0_response_ms_p99,1,4.32407,4.32407,4.32407,,
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,reduction,0,0,linux,timer-linux,g0_response_ms_p99,1,-42.2466,-42.2466,-42.2466,,
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g0_wait_ms_p50,3,2.35337,2.30652,2.35992,2.30652,2.35992
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,reduction,0,0,linux,timer-linux,g0_wait_ms_p50,3,-42.4542,-42.5563,-41.6016,-42.5563,-41.6016
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g0_wait_ms_p99,1,4.32407,4.32407,4.32407,,
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,reduction,0,0,linux,timer-linux,g0_wait_ms_p99,1,-43.1423,-43.1423,-43.1423,,
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g0_run_ms_p50,3,0,0,0,0,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,reduction,0,0,linux,timer-linux,g0_run_ms_p50,3,0,0,0,0,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g0_run_ms_p99,1,8.3e-05,8.3e-05,8.3e-05,,
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,reduction,0,0,linux,timer-linux,g0_run_ms_p99,1,-0.0349474,-0.0349474,-0.0349474,,
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g0_class0_slowdown_p50,3,1888.05,1846.21,1890.8,1846.21,1890.8
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,reduction,0,0,linux,timer-linux,g0_class0_slowdown_p50,3,-40.1183,-40.2223,-39.1618,-40.2223,-39.1618
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g0_class0_slowdown_p99,1,3574.47,3574.47,3574.47,,
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,reduction,0,0,linux,timer-linux,g0_class0_slowdown_p99,1,-49.4858,-49.4858,-49.4858,,
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g1_cpu_share,3,-0.00281852,-0.00458152,-0.000326787,-0.00458152,-0.000326787
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,relative_change,0,0,linux,timer-linux,g1_cpu_share,3,-0.0028298,-0.00459689,-0.000327948,-0.00459689,-0.000327948
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g1_completed,3,-123,-203,264,-203,264
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,relative_change,0,0,linux,timer-linux,g1_completed,3,-0.00515442,-0.00850725,0.0111402,-0.00850725,0.0111402
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g1_nvcsw,3,0,0,0,0,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,relative_change,0,0,linux,timer-linux,g1_nvcsw,3,0,0,0,0,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,difference,0,0,linux,timer-linux,g1_nivcsw,3,-799,-799,-794,-799,-794
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,reduction,0,0,linux,timer-linux,g1_nivcsw,3,0.789526,0.789264,0.791873,0.789264,0.791873

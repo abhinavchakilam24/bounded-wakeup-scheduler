@@ -1,0 +1,13 @@
+id	scenario	policy	workers	slice_ns	period_ns	budget_ns	grant_floor_ns	phase_ns	trace	horizon_ns	interval_ns	steps
+S1-linux	S1	linux	2	0	0	0	0	-	0	2000000000	0	0
+S1-fair-only	S1	fair-only	2	4000000	0	0	0	-	0	2000000000	0	0
+S1-fair-wake	S1	fair-wake	2	4000000	0	0	0	-	0	2000000000	0	0
+S1-bounded-override	S1	bounded-override	2	4000000	100000000	20000000	1000000	-	0	2000000000	0	0
+S1-bounded	S1	bounded	2	4000000	100000000	20000000	1000000	-	0	2000000000	0	0
+S1-uncapped	S1	uncapped	2	4000000	0	0	0	-	0	2000000000	0	0
+S2-sixteen-linux	S2-sixteen	linux	17	0	0	0	0	-	0	2000000000	0	0
+S2-sixteen-fair-only	S2-sixteen	fair-only	17	4000000	0	0	0	-	0	2000000000	0	0
+S2-sixteen-fair-wake	S2-sixteen	fair-wake	17	4000000	0	0	0	-	0	2000000000	0	0
+S2-sixteen-bounded-override	S2-sixteen	bounded-override	17	4000000	100000000	20000000	1000000	-	0	2000000000	0	0
+S2-sixteen-bounded	S2-sixteen	bounded	17	4000000	100000000	20000000	1000000	-	0	2000000000	0	0
+S2-sixteen-uncapped	S2-sixteen	uncapped	17	4000000	0	0	0	-	0	2000000000	0	0

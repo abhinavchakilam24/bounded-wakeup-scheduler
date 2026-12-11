@@ -30,6 +30,7 @@ for attempt in 1 2 3 4 5 6 7 8 9 10; do
 done
 test "$(cat "$sys/root/ops")" = bwb
 policy=bounded
+ops=bwb
 epoch=$(cat "$sys/enable_seq")
 test "$epoch" -gt "$before"
 timeout 8 build/enroll --cpu 0 -- build/fibo 2 > "$out/interruption.fibo" &

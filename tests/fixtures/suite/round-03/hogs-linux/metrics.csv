@@ -1,0 +1,15 @@
+metric,value
+horizon_s,1
+g0_cpu_share,0.996482913
+g0_completed,23854
+g0_nvcsw,7
+g0_nivcsw,706
+cpu_runtime_share,0.993878746
+workload_cpu_share,0.996482913
+foreign_cpu_share,-0.002604167
+g0_jain_10ms_mean,0.966888366
+g0_jain_10ms_min,0.942354533
+g0_jain_100ms_mean,0.99950497
+g0_jain_100ms_min,0.999184247
+g0_jain_1s_mean,0.999997368
+g0_jain_1s_min,0.999997368

@@ -1,12 +1,17 @@
 // SPDX-License-Identifier: GPL-2.0
-#define _POSIX_C_SOURCE 200809L
+#define _GNU_SOURCE
 #include <errno.h>
 #include <inttypes.h>
 #include <sched.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/resource.h>
 #include <time.h>
+
+#ifndef SCHED_EXT
+#define SCHED_EXT 7
+#endif
 
 static uint64_t cpu_ns(void)
 {
@@ -47,8 +52,31 @@ int main(int argc, char **argv)
 		       deltas[0], deltas[(count * 95 + 99) / 100 - 1], deltas[count - 1]);
 		return EXIT_SUCCESS;
 	}
+	/*
+	 * Enter SCHED_EXT on CPU 0 at nice 1, bypassing enroll's own nice check, so that
+	 * only the attached scheduler's scope check can reject the task. Needed on a
+	 * one-CPU guest, where no wrong CPU exists to test affinity rejection instead.
+	 */
+	if (argc == 2 && !strcmp(argv[1], "nice-ext")) {
+		struct sched_param param = { .sched_priority = 0 };
+		cpu_set_t target;
+		uint64_t start;
+
+		CPU_ZERO(&target);
+		CPU_SET(0, &target);
+		if (sched_setaffinity(0, sizeof(target), &target) ||
+		    setpriority(PRIO_PROCESS, 0, 1) ||
+		    sched_setscheduler(0, SCHED_EXT, &param)) {
+			perror("enter SCHED_EXT at nice 1");
+			return EXIT_FAILURE;
+		}
+		start = cpu_ns();
+		while (cpu_ns() - start < 100000000)
+			;
+		return EXIT_SUCCESS;
+	}
 	if (argc != 1) {
-		fputs("Usage: exercise-scheduler [clock]\n", stderr);
+		fputs("Usage: exercise-scheduler [clock | nice-ext]\n", stderr);
 		return EXIT_FAILURE;
 	}
 	for (unsigned int i = 0; i < 30; i++) {

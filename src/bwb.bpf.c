@@ -17,9 +17,11 @@ struct task_state {
 	u64 active_epoch_ns;
 	u64 boost_service_in_grant_ns;
 	bool slept;
+	bool ran;
 	bool wake_opportunity;
 	bool pending_boost;
 	bool boosted;
+	bool stopped_boosted;	/* path of the last episode, for its residual service */
 };
 
 enum episode { EPISODE_IDLE, EPISODE_FAIR, EPISODE_BOOST };
@@ -67,6 +69,16 @@ u64 interrupted_slices;
 u64 changed_candidates;
 u64 trace_dropped;
 u64 deadline_kicks;
+/* Fair episodes that ended runnable while a wakeup preemption request was outstanding. */
+u64 wake_preemptions;
+/* Wakeup requests after which dispatch retained the running task. */
+u64 wake_kicks_retained;
+/* CPU service observed between a task's episodes, which no episode charged. */
+u64 unaccounted_gaps;
+u64 unaccounted_ns;
+/* Service accounted after a stopping callback and charged at the next enqueue (D11). */
+u64 residual_charges;
+u64 residual_ns;
 struct bwb_budget budget;
 s32 exit_kind;
 char exit_reason[128];
@@ -75,6 +87,8 @@ char exit_message[128];
 /* The target CPU alone advances the floor. Enrollment and wakeups sample it. */
 static u64 fair_floor_ns;
 static u32 current_episode;
+/* Set by a wakeup preemption request; consumed when the target CPU next stops a task. */
+static u32 wake_kick_pending;
 
 static __always_inline struct bwb_trace_event *trace(u64 type, struct task_struct *p,
 						    u64 flags)
@@ -166,13 +180,15 @@ static __always_inline bool valid_scope(struct task_struct *p)
 	return false;
 }
 
-static __always_inline bool charge(struct task_struct *p, struct task_state *state)
+/* Charge service since the cursor to fair vtime and, for a boost path, the budget. */
+static __always_inline bool charge_service(struct task_struct *p, struct task_state *state,
+					   bool boost, bool residual)
 {
-	u64 before = state->runtime_cursor_ns;
+	u64 before = state->runtime_cursor_ns, delta_ns;
 	s64 *credit = 0;
 	struct bwb_trace_event *event;
 
-	if (state->boosted && bwb_is_bounded(mode))
+	if (boost && bwb_is_bounded(mode))
 		credit = &budget.credit_ns;
 
 	if (!bwb_charge(p->se.sum_exec_runtime, &state->runtime_cursor_ns,
@@ -180,14 +196,21 @@ static __always_inline bool charge(struct task_struct *p, struct task_state *sta
 		scx_bpf_error("invalid runtime for task %d", p->pid);
 		return false;
 	}
-	if (state->boosted) {
-		boost_service_ns += state->runtime_cursor_ns - before;
-		state->boost_service_in_grant_ns += state->runtime_cursor_ns - before;
+	delta_ns = state->runtime_cursor_ns - before;
+	if (boost) {
+		boost_service_ns += delta_ns;
+		if (!residual)
+			state->boost_service_in_grant_ns += delta_ns;
 	} else {
-		fair_service_ns += state->runtime_cursor_ns - before;
+		fair_service_ns += delta_ns;
 	}
-	if (before != state->runtime_cursor_ns) {
-		event = trace(BWB_T_CHARGE, p, state->boosted ? BWB_T_BOOST : 0);
+	if (residual) {
+		residual_charges++;
+		residual_ns += delta_ns;
+	}
+	if (delta_ns) {
+		event = trace(BWB_T_CHARGE, p, (boost ? BWB_T_BOOST : 0) |
+					      (residual ? BWB_T_RESIDUAL : 0));
 		if (event) {
 			event->field[0] = before;
 			event->field[1] = state->runtime_cursor_ns;
@@ -197,6 +220,25 @@ static __always_inline bool charge(struct task_struct *p, struct task_state *sta
 		}
 	}
 	return true;
+}
+
+static __always_inline bool charge(struct task_struct *p, struct task_state *state)
+{
+	return charge_service(p, state, state->boosted, false);
+}
+
+/*
+ * A task that blocks gets ops.stopping() from dequeue_task_scx() while it is still
+ * rq->curr. If __schedule() then drops the rq lock for newidle balancing and another
+ * CPU advances this rq's clock, update_curr_scx() charges that time to the task after
+ * its last callback (decision D11). Commit it before the task is placed again, to the
+ * path of the episode that produced it.
+ */
+static __always_inline bool charge_residual(struct task_struct *p, struct task_state *state)
+{
+	if (!state->ran || p->se.sum_exec_runtime == state->runtime_cursor_ns)
+		return true;
+	return charge_service(p, state, state->stopped_boosted, true);
 }
 
 static __always_inline void start_episode(struct task_struct *p, struct task_state *state,
@@ -227,6 +269,7 @@ static __always_inline void start_episode(struct task_struct *p, struct task_sta
 	state->pending_grant_ns = 0;
 	state->pending_epoch_ns = 0;
 	state->wake_opportunity = false;
+	state->ran = true;
 	current_episode = boost ? EPISODE_BOOST : EPISODE_FAIR;
 	if (boost && path != BWB_T_CONTINUED)
 		boost_episodes++;
@@ -236,21 +279,15 @@ static __always_inline void start_episode(struct task_struct *p, struct task_sta
 
 static __always_inline bool can_request_preempt(void)
 {
-	u64 now, epoch, elapsed;
+	struct bwb_budget snapshot;
 
 	if (*(volatile u32 *)&current_episode != EPISODE_FAIR)
 		return false;
-	if (mode == BWB_UNCAPPED)
-		return true;
-	if (!bwb_is_bounded(mode))
-		return false;
 	/* These samples are hints. Dispatch charges and refills authoritatively. */
-	epoch = *(volatile u64 *)&budget.epoch_start_ns;
-	now = bpf_ktime_get_ns();
-	elapsed = now >= epoch ? now - epoch : 0;
-	return elapsed >= period_ns ||
-	       (*(volatile s64 *)&budget.credit_ns >= (s64)grant_floor_ns &&
-		period_ns - elapsed >= grant_floor_ns);
+	snapshot.epoch_start_ns = *(volatile u64 *)&budget.epoch_start_ns;
+	snapshot.credit_ns = *(volatile s64 *)&budget.credit_ns;
+	return bwb_may_request_preempt(mode, snapshot, bpf_ktime_get_ns(), period_ns,
+				       budget_ns, grant_floor_ns);
 }
 
 s32 BPF_STRUCT_OPS_SLEEPABLE(bwb_init_task, struct task_struct *p,
@@ -311,7 +348,7 @@ void BPF_STRUCT_OPS(bwb_enqueue, struct task_struct *p, u64 enq_flags)
 		scx_bpf_error("missing enqueue state for task %d", p->pid);
 		return;
 	}
-	if (!valid_scope(p))
+	if (!valid_scope(p) || !charge_residual(p, state))
 		return;
 
 	if (enq_flags & SCX_ENQ_WAKEUP) {
@@ -340,6 +377,7 @@ void BPF_STRUCT_OPS(bwb_enqueue, struct task_struct *p, u64 enq_flags)
 				slice_ns, state->vruntime_ns, enq_flags);
 	if (woke && can_request_preempt()) {
 		__sync_fetch_and_add(&preempt_requests, 1);
+		*(volatile u32 *)&wake_kick_pending = 1;
 		scx_bpf_kick_cpu(target_cpu, SCX_KICK_PREEMPT);
 	} else if (enq_flags & SCX_ENQ_LAST) {
 		scx_bpf_kick_cpu(target_cpu, 0);
@@ -355,6 +393,17 @@ void BPF_STRUCT_OPS(bwb_running, struct task_struct *p)
 	if (!state || bpf_get_smp_processor_id() != (u32)target_cpu) {
 		scx_bpf_error("unexpected running task %d", p->pid);
 		return;
+	}
+	/*
+	 * Every earlier episode was charged at stopping or retention, and its residual
+	 * at enqueue, so a task that already ran should show no new service here.
+	 * Count rather than hide a gap.
+	 * The first run after enrollment may include the launcher's own service.
+	 */
+	if (state->ran && p->se.sum_exec_runtime != state->runtime_cursor_ns) {
+		unaccounted_gaps++;
+		if (p->se.sum_exec_runtime > state->runtime_cursor_ns)
+			unaccounted_ns += p->se.sum_exec_runtime - state->runtime_cursor_ns;
 	}
 	state->runtime_cursor_ns = p->se.sum_exec_runtime;
 	if (!state->pending_grant_ns && state->active_grant_ns)
@@ -375,6 +424,7 @@ void BPF_STRUCT_OPS(bwb_stopping, struct task_struct *p, bool runnable)
 		return;
 	}
 	charge(p, state);
+	state->stopped_boosted = state->boosted;
 	if (state->boosted) {
 		struct boost_deadline *deadline = deadline_state();
 
@@ -386,6 +436,17 @@ void BPF_STRUCT_OPS(bwb_stopping, struct task_struct *p, bool runnable)
 		p->scx.slice = 0;
 		interrupted_slices++;
 		flags = BWB_T_INTERRUPTED;
+	}
+	/*
+	 * A still-runnable fair episode ending while a wakeup request is pending is
+	 * attributed to that request. A concurrent slice expiry is indistinguishable.
+	 */
+	if (wake_kick_pending) {
+		if (runnable && current_episode == EPISODE_FAIR) {
+			wake_preemptions++;
+			flags |= BWB_T_WAKE_PREEMPT;
+		}
+		wake_kick_pending = 0;
 	}
 	event = trace(BWB_T_STOP, p, flags);
 	if (event)
@@ -516,6 +577,11 @@ static __always_inline bool dispatch_task(struct task_struct *prev)
 			if (!decision.boosted)
 				advance_floor(retained.vruntime_ns);
 			retained_decisions++;
+			/* A wakeup request that kept the same task did not cause a switch. */
+			if (wake_kick_pending) {
+				wake_kicks_retained++;
+				wake_kick_pending = 0;
+			}
 		}
 		break;
 	case BWB_ORDINARY_HEAD:
@@ -576,7 +642,7 @@ s32 BPF_STRUCT_OPS_SLEEPABLE(bwb_init)
 
 	if (err)
 		return err;
-	if (mode != BWB_FAIR_ONLY) {
+	if (bwb_prefers_wakeups(mode)) {
 		struct boost_deadline *deadline = deadline_state();
 
 		if (!deadline)
@@ -598,7 +664,7 @@ s32 BPF_STRUCT_OPS_SLEEPABLE(bwb_init)
 
 void BPF_STRUCT_OPS(bwb_exit, struct scx_exit_info *ei)
 {
-	if (mode != BWB_FAIR_ONLY) {
+	if (bwb_prefers_wakeups(mode)) {
 		struct boost_deadline *deadline = deadline_state();
 
 		/* Drain the timer before another scheduler can attach. */

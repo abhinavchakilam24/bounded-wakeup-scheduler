@@ -1,0 +1,105 @@
+row_id,workload,scenario,policy,statistic,budget_ns,period_ns,metric,n,median,min,max,ci95_low,ci95_high
+hogs-linux,work1-hogs|--count 4|h1000000000|-,work1-hogs,linux,value,0,0,horizon_s,3,1,1,1,1,1
+hogs-linux,work1-hogs|--count 4|h1000000000|-,work1-hogs,linux,value,0,0,g0_cpu_share,3,0.998115,0.996483,0.999653,0.996483,0.999653
+hogs-linux,work1-hogs|--count 4|h1000000000|-,work1-hogs,linux,value,0,0,g0_completed,3,23942,23854,24004,23854,24004
+hogs-linux,work1-hogs|--count 4|h1000000000|-,work1-hogs,linux,value,0,0,g0_nvcsw,3,7,7,7,7,7
+hogs-linux,work1-hogs|--count 4|h1000000000|-,work1-hogs,linux,value,0,0,g0_nivcsw,3,706,704,715,704,715
+hogs-linux,work1-hogs|--count 4|h1000000000|-,work1-hogs,linux,value,0,0,cpu_runtime_share,3,0.995513,0.993879,0.996074,0.993879,0.996074
+hogs-linux,work1-hogs|--count 4|h1000000000|-,work1-hogs,linux,value,0,0,workload_cpu_share,3,0.998115,0.996483,0.999653,0.996483,0.999653
+hogs-linux,work1-hogs|--count 4|h1000000000|-,work1-hogs,linux,value,0,0,foreign_cpu_share,3,-0.00260417,-0.0035795,-0.00260237,-0.0035795,-0.00260237
+hogs-linux,work1-hogs|--count 4|h1000000000|-,work1-hogs,linux,value,0,0,g0_jain_10ms_mean,3,0.965338,0.964447,0.966888,0.964447,0.966888
+hogs-linux,work1-hogs|--count 4|h1000000000|-,work1-hogs,linux,value,0,0,g0_jain_10ms_min,3,0.928972,0.91401,0.942355,0.91401,0.942355
+hogs-linux,work1-hogs|--count 4|h1000000000|-,work1-hogs,linux,value,0,0,g0_jain_100ms_mean,3,0.999418,0.999418,0.999505,0.999418,0.999505
+hogs-linux,work1-hogs|--count 4|h1000000000|-,work1-hogs,linux,value,0,0,g0_jain_100ms_min,3,0.999184,0.999096,0.999231,0.999096,0.999231
+hogs-linux,work1-hogs|--count 4|h1000000000|-,work1-hogs,linux,value,0,0,g0_jain_1s_mean,3,0.999996,0.999996,0.999997,0.999996,0.999997
+hogs-linux,work1-hogs|--count 4|h1000000000|-,work1-hogs,linux,value,0,0,g0_jain_1s_min,3,0.999996,0.999996,0.999997,0.999996,0.999997
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,horizon_s,3,1,1,1,1,1
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,g0_cpu_share,3,0.997332,0.996575,0.998306,0.996575,0.998306
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,g0_completed,3,23926,23875,23993,23875,23993
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,g0_nvcsw,3,7,7,7,7,7
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,g0_nivcsw,3,213,211,221,211,221
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,cpu_runtime_share,3,0.993257,0.992928,0.994878,0.992928,0.994878
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,workload_cpu_share,3,0.997332,0.996575,0.998306,0.996575,0.998306
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,foreign_cpu_share,3,-0.00364684,-0.00407529,-0.00342775,-0.00407529,-0.00342775
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,g0_jain_10ms_mean,3,0.627103,0.611666,0.628838,0.611666,0.628838
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,g0_jain_10ms_min,3,0.485733,0.472044,0.499926,0.472044,0.499926
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,g0_jain_100ms_mean,3,0.997299,0.997224,0.997365,0.997224,0.997365
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,g0_jain_100ms_min,3,0.9933,0.991319,0.994111,0.991319,0.994111
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,g0_jain_1s_mean,3,0.999942,0.999843,0.999945,0.999843,0.999945
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,g0_jain_1s_min,3,0.999942,0.999843,0.999945,0.999843,0.999945
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,policy_decisions,3,223,222,224,222,224
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,policy_retained,3,0,0,0,0,0
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,policy_preempt_kicks,3,0,0,0,0,0
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,policy_failed_moves,3,0,0,0,0,0
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,policy_service_ns,3,9.99646e+08,9.99071e+08,1.00064e+09,9.99071e+08,1.00064e+09
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,policy_unaccounted_gaps,3,0,0,0,0,0
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,policy_unaccounted_ns,3,0,0,0,0,0
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,policy_guard_events,3,0,0,0,0,0
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,policy_max_wait_ns,3,1.50309e+07,1.50177e+07,1.50329e+07,1.50177e+07,1.50329e+07
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,policy_interactive_picks,3,0,0,0,0,0
+hogs-floor,work1-hogs|--count 4|h1000000000|-,work1-hogs,floor,value,0,0,policy_batch_picks,3,0,0,0,0,0
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,horizon_s,3,1,1,1,1,1
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g0_cpu_share,3,0.0030707,0.00302552,0.00312163,0.00302552,0.00312163
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g0_completed,3,1000,1000,1000,1000,1000
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g0_nvcsw,3,1001,1000,1001,1000,1001
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g0_nivcsw,3,0,0,0,0,0
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,cpu_runtime_share,3,0.999951,0.999606,0.999982,0.999606,0.999982
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,workload_cpu_share,3,0.999581,0.999041,0.999726,0.999041,0.999726
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,foreign_cpu_share,3,0.000400747,0.000224499,0.000564541,0.000224499,0.000564541
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g0_operations,3,1000,1000,1000,1000,1000
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g0_requests,3,1000,1000,1000,1000,1000
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g0_dropped,3,0,0,0,0,0
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g0_pending,3,0,0,0,0,0
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g0_late,3,0,0,1,0,1
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g0_completed_fraction,3,1,1,1,1,1
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g0_deadline_miss_ratio,3,0,0,0.001,0,0.001
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g0_response_ms_p50,3,0.05721,0.057197,0.057212,0.057197,0.057212
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g0_response_ms_p99,3,0.101737,0.092629,0.102353,0.092629,0.102353
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g0_wait_ms_p50,3,0.055443,0.055433,0.055454,0.055433,0.055454
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g0_wait_ms_p99,3,0.090713,0.090431,0.100228,0.090431,0.100228
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g0_run_ms_p50,3,0.00175,0.00175,0.00175,0.00175,0.00175
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g0_run_ms_p99,3,0.002459,0.002375,0.002584,0.002375,0.002584
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g0_class0_slowdown_p50,3,47.0621,47.0088,47.1432,47.0088,47.1432
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g0_class0_slowdown_p99,3,68.1471,67.8431,72.2322,67.8431,72.2322
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g1_cpu_share,3,0.99646,0.996016,0.996656,0.996016,0.996656
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g1_completed,3,23862,23698,23863,23698,23863
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g1_nvcsw,3,1,1,1,1,1
+timer-linux,work2-timer|-|h1000000000|-,work2-timer,linux,value,0,0,g1_nivcsw,3,1009,1006,1012,1006,1012
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,horizon_s,3,1,1,1,1,1
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g0_cpu_share,3,0.00362946,0.00348671,0.00378463,0.00348671,0.00378463
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g0_completed,3,999,997,1000,997,1000
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g0_nvcsw,3,201,201,202,201,202
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g0_nivcsw,3,0,0,1,0,1
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,cpu_runtime_share,3,0.993693,0.991734,0.995687,0.991734,0.995687
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,workload_cpu_share,3,0.996982,0.995703,0.999619,0.995703,0.999619
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,foreign_cpu_share,3,-0.00393279,-0.00396908,-0.00328879,-0.00396908,-0.00328879
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,policy_decisions,3,410,409,411,409,411
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,policy_retained,3,0,0,0,0,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,policy_preempt_kicks,3,0,0,0,0,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,policy_failed_moves,3,0,0,0,0,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,policy_service_ns,3,9.99368e+08,9.98128e+08,1.00198e+09,9.98128e+08,1.00198e+09
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,policy_unaccounted_gaps,3,0,0,0,0,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,policy_unaccounted_ns,3,0,0,0,0,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,policy_guard_events,3,0,0,0,0,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,policy_max_wait_ns,3,4.78327e+06,4.39703e+06,4.87694e+06,4.39703e+06,4.87694e+06
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,policy_interactive_picks,3,0,0,0,0,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,policy_batch_picks,3,0,0,0,0,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g0_operations,3,1000,1000,1000,1000,1000
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g0_requests,3,1000,1000,1000,1000,1000
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g0_dropped,3,0,0,0,0,0
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g0_pending,3,1,0,3,0,3
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g0_late,3,799,798,800,798,800
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g0_completed_fraction,3,0.999,0.997,1,0.997,1
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g0_deadline_miss_ratio,3,0.8,0.8,0.801,0.8,0.801
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g0_response_ms_p50,3,2.41055,2.36367,2.41712,2.36367,2.41712
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g0_response_ms_p99,1,4.42642,4.42642,4.42642,,
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g0_wait_ms_p50,3,2.4088,2.36196,2.41537,2.36196,2.41537
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g0_wait_ms_p99,1,4.42429,4.42429,4.42429,,
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g0_run_ms_p50,3,0.00175,0.00175,0.00175,0.00175,0.00175
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g0_run_ms_p99,1,0.002458,0.002458,0.002458,,
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g0_class0_slowdown_p50,3,1935.11,1893.36,1937.81,1893.36,1937.81
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g0_class0_slowdown_p99,1,3646.7,3646.7,3646.7,,
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g1_cpu_share,3,0.993197,0.992074,0.996133,0.992074,0.996133
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g1_completed,3,23740,23659,23962,23659,23962
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g1_nvcsw,3,1,1,1,1,1
+timer-floor,work2-timer|-|h1000000000|-,work2-timer,floor,value,0,0,g1_nivcsw,3,212,210,213,210,213

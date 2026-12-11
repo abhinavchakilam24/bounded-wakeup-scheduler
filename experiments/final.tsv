@@ -1,0 +1,160 @@
+id	preset	policy	policy_args	workload_args	horizon_ns	corun
+hog-linux	work0-hog-alone	linux	-	-	10000000000	-
+hog-cfs	work0-hog-alone	cfs	-	-	10000000000	-
+hog-ule	work0-hog-alone	ule	-	-	10000000000	-
+hog-fair-only	work0-hog-alone	fair-only	-	-	10000000000	-
+hog-fair-wake	work0-hog-alone	fair-wake	-	-	10000000000	-
+hog-bounded	work0-hog-alone	bounded	-	-	10000000000	-
+hog-bounded-override	work0-hog-alone	bounded-override	-	-	10000000000	-
+hog-uncapped	work0-hog-alone	uncapped	-	-	10000000000	-
+hog-floor	work0-hog-alone	floor	-	-	10000000000	-
+hogs-linux	work1-hogs	linux	-	-	10000000000	-
+hogs-cfs	work1-hogs	cfs	-	-	10000000000	-
+hogs-ule	work1-hogs	ule	-	-	10000000000	-
+hogs-fair-only	work1-hogs	fair-only	-	-	10000000000	-
+hogs-fair-wake	work1-hogs	fair-wake	-	-	10000000000	-
+hogs-bounded	work1-hogs	bounded	-	-	10000000000	-
+hogs-bounded-override	work1-hogs	bounded-override	-	-	10000000000	-
+hogs-uncapped	work1-hogs	uncapped	-	-	10000000000	-
+timer-linux	work2-timer	linux	-	-	10000000000	-
+timer-cfs	work2-timer	cfs	-	-	10000000000	-
+timer-ule	work2-timer	ule	-	-	10000000000	-
+timer-fair-only	work2-timer	fair-only	-	-	10000000000	-
+timer-fair-wake	work2-timer	fair-wake	-	-	10000000000	-
+timer-bounded	work2-timer	bounded	-	-	10000000000	-
+timer-bounded-override	work2-timer	bounded-override	-	-	10000000000	-
+timer-uncapped	work2-timer	uncapped	-	-	10000000000	-
+saturate-linux	work3-think	linux	-	-	10000000000	-
+saturate-cfs	work3-think	cfs	-	-	10000000000	-
+saturate-ule	work3-think	ule	-	-	10000000000	-
+saturate-fair-only	work3-think	fair-only	-	-	10000000000	-
+saturate-fair-wake	work3-think	fair-wake	-	-	10000000000	-
+saturate-bounded	work3-think	bounded	-	-	10000000000	-
+saturate-bounded-override	work3-think	bounded-override	-	-	10000000000	-
+saturate-uncapped	work3-think	uncapped	-	-	10000000000	-
+think-linux	work3-think	linux	-	--ratio 24	10000000000	-
+think-cfs	work3-think	cfs	-	--ratio 24	10000000000	-
+think-ule	work3-think	ule	-	--ratio 24	10000000000	-
+think-fair-only	work3-think	fair-only	-	--ratio 24	10000000000	-
+think-fair-wake	work3-think	fair-wake	-	--ratio 24	10000000000	-
+think-bounded	work3-think	bounded	-	--ratio 24	10000000000	-
+think-bounded-override	work3-think	bounded-override	-	--ratio 24	10000000000	-
+think-uncapped	work3-think	uncapped	-	--ratio 24	10000000000	-
+think-bounded-b10	work3-think	bounded	--period-ns 100000000 --budget-ns 10000000 --grant-floor-ns 1000000	--ratio 24	10000000000	-
+think-bounded-b30	work3-think	bounded	--period-ns 100000000 --budget-ns 30000000 --grant-floor-ns 1000000	--ratio 24	10000000000	-
+think-bounded-b50	work3-think	bounded	--period-ns 100000000 --budget-ns 50000000 --grant-floor-ns 1000000	--ratio 24	10000000000	-
+rpc30-linux	work4-rpc	linux	-	--dist bimodal --load-pct 30	10000000000	-
+rpc30-cfs	work4-rpc	cfs	-	--dist bimodal --load-pct 30	10000000000	-
+rpc30-ule	work4-rpc	ule	-	--dist bimodal --load-pct 30	10000000000	-
+rpc30-fair-only	work4-rpc	fair-only	-	--dist bimodal --load-pct 30	10000000000	-
+rpc30-fair-wake	work4-rpc	fair-wake	-	--dist bimodal --load-pct 30	10000000000	-
+rpc30-bounded	work4-rpc	bounded	-	--dist bimodal --load-pct 30	10000000000	-
+rpc30-bounded-override	work4-rpc	bounded-override	-	--dist bimodal --load-pct 30	10000000000	-
+rpc30-uncapped	work4-rpc	uncapped	-	--dist bimodal --load-pct 30	10000000000	-
+rpc50-linux	work4-rpc	linux	-	--dist bimodal --load-pct 50	10000000000	-
+rpc50-cfs	work4-rpc	cfs	-	--dist bimodal --load-pct 50	10000000000	-
+rpc50-ule	work4-rpc	ule	-	--dist bimodal --load-pct 50	10000000000	-
+rpc50-fair-only	work4-rpc	fair-only	-	--dist bimodal --load-pct 50	10000000000	-
+rpc50-fair-wake	work4-rpc	fair-wake	-	--dist bimodal --load-pct 50	10000000000	-
+rpc50-bounded	work4-rpc	bounded	-	--dist bimodal --load-pct 50	10000000000	-
+rpc50-bounded-override	work4-rpc	bounded-override	-	--dist bimodal --load-pct 50	10000000000	-
+rpc50-uncapped	work4-rpc	uncapped	-	--dist bimodal --load-pct 50	10000000000	-
+rpc70-linux	work4-rpc	linux	-	--dist bimodal --load-pct 70	10000000000	-
+rpc70-cfs	work4-rpc	cfs	-	--dist bimodal --load-pct 70	10000000000	-
+rpc70-ule	work4-rpc	ule	-	--dist bimodal --load-pct 70	10000000000	-
+rpc70-fair-only	work4-rpc	fair-only	-	--dist bimodal --load-pct 70	10000000000	-
+rpc70-fair-wake	work4-rpc	fair-wake	-	--dist bimodal --load-pct 70	10000000000	-
+rpc70-bounded	work4-rpc	bounded	-	--dist bimodal --load-pct 70	10000000000	-
+rpc70-bounded-override	work4-rpc	bounded-override	-	--dist bimodal --load-pct 70	10000000000	-
+rpc70-uncapped	work4-rpc	uncapped	-	--dist bimodal --load-pct 70	10000000000	-
+rpc90-linux	work4-rpc	linux	-	--dist bimodal --load-pct 90	10000000000	-
+rpc90-cfs	work4-rpc	cfs	-	--dist bimodal --load-pct 90	10000000000	-
+rpc90-ule	work4-rpc	ule	-	--dist bimodal --load-pct 90	10000000000	-
+rpc90-fair-only	work4-rpc	fair-only	-	--dist bimodal --load-pct 90	10000000000	-
+rpc90-fair-wake	work4-rpc	fair-wake	-	--dist bimodal --load-pct 90	10000000000	-
+rpc90-bounded	work4-rpc	bounded	-	--dist bimodal --load-pct 90	10000000000	-
+rpc90-bounded-override	work4-rpc	bounded-override	-	--dist bimodal --load-pct 90	10000000000	-
+rpc90-uncapped	work4-rpc	uncapped	-	--dist bimodal --load-pct 90	10000000000	-
+forkramp-linux	work6-forkramp	linux	-	-	10000000000	-
+forkramp-cfs	work6-forkramp	cfs	-	-	10000000000	-
+forkramp-ule	work6-forkramp	ule	-	-	10000000000	-
+forkramp-fair-only	work6-forkramp	fair-only	-	-	10000000000	-
+forkramp-fair-wake	work6-forkramp	fair-wake	-	-	10000000000	-
+forkramp-bounded	work6-forkramp	bounded	-	-	10000000000	-
+forkramp-bounded-override	work6-forkramp	bounded-override	-	-	10000000000	-
+forkramp-uncapped	work6-forkramp	uncapped	-	-	10000000000	-
+mutex-linux	work6-mutex	linux	-	-	10000000000	-
+mutex-cfs	work6-mutex	cfs	-	-	10000000000	-
+mutex-ule	work6-mutex	ule	-	-	10000000000	-
+mutex-fair-only	work6-mutex	fair-only	-	-	10000000000	-
+mutex-fair-wake	work6-mutex	fair-wake	-	-	10000000000	-
+mutex-bounded	work6-mutex	bounded	-	-	10000000000	-
+mutex-bounded-override	work6-mutex	bounded-override	-	-	10000000000	-
+mutex-uncapped	work6-mutex	uncapped	-	-	10000000000	-
+cycle-linux	work7-cycle	linux	-	-	12000000000	-
+cycle-cfs	work7-cycle	cfs	-	-	12000000000	-
+cycle-ule	work7-cycle	ule	-	-	12000000000	-
+cycle-fair-only	work7-cycle	fair-only	-	-	12000000000	-
+cycle-fair-wake	work7-cycle	fair-wake	-	-	12000000000	-
+cycle-bounded	work7-cycle	bounded	-	-	12000000000	-
+cycle-bounded-override	work7-cycle	bounded-override	-	-	12000000000	-
+cycle-uncapped	work7-cycle	uncapped	-	-	12000000000	-
+cheat-linux	work8-microsleep	linux	-	-	10000000000	-
+cheat-cfs	work8-microsleep	cfs	-	-	10000000000	-
+cheat-ule	work8-microsleep	ule	-	-	10000000000	-
+cheat-fair-only	work8-microsleep	fair-only	-	-	10000000000	-
+cheat-fair-wake	work8-microsleep	fair-wake	-	-	10000000000	-
+cheat-bounded	work8-microsleep	bounded	-	-	10000000000	-
+cheat-bounded-override	work8-microsleep	bounded-override	-	-	10000000000	-
+cheat-uncapped	work8-microsleep	uncapped	-	-	10000000000	-
+apps-linux	work9-app	linux	-	-	10000000000	work9-app --count 16
+apps-cfs	work9-app	cfs	-	-	10000000000	work9-app --count 16
+apps-ule	work9-app	ule	-	-	10000000000	work9-app --count 16
+apps-fair-only	work9-app	fair-only	-	-	10000000000	work9-app --count 16
+apps-fair-wake	work9-app	fair-wake	-	-	10000000000	work9-app --count 16
+apps-bounded	work9-app	bounded	-	-	10000000000	work9-app --count 16
+apps-bounded-override	work9-app	bounded-override	-	-	10000000000	work9-app --count 16
+apps-uncapped	work9-app	uncapped	-	-	10000000000	work9-app --count 16
+frame-linux	work11-frame	linux	-	-	10000000000	-
+frame-cfs	work11-frame	cfs	-	-	10000000000	-
+frame-ule	work11-frame	ule	-	-	10000000000	-
+frame-fair-only	work11-frame	fair-only	-	-	10000000000	-
+frame-fair-wake	work11-frame	fair-wake	-	-	10000000000	-
+frame-bounded	work11-frame	bounded	-	-	10000000000	-
+frame-bounded-override	work11-frame	bounded-override	-	-	10000000000	-
+frame-uncapped	work11-frame	uncapped	-	-	10000000000	-
+pingpong-linux	app-pingpong	linux	-	-	4000000000	-
+pingpong-cfs	app-pingpong	cfs	-	-	4000000000	-
+pingpong-ule	app-pingpong	ule	-	-	4000000000	-
+pingpong-fair-only	app-pingpong	fair-only	-	-	4000000000	-
+pingpong-fair-wake	app-pingpong	fair-wake	-	-	4000000000	-
+pingpong-bounded	app-pingpong	bounded	-	-	4000000000	-
+pingpong-bounded-override	app-pingpong	bounded-override	-	-	4000000000	-
+pingpong-uncapped	app-pingpong	uncapped	-	-	4000000000	-
+pingpong-floor	app-pingpong	floor	-	-	4000000000	-
+hackbench-linux	app-hackbench-pipe	linux	-	-	8000000000	-
+hackbench-cfs	app-hackbench-pipe	cfs	-	-	8000000000	-
+hackbench-ule	app-hackbench-pipe	ule	-	-	8000000000	-
+hackbench-fair-only	app-hackbench-pipe	fair-only	-	-	8000000000	-
+hackbench-fair-wake	app-hackbench-pipe	fair-wake	-	-	8000000000	-
+hackbench-bounded	app-hackbench-pipe	bounded	-	-	8000000000	-
+hackbench-bounded-override	app-hackbench-pipe	bounded-override	-	-	8000000000	-
+hackbench-uncapped	app-hackbench-pipe	uncapped	-	-	8000000000	-
+hackbench-floor	app-hackbench-pipe	floor	-	-	8000000000	-
+apache-linux	app-apache-ab	linux	-	-	8000000000	-
+apache-cfs	app-apache-ab	cfs	-	-	8000000000	-
+apache-ule	app-apache-ab	ule	-	-	8000000000	-
+apache-fair-only	app-apache-ab	fair-only	-	-	8000000000	-
+apache-fair-wake	app-apache-ab	fair-wake	-	-	8000000000	-
+apache-bounded	app-apache-ab	bounded	-	-	8000000000	-
+apache-bounded-override	app-apache-ab	bounded-override	-	-	8000000000	-
+apache-uncapped	app-apache-ab	uncapped	-	-	8000000000	-
+apache-floor	app-apache-ab	floor	-	-	8000000000	-
+schbench-linux	app-schbench	linux	-	-	10000000000	-
+schbench-cfs	app-schbench	cfs	-	-	10000000000	-
+schbench-ule	app-schbench	ule	-	-	10000000000	-
+schbench-fair-only	app-schbench	fair-only	-	-	10000000000	-
+schbench-fair-wake	app-schbench	fair-wake	-	-	10000000000	-
+schbench-bounded	app-schbench	bounded	-	-	10000000000	-
+schbench-bounded-override	app-schbench	bounded-override	-	-	10000000000	-
+schbench-uncapped	app-schbench	uncapped	-	-	10000000000	-

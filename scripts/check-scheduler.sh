@@ -20,10 +20,11 @@ if build/enroll --cpu 0 -- true > "$out/inactive-enrollment.log" 2>&1; then
 	exit 1
 fi
 
-for mode in fair-only bounded uncapped debt; do
+for mode in fair-only fair-wake bounded bounded-override uncapped debt; do
 	set -- --mode "$mode"
 	case "$mode" in
-		bounded) set -- --mode bounded --period-ns 100000000 --budget-ns 20000000 --grant-floor-ns 1000000 ;;
+		bounded|bounded-override)
+			set -- --mode "$mode" --period-ns 100000000 --budget-ns 20000000 --grant-floor-ns 1000000 ;;
 		debt) set -- --mode bounded --period-ns 10000000 --budget-ns 1 --grant-floor-ns 1 ;;
 	esac
 	timeout 15 sh scripts/check-fair.sh 0 "$@" --trace "$out/$mode.bin" > "$out/$mode.smoke" 2>&1
@@ -31,6 +32,10 @@ for mode in fair-only bounded uncapped debt; do
 done
 grep -Eq 'debt_refills=[1-9][0-9]* lowest_credit_ns=-[1-9]' "$out/debt.check"
 grep -Eq 'changed=[1-9]' "$out/uncapped.check"
+# fair-wake may request preemption but must never change the fair choice or spend credit.
+grep -Eq ' changed=0 .* boost_ns=0 grants=0 ' "$out/fair-wake.check"
+grep -Eq ' changed=0 .* boost_ns=0 grants=0 ' "$out/fair-only.check"
+grep -Eq ' wake_preemptions=0$' "$out/fair-only.check"
 
 # Check the unchanged workload and budget against the 10% grant target.
 timeout 15 sh scripts/check-boost-timing.sh "$out"
@@ -49,8 +54,14 @@ if build/bwb --cpu 0 --trace "$out/fair-only.bin" > "$out/existing-trace.log" 2>
 fi
 sha256sum -c "$out/original.sha256" > "$out/no-overwrite.log"
 
+# A task outside BWB's scope must abort the scheduler: on another CPU when one is
+# online, otherwise at nice 1 on CPU 0 (the one-vCPU platform has no other CPU).
 start_policy fair-only "$out/wrong-affinity.scheduler"
-timeout 5 build/enroll --cpu 1 -- true > "$out/wrong-affinity.log" 2>&1 || :
+if grep -q '1' /sys/devices/system/cpu/online; then
+	timeout 5 build/enroll --cpu 1 -- true > "$out/wrong-affinity.log" 2>&1 || :
+else
+	timeout 5 build/exercise-scheduler nice-ext > "$out/wrong-affinity.log" 2>&1 || :
+fi
 for attempt in 1 2 3 4 5 6 7 8 9 10; do
 	if ! kill -0 "$loader" 2>/dev/null; then break; fi
 	sleep .2

@@ -5,8 +5,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-enum { MAX_REQUESTS = 17 * 12000 };
-static uint64_t responses[MAX_REQUESTS];
+static uint64_t *responses;
+static size_t response_capacity;
 
 static int compare(const void *left, const void *right)
 {
@@ -21,7 +21,9 @@ int main(int argc, char **argv)
 		fprintf(stderr, "Usage: summarize-synthetic RESULT.csv ...\n");
 		return EXIT_FAILURE;
 	}
-	puts("file,cpu_worker_chunks,min_worker_chunks,max_worker_chunks,requests,on_time,late,dropped,pending,p95_response_ns");
+	/* Percentiles cover completed requests; dropped and pending counts sit beside them. */
+	puts("file,cpu_worker_chunks,min_worker_chunks,max_worker_chunks,requests,on_time,late,dropped,pending,p95_response_ns,"
+	     "p50_response_ns,p99_response_ns,completed_fraction");
 	for (int i = 1; i < argc; i++) {
 		FILE *file = fopen(argv[i], "r");
 		char *line = NULL;
@@ -53,23 +55,44 @@ int main(int argc, char **argv)
 			}
 			if (sscanf(line, "%u,%u,%" SCNu64 ",%" SCNu64 ",%" SCNu64 ",%" SCNu64 ",%u",
 				   &task, &field, &a, &b, &c, &d, &outcome) != 7 ||
-			    outcome >= 4 || (outcome < 2 && (n >= MAX_REQUESTS || c < a))) {
+			    outcome >= 4 || (outcome < 2 && c < a)) {
 				fprintf(stderr, "Invalid sample in %s\n", argv[i]);
 				return EXIT_FAILURE;
 			}
 			outcomes[outcome]++;
-			if (outcome < 2)
+			if (outcome < 2) {
+				if (n == response_capacity) {
+					size_t grown = response_capacity ? 2 * response_capacity : 4096;
+					uint64_t *next = realloc(responses, grown * sizeof(*next));
+
+					if (!next) {
+						perror("realloc");
+						return EXIT_FAILURE;
+					}
+					responses = next;
+					response_capacity = grown;
+				}
 				responses[n++] = c - a;
+			}
 		}
 		if (ferror(file) || fclose(file) || !samples)
 			return EXIT_FAILURE;
 		free(line);
 		qsort(responses, n, sizeof(responses[0]), compare);
-		printf("%s,%" PRIu64 ",%" PRIu64 ",%" PRIu64 ",%u,%u,%u,%u,%u,%" PRIu64 "\n",
+		unsigned int requests = outcomes[0] + outcomes[1] + outcomes[2] + outcomes[3];
+
+		/* Nearest-rank percentiles; p99 needs at least 100 completions, else empty. */
+		printf("%s,%" PRIu64 ",%" PRIu64 ",%" PRIu64 ",%u,%u,%u,%u,%u,%" PRIu64 ",",
 		       argv[i], chunks, minimum == UINT64_MAX ? 0 : minimum, maximum,
-		       outcomes[0] + outcomes[1] + outcomes[2] + outcomes[3],
-		       outcomes[0], outcomes[1], outcomes[2], outcomes[3],
+		       requests, outcomes[0], outcomes[1], outcomes[2], outcomes[3],
 		       n ? responses[(95 * n + 99) / 100 - 1] : 0);
+		if (n)
+			printf("%" PRIu64, responses[(50 * n + 99) / 100 - 1]);
+		putchar(',');
+		if (n >= 100)
+			printf("%" PRIu64, responses[(99 * n + 99) / 100 - 1]);
+		printf(",%.6f\n", requests ? (double)n / requests : 0.0);
 	}
+	free(responses);
 	return EXIT_SUCCESS;
 }

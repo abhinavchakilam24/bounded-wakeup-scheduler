@@ -10,6 +10,9 @@ typedef uint64_t u64;
 typedef int64_t s64;
 #endif
 
+/* Bumped whenever a scheduling decision changes; the loader prints it. See docs/decisions.md. */
+#define BWB_POLICY_REVISION 3
+
 #define BWB_S64_MAX ((s64)(~(u64)0 >> 1))
 #define BWB_S64_MIN (-BWB_S64_MAX - 1)
 
@@ -18,11 +21,26 @@ enum bwb_mode {
 	BWB_BOUNDED,
 	BWB_UNCAPPED,
 	BWB_BOUNDED_OVERRIDE,
+	/* Fair selection only, plus the wakeup preemption request of the boost modes. */
+	BWB_FAIR_WAKE,
+	BWB_MODE_COUNT,
 };
 
 static inline bool bwb_is_bounded(u64 mode)
 {
 	return mode == BWB_BOUNDED || mode == BWB_BOUNDED_OVERRIDE;
+}
+
+/* Modes whose dispatch can prefer a wake-eligible task over the fair choice. */
+static inline bool bwb_prefers_wakeups(u64 mode)
+{
+	return mode == BWB_BOUNDED || mode == BWB_BOUNDED_OVERRIDE || mode == BWB_UNCAPPED;
+}
+
+/* Modes that request preemption of fair execution when a sleeper wakes. */
+static inline bool bwb_kicks_on_wakeup(u64 mode)
+{
+	return bwb_prefers_wakeups(mode) || mode == BWB_FAIR_WAKE;
 }
 
 enum bwb_slot {
@@ -117,6 +135,30 @@ static inline bool bwb_charge(u64 runtime_ns, u64 *cursor_ns, u64 *vruntime_ns,
 	return true;
 }
 
+/*
+ * May a genuine wakeup request preemption of a running fair episode?
+ *
+ * Bounded modes gate the request on credit only, counting any refill already due
+ * by now_ns, exactly as dispatch will apply it. Time left in the period limits the
+ * size of a boost grant (bwb_choose), never this request: a woken task that cannot
+ * be boosted still deserves an immediate fair decision, which it usually wins.
+ * Revision 1 also refused the request in the last grant floor of every period,
+ * which left about 1% of wakeups waiting for a full slice.
+ */
+static inline bool bwb_may_request_preempt(u64 mode, struct bwb_budget snapshot, u64 now_ns,
+					   u64 period_ns, u64 budget_ns, u64 grant_floor_ns)
+{
+	if (mode == BWB_UNCAPPED || mode == BWB_FAIR_WAKE)
+		return true;
+	if (!bwb_is_bounded(mode))
+		return false;
+	/* A snapshot sampled across CPUs can be slightly ahead; then no refill is due. */
+	if (now_ns >= snapshot.epoch_start_ns &&
+	    !bwb_refill(&snapshot, now_ns, period_ns, budget_ns))
+		return false;
+	return snapshot.credit_ns >= (s64)grant_floor_ns;
+}
+
 /* competition includes tasks behind either head, as well as previous. */
 static inline struct bwb_decision bwb_choose(struct bwb_candidate ordinary,
 					     struct bwb_candidate wake,
@@ -149,7 +191,7 @@ static inline struct bwb_decision bwb_choose(struct bwb_candidate ordinary,
 			boost = BWB_PREVIOUS;
 	}
 	decision.selected = decision.fair;
-	if (!competition || boost == BWB_NO_TASK || mode == BWB_FAIR_ONLY)
+	if (!competition || boost == BWB_NO_TASK || !bwb_prefers_wakeups(mode))
 		return decision;
 
 	/* A fair winner gets an ordinary slice and spends no override credit. */

@@ -5,7 +5,8 @@
 #include "bwb_policy.h"
 
 #define BWB_TRACE_MAGIC 0x4257425452414345ULL
-#define BWB_TRACE_VERSION 1
+/* Version 2 adds residual charges (BWB_T_RESIDUAL); version 1 traces never contain them. */
+#define BWB_TRACE_VERSION 2
 #define BWB_TRACE_LIMIT 100000
 #define BWB_TRACE_FIELDS 10
 
@@ -18,7 +19,7 @@ enum bwb_trace_type {
 enum bwb_trace_flags {
 	BWB_T_BOOST = 1, BWB_T_ELIGIBLE = 2, BWB_T_COMPETITION = 4,
 	BWB_T_RETAINED = 8, BWB_T_WAKEUP = 16, BWB_T_INTERRUPTED = 32,
-	BWB_T_CONTINUED = 64,
+	BWB_T_CONTINUED = 64, BWB_T_WAKE_PREEMPT = 128, BWB_T_RESIDUAL = 256,
 };
 
 struct bwb_trace_header {

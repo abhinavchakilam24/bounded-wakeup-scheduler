@@ -39,6 +39,30 @@ static int trace_sample(void *context, void *data, size_t size)
 	return 0;
 }
 
+#define LOAD(field) ((uint64_t)__atomic_load_n(&skel->bss->field, __ATOMIC_RELAXED))
+
+/* One line per sample. The "final" line after detach is the run's complete record. */
+static void print_counters(struct bwb *skel, const char *prefix)
+{
+	printf("%srunning=%" PRIu64 " fair_service_ns=%" PRIu64
+	       " retained=%" PRIu64 " failed_moves=%" PRIu64
+	       " boost_service_ns=%" PRIu64 " boost_episodes=%" PRIu64
+	       " preempt_requests=%" PRIu64 " credit_ns=%" PRId64
+	       " interrupted_slices=%" PRIu64 " changed_candidates=%" PRIu64
+	       " deadline_kicks=%" PRIu64 " wake_preemptions=%" PRIu64
+	       " wake_kicks_retained=%" PRIu64 " unaccounted_gaps=%" PRIu64
+	       " unaccounted_ns=%" PRIu64 " residual_charges=%" PRIu64
+	       " residual_ns=%" PRIu64 "\n",
+	       prefix, LOAD(run_callbacks), LOAD(fair_service_ns), LOAD(retained_decisions),
+	       LOAD(failed_moves), LOAD(boost_service_ns), LOAD(boost_episodes),
+	       LOAD(preempt_requests),
+	       (int64_t)__atomic_load_n(&skel->bss->budget.credit_ns, __ATOMIC_RELAXED),
+	       LOAD(interrupted_slices), LOAD(changed_candidates), LOAD(deadline_kicks),
+	       LOAD(wake_preemptions), LOAD(wake_kicks_retained), LOAD(unaccounted_gaps),
+	       LOAD(unaccounted_ns), LOAD(residual_charges), LOAD(residual_ns));
+	fflush(stdout);
+}
+
 static void stop(int signal_number)
 {
 	(void)signal_number;
@@ -47,7 +71,7 @@ static void stop(int signal_number)
 
 static void usage(FILE *stream)
 {
-	fputs("Usage: bwb --cpu ID [--slice-ns N] [--mode fair-only|bounded|bounded-override|uncapped]\n"
+	fputs("Usage: bwb --cpu ID [--slice-ns N] [--mode fair-only|fair-wake|bounded|bounded-override|uncapped]\n"
 	      "Bounded modes require --period-ns N --budget-ns N --grant-floor-ns N.\n"
 	      "Require 0 < budget < period and 0 < grant floor <= min(slice, budget).\n"
 	      "The default mode is fair-only and the default slice is 4000000 ns.\n"
@@ -118,6 +142,8 @@ int main(int argc, char **argv)
 				mode = BWB_BOUNDED_OVERRIDE;
 			else if (!strcmp(optarg, "uncapped"))
 				mode = BWB_UNCAPPED;
+			else if (!strcmp(optarg, "fair-wake"))
+				mode = BWB_FAIR_WAKE;
 			else
 				goto invalid;
 			break;
@@ -223,9 +249,9 @@ int main(int argc, char **argv)
 
 	printf("bwb attached mode=%s cpu=%" PRIu64 " slice_ns=%" PRIu64
 	       " period_ns=%" PRIu64 " budget_ns=%" PRIu64 " grant_floor_ns=%" PRIu64
-	       " controller_cpu=%zu epoch_ns=%" PRIu64 "\n",
+	       " controller_cpu=%zu policy_revision=%d epoch_ns=%" PRIu64 "\n",
 	       mode_name, cpu, slice, period, budget, grant_floor,
-	       control_cpu < CPU_SETSIZE ? control_cpu : (size_t)cpu,
+	       control_cpu < CPU_SETSIZE ? control_cpu : (size_t)cpu, BWB_POLICY_REVISION,
 	       (uint64_t)__atomic_load_n(&skel->bss->budget.epoch_start_ns, __ATOMIC_RELAXED));
 	fflush(stdout);
 	while (!stopping && !__atomic_load_n(&skel->bss->exit_kind, __ATOMIC_ACQUIRE)) {
@@ -233,24 +259,7 @@ int main(int argc, char **argv)
 
 		if (now >= next_sample) {
 			next_sample = now + 1;
-			printf("running=%" PRIu64 " fair_service_ns=%" PRIu64
-			       " retained=%" PRIu64 " failed_moves=%" PRIu64
-			       " boost_service_ns=%" PRIu64 " boost_episodes=%" PRIu64
-			       " preempt_requests=%" PRIu64 " credit_ns=%" PRId64
-			       " interrupted_slices=%" PRIu64 " changed_candidates=%" PRIu64
-			       " deadline_kicks=%" PRIu64 "\n",
-			       (uint64_t)__atomic_load_n(&skel->bss->run_callbacks, __ATOMIC_RELAXED),
-			       (uint64_t)__atomic_load_n(&skel->bss->fair_service_ns, __ATOMIC_RELAXED),
-			       (uint64_t)__atomic_load_n(&skel->bss->retained_decisions, __ATOMIC_RELAXED),
-			       (uint64_t)__atomic_load_n(&skel->bss->failed_moves, __ATOMIC_RELAXED),
-			       (uint64_t)__atomic_load_n(&skel->bss->boost_service_ns, __ATOMIC_RELAXED),
-			       (uint64_t)__atomic_load_n(&skel->bss->boost_episodes, __ATOMIC_RELAXED),
-			       (uint64_t)__atomic_load_n(&skel->bss->preempt_requests, __ATOMIC_RELAXED),
-			       (int64_t)__atomic_load_n(&skel->bss->budget.credit_ns, __ATOMIC_RELAXED),
-			       (uint64_t)__atomic_load_n(&skel->bss->interrupted_slices, __ATOMIC_RELAXED),
-			       (uint64_t)__atomic_load_n(&skel->bss->changed_candidates, __ATOMIC_RELAXED),
-			       (uint64_t)__atomic_load_n(&skel->bss->deadline_kicks, __ATOMIC_RELAXED));
-			fflush(stdout);
+			print_counters(skel, "");
 		}
 		if (ring) {
 			int result;
@@ -278,6 +287,7 @@ int main(int argc, char **argv)
 		fputs("Could not cleanly close the scheduler link.\n", stderr);
 		status = EXIT_FAILURE;
 	}
+	print_counters(skel, "final ");
 	fprintf(stderr, "bwb exit kind=%d reason=%s\n",
 		skel->bss->exit_kind, skel->bss->exit_reason);
 	if (skel->bss->exit_message[0])

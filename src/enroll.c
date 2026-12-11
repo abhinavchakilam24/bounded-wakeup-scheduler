@@ -14,7 +14,7 @@
 #define SCHED_EXT 7
 #endif
 
-static bool active_epoch(uint64_t *epoch)
+static bool active_epoch(const char *ops, uint64_t *epoch)
 {
 	FILE *file = fopen("/sys/kernel/sched_ext/root/ops", "r");
 	char name[16];
@@ -22,7 +22,7 @@ static bool active_epoch(uint64_t *epoch)
 
 	if (!file)
 		return false;
-	valid = fscanf(file, "%15s", name) == 1 && strcmp(name, "bwb") == 0;
+	valid = fscanf(file, "%15s", name) == 1 && strcmp(name, ops) == 0;
 	if (fclose(file) || !valid)
 		return false;
 	file = fopen("/sys/kernel/sched_ext/enable_seq", "r");
@@ -34,25 +34,40 @@ static bool active_epoch(uint64_t *epoch)
 
 static void usage(FILE *stream)
 {
-	fputs("Usage: enroll --cpu ID -- COMMAND [ARG ...]\n"
-	      "Pin and enroll the new command and its inheriting workers.\n", stream);
+	fputs("Usage: enroll --cpu ID [--ops NAME | --class normal] -- COMMAND [ARG ...]\n"
+	      "Pin and enroll the new command and its inheriting workers in the attached\n"
+	      "sched_ext scheduler NAME (default bwb). --class normal pins the command\n"
+	      "without changing its scheduling class, for native-kernel baselines.\n", stream);
 }
 
 int main(int argc, char **argv)
 {
 	struct sched_param param = { .sched_priority = 0 };
 	cpu_set_t allowed, target;
+	const char *ops = "bwb";
+	bool native = false;
 	char *end;
 	unsigned long cpu;
-	int nice_value;
-	uint64_t before, after;
+	int nice_value, command;
+	uint64_t before = 0, after;
 
 	if (argc == 2 && !strcmp(argv[1], "--help")) {
 		usage(stdout);
 		return EXIT_SUCCESS;
 	}
-	if (argc < 5 || strcmp(argv[1], "--cpu") || strcmp(argv[3], "--") ||
-	    argv[2][0] < '0' || argv[2][0] > '9') {
+	if (argc < 5 || strcmp(argv[1], "--cpu") || argv[2][0] < '0' || argv[2][0] > '9') {
+		usage(stderr);
+		return EXIT_FAILURE;
+	}
+	command = 3;
+	if (argc > 6 && !strcmp(argv[3], "--ops")) {
+		ops = argv[4];
+		command = 5;
+	} else if (argc > 6 && !strcmp(argv[3], "--class") && !strcmp(argv[4], "normal")) {
+		native = true;
+		command = 5;
+	}
+	if (strcmp(argv[command], "--") || command + 1 >= argc) {
 		usage(stderr);
 		return EXIT_FAILURE;
 	}
@@ -80,8 +95,8 @@ int main(int argc, char **argv)
 		fputs("The workload must start at nice 0.\n", stderr);
 		return EXIT_FAILURE;
 	}
-	if (!active_epoch(&before)) {
-		fputs("BWB must be attached before launching a workload.\n", stderr);
+	if (!native && !active_epoch(ops, &before)) {
+		fprintf(stderr, "%s must be attached before launching a workload.\n", ops);
 		return EXIT_FAILURE;
 	}
 
@@ -91,15 +106,24 @@ int main(int argc, char **argv)
 		perror("sched_setaffinity");
 		return EXIT_FAILURE;
 	}
-	if (sched_setscheduler(0, SCHED_EXT, &param) < 0) {
-		perror("sched_setscheduler(SCHED_EXT)");
-		return EXIT_FAILURE;
+	if (native) {
+		if (sched_getscheduler(0) != SCHED_OTHER) {
+			fputs("A native baseline must start in SCHED_OTHER.\n", stderr);
+			return EXIT_FAILURE;
+		}
+	} else {
+		if (sched_setscheduler(0, SCHED_EXT, &param) < 0) {
+			perror("sched_setscheduler(SCHED_EXT)");
+			return EXIT_FAILURE;
+		}
+		if (!active_epoch(ops, &after) || after != before ||
+		    sched_getscheduler(0) != SCHED_EXT) {
+			fprintf(stderr, "%s enrollment did not survive the scheduling transition.\n",
+				ops);
+			return EXIT_FAILURE;
+		}
 	}
-	if (!active_epoch(&after) || after != before || sched_getscheduler(0) != SCHED_EXT) {
-		fputs("BWB enrollment did not survive the scheduling transition.\n", stderr);
-		return EXIT_FAILURE;
-	}
-	execvp(argv[4], argv + 4);
+	execvp(argv[command + 1], argv + command + 1);
 	perror("execvp");
 	return EXIT_FAILURE;
 }

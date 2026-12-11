@@ -1,0 +1,5 @@
+id	preset	policy	status	stage	enable_seq	exit_code
+hogs-linux	work1-hogs	linux	valid	complete	325	0
+hogs-floor	work1-hogs	floor	valid	complete	326	0
+timer-linux	work2-timer	linux	valid	complete	326	0
+timer-floor	work2-timer	floor	valid	complete	327	0
